@@ -1,0 +1,21 @@
+{
+ "name": "Family Recipe Studio",
+ "short_name": "Recipe Studio",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#FFFDF8",
+ "theme_color": "#A0522D",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

@@ -1,0 +1,4230 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark-academia">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Bookish & Storyteller's Sanctuary — Ultimate Customizable Edition | LilArt Planning</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   6 LITERARY & BOOKISH COLOR PALETTES (4 LIGHT + 2 NIGHT DARK MODES)
+   Default: Dark Academia & Tea Room (#2E211B, #F7F1E5, #7C2D36, #D4A359, #4A5D4E)
+   ========================================================================== */
+:root, [data-theme="dark-academia"] {
+  --bg-parchment: #F7F1E5;
+  --bg-card: #FDFBF7;
+  --bg-recessed: #EFE6D5;
+  --bg-leather: #2E211B;
+  --bg-walnut: #3D2B22;
+  --bg-walnut-dark: #241813;
+  --text-ink: #2E211B;
+  --text-muted: #6E5A4F;
+  --text-on-leather: #F7F1E5;
+  --accent-burgundy: #7C2D36;
+  --accent-burgundy-soft: rgba(124, 45, 54, 0.11);
+  --accent-brass: #D4A359;
+  --accent-brass-soft: rgba(212, 163, 89, 0.18);
+  --accent-moss: #4A5D4E;
+  --accent-moss-soft: rgba(74, 93, 78, 0.14);
+  --border-vellum: #DFD3BE;
+  --border-brass: rgba(212, 163, 89, 0.45);
+  --shadow-folio: 0 12px 32px -8px rgba(46, 33, 27, 0.12);
+}
+
+[data-theme="midnight-bodleian"] {
+  --bg-parchment: #18120F;
+  --bg-card: #231B16;
+  --bg-recessed: #2D221C;
+  --bg-leather: #110C0A;
+  --bg-walnut: #2A1D17;
+  --bg-walnut-dark: #140D0A;
+  --text-ink: #F2E8D5;
+  --text-muted: #B09E8A;
+  --text-on-leather: #F2E8D5;
+  --accent-burgundy: #B84A58;
+  --accent-burgundy-soft: rgba(184, 74, 88, 0.18);
+  --accent-brass: #DEB068;
+  --accent-brass-soft: rgba(222, 176, 104, 0.18);
+  --accent-moss: #6C8C74;
+  --accent-moss-soft: rgba(108, 140, 116, 0.18);
+  --border-vellum: #3A2D25;
+  --border-brass: rgba(222, 176, 104, 0.4);
+  --shadow-folio: 0 14px 36px -8px rgba(0, 0, 0, 0.55);
+}
+
+[data-theme="regency-tea"] {
+  --bg-parchment: #FAF6EE;
+  --bg-card: #FFFFFF;
+  --bg-recessed: #F0E9DC;
+  --bg-leather: #384942;
+  --bg-walnut: #4D3B30;
+  --bg-walnut-dark: #2E221B;
+  --text-ink: #2C2520;
+  --text-muted: #6E6258;
+  --text-on-leather: #FAF6EE;
+  --accent-burgundy: #9E5863;
+  --accent-burgundy-soft: rgba(158, 88, 99, 0.12);
+  --accent-brass: #C89B54;
+  --accent-brass-soft: rgba(200, 155, 84, 0.16);
+  --accent-moss: #527062;
+  --accent-moss-soft: rgba(82, 112, 98, 0.14);
+  --border-vellum: #E4D9C8;
+  --border-brass: rgba(200, 155, 84, 0.45);
+  --shadow-folio: 0 12px 32px -8px rgba(56, 73, 66, 0.10);
+}
+
+[data-theme="botanical-conservatory"] {
+  --bg-parchment: #F3F4EC;
+  --bg-card: #FAFAF6;
+  --bg-recessed: #E5E8DA;
+  --bg-leather: #26382B;
+  --bg-walnut: #3E2E24;
+  --bg-walnut-dark: #261B15;
+  --text-ink: #232E26;
+  --text-muted: #5C6B5E;
+  --text-on-leather: #F3F4EC;
+  --accent-burgundy: #9E543E;
+  --accent-burgundy-soft: rgba(158, 84, 62, 0.12);
+  --accent-brass: #C4974E;
+  --accent-brass-soft: rgba(196, 151, 78, 0.16);
+  --accent-moss: #3B5E46;
+  --accent-moss-soft: rgba(59, 94, 70, 0.14);
+  --border-vellum: #D6DBC8;
+  --border-brass: rgba(196, 151, 78, 0.45);
+  --shadow-folio: 0 12px 32px -8px rgba(38, 56, 43, 0.10);
+}
+
+[data-theme="gothic-velvet"] {
+  --bg-parchment: #F6EFEF;
+  --bg-card: #FCF9F9;
+  --bg-recessed: #EBE0E1;
+  --bg-leather: #2A1B24;
+  --bg-walnut: #36222D;
+  --bg-walnut-dark: #1F1219;
+  --text-ink: #2A1B24;
+  --text-muted: #6E5664;
+  --text-on-leather: #F6EFEF;
+  --accent-burgundy: #84293B;
+  --accent-burgundy-soft: rgba(132, 41, 59, 0.12);
+  --accent-brass: #CE9B68;
+  --accent-brass-soft: rgba(206, 155, 104, 0.16);
+  --accent-moss: #4E5E54;
+  --accent-moss-soft: rgba(78, 94, 84, 0.13);
+  --border-vellum: #DFCFD2;
+  --border-brass: rgba(206, 155, 104, 0.45);
+  --shadow-folio: 0 12px 32px -8px rgba(42, 27, 36, 0.12);
+}
+
+/* SECOND NIGHT / DARK MODE PALETTE: STARLIT OBSERVATORY */
+[data-theme="starlit-observatory"] {
+  --bg-parchment: #111622;
+  --bg-card: #192030;
+  --bg-recessed: #222B3E;
+  --bg-leather: #0B0F18;
+  --bg-walnut: #1E2536;
+  --bg-walnut-dark: #0F131D;
+  --text-ink: #E8EEF5;
+  --text-muted: #9AA8BC;
+  --text-on-leather: #E8EEF5;
+  --accent-burgundy: #7E6BC4;
+  --accent-burgundy-soft: rgba(126, 107, 196, 0.2);
+  --accent-brass: #E0AC63;
+  --accent-brass-soft: rgba(224, 172, 99, 0.18);
+  --accent-moss: #5B8E7D;
+  --accent-moss-soft: rgba(91, 142, 125, 0.18);
+  --border-vellum: #2B364D;
+  --border-brass: rgba(224, 172, 99, 0.42);
+  --shadow-folio: 0 14px 36px -8px rgba(0, 0, 0, 0.65);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-parchment);
+  background-image: radial-gradient(rgba(212, 163, 89, 0.07) 1px, transparent 0);
+  background-size: 24px 24px;
+  color: var(--text-ink);
+  line-height: 1.6;
+  min-height: 100vh;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+h1, h2, h3, h4, .serif {
+  font-family: 'Cormorant Garamond', 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.typewriter {
+  font-family: 'Courier Prime', 'SF Mono', 'Courier New', Courier, Menlo, Consolas, monospace;
+}
+
+/* ==========================================================================
+   BESPOKE LITERARY ARCH HEADER & DUAL-WING NAVIGATION
+   ========================================================================== */
+.sanctuary-header {
+  background: var(--bg-leather);
+  color: var(--text-on-leather);
+  border-bottom: 3px solid var(--accent-brass);
+  box-shadow: 0 8px 26px rgba(0,0,0,0.22);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.header-top-ribbon {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 14px 28px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid rgba(212, 163, 89, 0.22);
+}
+.brand-crest {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.crest-emblem {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, var(--accent-brass), #9A6E2F);
+  color: #2E211B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  border: 2px solid #F7F1E5;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+.crest-title {
+  font-family: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+  color: var(--text-on-leather);
+  cursor: pointer;
+}
+.crest-subtitle {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent-brass);
+  font-weight: 600;
+}
+
+/* DUAL-WING MODE SWITCHER */
+.wing-switcher {
+  display: flex;
+  background: rgba(0, 0, 0, 0.28);
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--border-brass);
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.wing-btn {
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: rgba(247, 241, 229, 0.78);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  transition: all 0.18s ease;
+}
+.wing-btn.active {
+  background: var(--accent-brass);
+  color: #241813;
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgba(212, 163, 89, 0.35);
+}
+
+/* THEME PILLS IN HEADER */
+.theme-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.theme-swatch-btn {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 163, 89, 0.32);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text-on-leather);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.15s ease;
+}
+.theme-swatch-btn.active {
+  background: var(--accent-burgundy);
+  border-color: var(--accent-brass);
+  color: #FFF;
+}
+.swatch-circle {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* SUB-NAVIGATION LEDGER BAR */
+.header-subnav {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 8px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  overflow-x: auto;
+}
+.subnav-tabs {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.subnav-tab {
+  padding: 7px 14px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(247, 241, 229, 0.82);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  transition: all 0.16s ease;
+}
+.subnav-tab:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFF;
+}
+.subnav-tab.active {
+  background: var(--accent-burgundy);
+  border-color: var(--accent-brass);
+  color: #FFF;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+}
+.subnav-stats {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--accent-brass);
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+/* MAIN FOLIO CONTAINER */
+.folio-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 24px 28px 70px;
+}
+
+/* COLLAPSIBLE LITERARY GUIDE RIBBON */
+.guide-ribbon {
+  background: var(--bg-card);
+  border: 1px solid var(--border-vellum);
+  border-left: 4px solid var(--accent-burgundy);
+  border-radius: 12px;
+  padding: 12px 18px;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow-folio);
+}
+.guide-ribbon-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  user-select: none;
+}
+.guide-ribbon-title {
+  font-family: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent-burgundy);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.guide-ribbon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border-vellum);
+}
+.guide-step-box {
+  background: var(--bg-recessed);
+  padding: 10px 14px;
+  border-radius: 9px;
+  font-size: 12.5px;
+}
+.guide-step-tag {
+  font-family: 'Courier Prime', 'Courier New', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent-burgundy);
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 3px;
+}
+
+/* CARDS, BUTTONS & INPUTS */
+.folio-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-vellum);
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: var(--shadow-folio);
+  position: relative;
+}
+.folio-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border-vellum);
+  flex-wrap: wrap;
+}
+.folio-card-title {
+  font-family: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
+  font-size: 22px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.btn-burgundy {
+  background: var(--accent-burgundy);
+  color: #FFF;
+  border-color: var(--accent-brass);
+}
+.btn-burgundy:hover { filter: brightness(1.1); transform: translateY(-1px); }
+.btn-brass {
+  background: var(--accent-brass);
+  color: #241813;
+  font-weight: 700;
+}
+.btn-moss {
+  background: var(--accent-moss);
+  color: #FFF;
+}
+.btn-vellum {
+  background: var(--bg-recessed);
+  color: var(--text-ink);
+  border-color: var(--border-vellum);
+}
+.btn-vellum:hover { border-color: var(--accent-burgundy); }
+.btn-sm { padding: 5.5px 11px; font-size: 11.5px; border-radius: 7px; }
+
+input[type="text"], input[type="number"], input[type="date"], select, textarea {
+  width: 100%;
+  padding: 9.5px 13px;
+  border-radius: 9px;
+  border: 1px solid var(--border-vellum);
+  background: var(--bg-parchment);
+  color: var(--text-ink);
+  font-family: inherit;
+  font-size: 13.5px;
+  outline: none;
+}
+input[type="color"] {
+  width: 42px;
+  height: 38px;
+  border: 1px solid var(--border-vellum);
+  border-radius: 8px;
+  background: var(--bg-parchment);
+  cursor: pointer;
+  padding: 2px;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--accent-burgundy);
+  box-shadow: 0 0 0 3px var(--accent-burgundy-soft);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.badge-burgundy { background: var(--accent-burgundy-soft); color: var(--accent-burgundy); }
+.badge-brass { background: var(--accent-brass-soft); color: #9A6B26; }
+.badge-moss { background: var(--accent-moss-soft); color: var(--accent-moss); }
+
+/* ==========================================================================
+   3D CARVED WALNUT & BRASS INTERACTIVE BOOKCASE
+   ========================================================================== */
+.bookcase-frame {
+  background: linear-gradient(180deg, var(--bg-walnut) 0%, var(--bg-walnut-dark) 100%);
+  border: 6px solid #2A1C15;
+  border-radius: 18px;
+  padding: 22px 24px 28px;
+  box-shadow: inset 0 6px 24px rgba(0,0,0,0.65), 0 16px 36px rgba(46,33,27,0.22);
+  margin-bottom: 24px;
+}
+.bookcase-crown {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 2px solid var(--border-brass);
+  color: #F7F1E5;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.brass-plaque {
+  background: linear-gradient(135deg, #E5BC74 0%, #B8863B 100%);
+  color: #241813;
+  padding: 5px 16px;
+  border-radius: 6px;
+  font-family: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.35);
+  border: 1px solid #FFF3D1;
+}
+.shelf-wing-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #E5BC74 0%, #B8863B 100%);
+  color: #241813;
+  padding: 3px 13px;
+  border-radius: 5px;
+  font-family: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  border: 1px solid #FFF3D1;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+}
+.shelf-tier {
+  background: linear-gradient(180deg, rgba(15, 9, 6, 0.72) 0%, rgba(28, 18, 13, 0.45) 88%);
+  border-radius: 8px 8px 0 0;
+  min-height: 215px;
+  padding: 22px 22px 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 7px;
+  overflow-x: auto;
+  position: relative;
+  box-shadow: inset 0 14px 24px rgba(0,0,0,0.55);
+}
+.shelf-plank {
+  height: 18px;
+  background: linear-gradient(180deg, #5C4032 0%, #38251C 65%, #22150F 100%);
+  border-top: 1px solid rgba(212, 163, 89, 0.38);
+  border-bottom: 3px solid #160D09;
+  border-radius: 0 0 6px 6px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.45);
+  position: relative;
+}
+
+/* 3D BOOK SPINE ON SHELF */
+.book-spine {
+  position: relative;
+  border-radius: 4px 4px 2px 2px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 3px;
+  color: #FDFBF7;
+  user-select: none;
+  flex-shrink: 0;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
+  box-shadow:
+    inset 4px 0 6px rgba(255,255,255,0.22),
+    inset -4px 0 8px rgba(0,0,0,0.42),
+    3px 0 8px rgba(0,0,0,0.45);
+  border-top: 2px solid rgba(255, 245, 220, 0.55);
+}
+.book-spine:hover, .book-spine.selected-spine {
+  transform: translateY(-16px) scale(1.04);
+  z-index: 10;
+  box-shadow:
+    inset 4px 0 8px rgba(255,255,255,0.32),
+    inset -4px 0 8px rgba(0,0,0,0.45),
+    0 14px 24px rgba(0,0,0,0.65),
+    0 0 0 2px var(--accent-brass);
+}
+.spine-gold-band {
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #F3D28B, transparent);
+  margin: 2px 0;
+  flex-shrink: 0;
+}
+.spine-title-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  transform: rotate(180deg);
+  font-family: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
+  font-weight: 700;
+  font-size: 13.5px;
+  letter-spacing: 0.03em;
+  max-height: 128px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.6);
+}
+.spine-rating-star {
+  font-size: 9.5px;
+  color: #F7D788;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+.spine-ribbon {
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 10px;
+  background: #D4A359;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 70%, 0 100%);
+}
+
+/* SHELF BOOKEND PROP */
+.shelf-prop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 10px 2px;
+  font-size: 32px;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.5));
+  user-select: none;
+}
+
+/* SNOWFLAKE 10-STEP LADDER */
+.snowflake-step-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 11px;
+  border: 1px solid var(--border-vellum);
+  background: var(--bg-parchment);
+  color: var(--text-ink);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  margin-bottom: 7px;
+  transition: all 0.15s ease;
+}
+.snowflake-step-btn:hover { border-color: var(--accent-burgundy); }
+.snowflake-step-btn.active {
+  background: var(--accent-burgundy);
+  color: #FFF;
+  border-color: var(--accent-brass);
+}
+.step-num-circle {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--accent-brass-soft);
+  color: var(--text-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Courier Prime', 'Courier New', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.snowflake-step-btn.active .step-num-circle {
+  background: var(--accent-brass);
+  color: #241813;
+}
+
+/* SCENE CORKBOARD CARDS */
+.corkboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  gap: 14px;
+}
+.index-card {
+  background: var(--bg-parchment);
+  border: 1px solid var(--border-vellum);
+  border-top: 4px solid var(--accent-burgundy);
+  border-radius: 10px;
+  padding: 14px;
+  box-shadow: 0 4px 12px rgba(46,33,27,0.07);
+}
+
+/* HANDBOOK ENCYCLOPEDIA CHAPTERS */
+.handbook-toc-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 10px 14px;
+  border-radius: 9px;
+  border: 1px solid var(--border-vellum);
+  background: var(--bg-parchment);
+  color: var(--text-ink);
+  font-weight: 600;
+  font-size: 13px;
+  margin-bottom: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.handbook-toc-btn.active, .handbook-toc-btn:hover {
+  background: var(--accent-burgundy);
+  color: #FFF;
+  border-color: var(--accent-brass);
+}
+
+.toast-banner {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: var(--bg-leather);
+  color: var(--text-on-leather);
+  border: 1.5px solid var(--accent-brass);
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  gap: 10px;
+}
+
+/* BODY-DOUBLING LIBRARY CAT & CANDLE COMPANION */
+.companion-widget {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--bg-recessed);
+  border: 1px solid var(--border-brass);
+  margin-bottom: 16px;
+  text-align: left;
+}
+.companion-avatar {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--bg-leather);
+  border: 2px solid var(--accent-brass);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+@keyframes candleFlicker {
+  0%, 100% { transform: scale(1) rotate(-1deg); opacity: 0.95; }
+  50% { transform: scale(1.08) rotate(2deg); opacity: 1; }
+}
+@keyframes catBreathe {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+.companion-active .companion-avatar {
+  animation: catBreathe 2.6s ease-in-out infinite;
+  box-shadow: 0 0 16px rgba(212, 163, 89, 0.55);
+}
+.candle-flame-badge {
+  position: absolute;
+  top: -6px;
+  right: -4px;
+  font-size: 15px;
+  animation: candleFlicker 1.8s ease-in-out infinite;
+}
+
+/* BACKUP PULSE PILL */
+@keyframes backupPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(212, 163, 89, 0.6); }
+  50% { box-shadow: 0 0 0 6px rgba(212, 163, 89, 0); }
+}
+.backup-urgent-btn {
+  background: var(--accent-brass) !important;
+  color: #241813 !important;
+  font-weight: 700 !important;
+  animation: backupPulse 2.2s infinite;
+}
+
+@media (max-width: 960px) {
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+}
+
+/* MOBILE-FIRST OVERHAUL: COMPACT HEADER + FIXED BOTTOM TAB BAR */
+@media (max-width: 768px) {
+  body {
+    padding-bottom: 78px;
+  }
+  .sanctuary-header {
+    position: relative;
+  }
+  .header-top-ribbon {
+    padding: 10px 14px;
+    gap: 8px;
+  }
+  .crest-emblem {
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
+  }
+  .crest-title {
+    font-size: 19px;
+  }
+  .crest-subtitle {
+    display: none;
+  }
+  .wing-switcher {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .wing-btn {
+    flex: 1;
+    justify-content: center;
+    padding: 6px 8px;
+    font-size: 11.5px;
+  }
+  .theme-bar {
+    width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 2px;
+  }
+  .theme-swatch-btn {
+    flex-shrink: 0;
+    padding: 4px 8px;
+    font-size: 10.5px;
+  }
+  .header-subnav {
+    padding: 6px 14px;
+  }
+  .subnav-tabs {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 950;
+    background: var(--bg-leather);
+    border-top: 2px solid var(--accent-brass);
+    padding: 6px 10px 10px;
+    display: flex;
+    justify-content: space-around;
+    overflow-x: auto;
+    box-shadow: 0 -6px 20px rgba(0,0,0,0.35);
+  }
+  .subnav-tab {
+    flex-direction: column;
+    gap: 2px;
+    padding: 5px 8px;
+    font-size: 10.5px;
+    border-radius: 8px;
+  }
+  .subnav-stats {
+    width: 100%;
+    overflow-x: auto;
+    font-size: 11px;
+    gap: 8px;
+  }
+  .folio-container {
+    padding: 14px 12px 84px;
+  }
+  .folio-card {
+    padding: 15px;
+  }
+  .bookcase-frame {
+    padding: 14px 12px 18px;
+  }
+  .shelf-tier {
+    min-height: 195px;
+    padding: 16px 12px 0;
+  }
+}
+</style>
+
+<!-- LilArt mobile add-on (start) -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Bookish">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<!-- LilArt mobile add-on (end) -->
+<meta name="theme-color" content="#7A4A3A">
+</head>
+<body>
+
+<!-- TOP GRAND ARCHIVE HEADER -->
+<header class="sanctuary-header">
+  <div class="header-top-ribbon">
+    <div class="brand-crest">
+      <div class="crest-emblem">🪶</div>
+      <div>
+        <div class="crest-title" id="headerSanctuaryTitle" onclick="promptRenameSanctuary()" title="Click to customize your Sanctuary title">The Bookish & Storyteller’s Sanctuary</div>
+        <div class="crest-subtitle" id="headerSanctuarySub">Ultimate Reading Journal & Snowflake Novel Studio • Click Title to Customize</div>
+      </div>
+    </div>
+
+    <!-- DUAL-WING + ENCYCLOPEDIA GUIDE SWITCHER (CONCISE LABELS) -->
+    <div class="wing-switcher">
+      <button class="wing-btn active" id="wing-reader" onclick="switchWing('reader')">
+        <span>📖</span>Reader Wing
+      </button>
+      <button class="wing-btn" id="wing-writer" onclick="switchWing('writer')">
+        <span>✒️</span>Writer Studio
+      </button>
+      <button class="wing-btn" id="wing-guide" onclick="switchWing('guide')">
+        <span>📜</span>Guide & Setup
+      </button>
+    </div>
+
+    <!-- 6 LITERARY PALETTES (4 LIGHT + 2 NIGHT DARK MODES) -->
+    <div class="theme-bar">
+      <button class="theme-swatch-btn active" id="th-dark-academia" onclick="setLiteraryTheme('dark-academia')" title="Espresso Leather, Aged Parchment, Burgundy Wine & Brass">
+        <span class="swatch-circle" style="background:#7C2D36;"></span>Dark Academia
+      </button>
+      <button class="theme-swatch-btn" id="th-regency-tea" onclick="setLiteraryTheme('regency-tea')" title="Jane Austen Regency Sage & Rosehip">
+        <span class="swatch-circle" style="background:#527062;"></span>Regency Tea
+      </button>
+      <button class="theme-swatch-btn" id="th-botanical-conservatory" onclick="setLiteraryTheme('botanical-conservatory')" title="Pressed Fern & Terracotta Bookcloth">
+        <span class="swatch-circle" style="background:#3B5E46;"></span>Conservatory
+      </button>
+      <button class="theme-swatch-btn" id="th-gothic-velvet" onclick="setLiteraryTheme('gothic-velvet')" title="Deep Plum Velvet & Rose Gold">
+        <span class="swatch-circle" style="background:#84293B;"></span>Gothic Velvet
+      </button>
+      <button class="theme-swatch-btn" id="th-midnight-bodleian" onclick="setLiteraryTheme('midnight-bodleian')" title="Night Dark Mode 1: Midnight Mahogany & Brass">
+        <span class="swatch-circle" style="background:#D4A359;"></span>🌙 Bodleian Night
+      </button>
+      <button class="theme-swatch-btn" id="th-starlit-observatory" onclick="setLiteraryTheme('starlit-observatory')" title="Night Dark Mode 2: Starlit Observatory Navy & Amber">
+        <span class="swatch-circle" style="background:#7E6BC4;"></span>🌌 Starlit Night
+      </button>
+    </div>
+  </div>
+
+  <!-- DYNAMIC SUB-NAVIGATION BAR -->
+  <div class="header-subnav">
+    <div class="subnav-tabs" id="subnavTabs"></div>
+    <div class="subnav-stats" id="headerQuickStats"></div>
+  </div>
+</header>
+
+<!-- MAIN FOLIO WORKSPACE -->
+<main class="folio-container" id="folioMain"></main>
+
+<div class="toast-banner" id="toastBanner"></div>
+
+<script>
+/* ==========================================================================
+   INITIAL STATE: FULL CUSTOMIZABLE READER + STORYTELLER SANCTUARY v3
+   ========================================================================== */
+const STORAGE_KEY = 'lilart_bookish_storyteller_sanctuary_v2_custom';
+
+const SPINE_PALETTE = [
+  { name: 'Burgundy Wine', hex: '#7C2D36' },
+  { name: 'Library Moss', hex: '#4A5D4E' },
+  { name: 'Espresso Leather', hex: '#3B271E' },
+  { name: 'Oxford Navy', hex: '#28384C' },
+  { name: 'Antique Mustard', hex: '#B38438' },
+  { name: 'Plum Velvet', hex: '#5D334C' },
+  { name: 'Terracotta Cloth', hex: '#944A38' },
+  { name: 'Wedgwood Slate', hex: '#4B686E' },
+  { name: 'Dusty Rosehip', hex: '#9E5863' },
+  { name: 'Emerald Binding', hex: '#2D4F3E' }
+];
+
+const DEFAULT_GENRES = [
+  'Dark Academia',
+  'Fantasy',
+  'Cozy Fantasy',
+  'Romance',
+  'Spicy / Dark Romance',
+  'Romantasy',
+  'Sci-Fi & Dystopian',
+  'Mystery & Thriller',
+  'Historical Fiction',
+  'History & Non-Fiction',
+  'Gothic & Horror',
+  'Literary Classics',
+  'Contemporary',
+  'Poetry & Essays'
+];
+
+const DEFAULT_STATE = {
+  sanctuaryTitle: 'The Bookish & Storyteller’s Sanctuary',
+  theme: 'dark-academia',
+  activeWing: 'reader',
+  activeTab: 'bookshelf',
+  guideOpen: false,
+  visitedTabs: { bookshelf: true },
+  onboardingCompleted: false,
+  editsSinceBackup: 0,
+  lastBackupDate: null,
+  activeHandbookChapter: 1,
+
+  /* BOOKCASE VIEW MODES & EXTRA EMPTY SHELVES */
+  bookcaseMode: 'master',
+  shelfFilter: 'all',
+  extraEmptyShelves: 0,
+  selectedBookId: 'b1',
+  editingBookId: null,
+
+  /* CUSTOMIZABLE GENRE LIST */
+  genres: [...DEFAULT_GENRES],
+
+  /* TOGGLEABLE DAILY, WEEKLY, MONTHLY & YEARLY READING GOALS */
+  showReadingGoals: true,
+  goals: {
+    dailyPagesTarget: 35,
+    dailyPagesCurrent: 22,
+    weeklyPagesTarget: 250,
+    weeklyPagesCurrent: 165,
+    weeklyBooksTarget: 1,
+    weeklyBooksCurrent: 1,
+    monthlyPagesTarget: 1000,
+    monthlyPagesCurrent: 680,
+    monthlyBooksTarget: 3,
+    monthlyBooksCurrent: 2,
+    yearlyBooksTarget: 30,
+    yearlyPagesTarget: 10500
+  },
+
+  /* READING LOG FILTERS */
+  logFilterStatus: 'all',
+  logFilterRating: 'all',
+  logFilterGenre: 'all',
+  logSearchQuery: '',
+
+  /* TBR WHEEL & SPEED LAB */
+  tbrFilter: 'all',
+  lastWheelWinner: null,
+  readingSpeedPPH: 38,
+  totalMinutesRead: 1420,
+  readingSessions: [
+    { id: 'rs1', bookTitle: 'The Secret History', date: 'Yesterday', pagesRead: 42, mins: 60, pph: 42 },
+    { id: 'rs2', bookTitle: 'Jonathan Strange & Mr Norrell', date: '3 days ago', pagesRead: 35, mins: 60, pph: 35 }
+  ],
+
+  /* BOOKS ARCHIVE */
+  books: [
+    {
+      id: 'b1',
+      title: 'The Secret History',
+      author: 'Donna Tartt',
+      genre: 'Dark Academia',
+      format: 'Hardcover',
+      status: 'finished',
+      pagesTotal: 559,
+      pagesRead: 559,
+      rating: 5,
+      spice: 1,
+      spineColor: '#7C2D36',
+      tropes: 'Found Family, Greek Classics, Autumn Campus, Secret Society',
+      favoriteQuote: 'Beauty is terror. Whatever we call beautiful, we quiver before it.',
+      review: 'An unforgettable atmospheric masterpiece steeped in autumn fog, ancient Greek, and moral ambiguity.'
+    },
+    {
+      id: 'b2',
+      title: 'Piranesi',
+      author: 'Susanna Clarke',
+      genre: 'Fantasy',
+      format: 'Hardcover',
+      status: 'finished',
+      pagesTotal: 245,
+      pagesRead: 245,
+      rating: 5,
+      spice: 0,
+      spineColor: '#4B686E',
+      tropes: 'Labyrinthine Halls, Epistolary Journal, Quiet Wonder, Statues & Tides',
+      favoriteQuote: 'The Beauty of the House is immeasurable; its Kindness infinite.',
+      review: 'Haunting, luminous, and unlike anything else I have ever read.'
+    },
+    {
+      id: 'b3',
+      title: 'Emily Wilde’s Encyclopaedia of Faeries',
+      author: 'Heather Fawcett',
+      genre: 'Cozy Fantasy',
+      format: 'Paperback',
+      status: 'finished',
+      pagesTotal: 320,
+      pagesRead: 320,
+      rating: 5,
+      spice: 1,
+      spineColor: '#4A5D4E',
+      tropes: 'Grumpy Scholar, Academic Rivals to Lovers, Folklore Fieldnotes, Winter Village',
+      favoriteQuote: 'I am a dryadologist, not a conversationalist.',
+      review: 'Pure comfort reading with footnotes, tea by a cottage hearth, and mischievous fae lore.'
+    },
+    {
+      id: 'b4',
+      title: 'The Shadow of the Wind',
+      author: 'Carlos Ruiz Zafón',
+      genre: 'Historical Fiction',
+      format: 'Hardcover',
+      status: 'finished',
+      pagesTotal: 487,
+      pagesRead: 487,
+      rating: 5,
+      spice: 2,
+      spineColor: '#3B271E',
+      tropes: 'Cemetery of Forgotten Books, Gothic Barcelona, Bookish Mystery',
+      favoriteQuote: 'Every book, every volume you see here, has a soul.',
+      review: 'A love letter to booksellers, forgotten authors, and misty cobblestone streets.'
+    },
+    {
+      id: 'b5',
+      title: 'Babel, Or the Necessity of Violence',
+      author: 'R.F. Kuang',
+      genre: 'Dark Academia',
+      format: 'Hardcover',
+      status: 'finished',
+      pagesTotal: 545,
+      pagesRead: 545,
+      rating: 4,
+      spice: 0,
+      spineColor: '#28384C',
+      tropes: 'Translation Magic, Silver Bars, 1830s Oxford, Footnotes',
+      favoriteQuote: 'Translation is always an act of betrayal — and an act of creation.',
+      review: 'Brilliantly researched linguistic magic system inside towering Oxford libraries.'
+    },
+    {
+      id: 'b6',
+      title: 'Fourth Wing',
+      author: 'Rebecca Yarros',
+      genre: 'Romantasy',
+      format: 'Hardcover',
+      status: 'finished',
+      pagesTotal: 517,
+      pagesRead: 517,
+      rating: 5,
+      spice: 4,
+      spineColor: '#5D334C',
+      tropes: 'Dragon Riders, War College, Enemies to Lovers, Shadow Wielder',
+      favoriteQuote: 'A dragon without its rider is a tragedy. A rider without their dragon is dead.',
+      review: 'Unputdownable pacing with high-stakes dragon bonding and electric chemistry.'
+    },
+    {
+      id: 'b7',
+      title: 'Project Hail Mary',
+      author: 'Andy Weir',
+      genre: 'Sci-Fi & Dystopian',
+      format: 'Audiobook',
+      status: 'finished',
+      pagesTotal: 476,
+      pagesRead: 476,
+      rating: 5,
+      spice: 0,
+      spineColor: '#2D4F3E',
+      tropes: 'Interstellar Survival, First Contact Friendship, Science Problem-Solving',
+      favoriteQuote: 'Fist my bump!',
+      review: 'One of the most heartwarming and thrilling science fiction adventures ever written.'
+    },
+    {
+      id: 'b8',
+      title: 'Pride and Prejudice',
+      author: 'Jane Austen',
+      genre: 'Romance',
+      format: 'Hardcover',
+      status: 'finished',
+      pagesTotal: 432,
+      pagesRead: 432,
+      rating: 5,
+      spice: 1,
+      spineColor: '#9E5863',
+      tropes: 'Regency Wit, Slow Burn, Misunderstanding, Pemberley Estate',
+      favoriteQuote: 'You have bewitched me, body and soul.',
+      review: 'The eternal gold standard of romantic banter and character growth.'
+    },
+    {
+      id: 'b9',
+      title: 'Jonathan Strange & Mr Norrell',
+      author: 'Susanna Clarke',
+      genre: 'Fantasy',
+      format: 'Hardcover',
+      status: 'reading',
+      pagesTotal: 782,
+      pagesRead: 410,
+      rating: 5,
+      spice: 0,
+      spineColor: '#B38438',
+      tropes: 'Regency England, Practical Magic, Extensive Footnotes, Magician Rivalry',
+      favoriteQuote: 'Can a magician kill a man by magic? Lord Wellington asked.',
+      review: 'Currently savoring every footnote with evening Earl Grey.'
+    },
+    {
+      id: 'b10',
+      title: 'Divine Rivals',
+      author: 'Rebecca Ross',
+      genre: 'Romance',
+      format: 'Kindle',
+      status: 'reading',
+      pagesTotal: 357,
+      pagesRead: 215,
+      rating: 5,
+      spice: 2,
+      spineColor: '#944A38',
+      tropes: 'Enchanted Typewriters, Newsroom Rivals, Letters Through Wardrobe',
+      favoriteQuote: 'I would follow your words into any fray.',
+      review: 'The typewriter letter magic is everything a book lover dreams of.'
+    }
+  ],
+
+  /* TBR STACK WITH FULL GENRE & SPINE COLOR SUPPORT */
+  tbrList: [
+    { id: 'tbr1', title: 'The Starless Sea', author: 'Erin Morgenstern', pages: 498, genre: 'Fantasy', spineColor: '#28384C' },
+    { id: 'tbr2', title: 'Legends & Lattes', author: 'Travis Baldree', pages: 296, genre: 'Cozy Fantasy', spineColor: '#4A5D4E' },
+    { id: 'tbr3', title: 'If We Were Villains', author: 'M.L. Rio', pages: 368, genre: 'Dark Academia', spineColor: '#7C2D36' },
+    { id: 'tbr4', title: 'Dune', author: 'Frank Herbert', pages: 658, genre: 'Sci-Fi & Dystopian', spineColor: '#B38438' },
+    { id: 'tbr5', title: 'Book Lovers', author: 'Emily Henry', pages: 377, genre: 'Romance', spineColor: '#9E5863' },
+    { id: 'tbr6', title: 'A Court of Mist and Fury', author: 'Sarah J. Maas', pages: 626, genre: 'Spicy / Dark Romance', spineColor: '#5D334C' },
+    { id: 'tbr7', title: 'SPQR: A History of Ancient Rome', author: 'Mary Beard', pages: 606, genre: 'History & Non-Fiction', spineColor: '#3B271E' },
+    { id: 'tbr8', title: 'Rebecca', author: 'Daphne du Maurier', pages: 416, genre: 'Gothic & Horror', spineColor: '#4B686E' }
+  ],
+
+  /* DEDICATED COMMONPLACE QUOTES ARCHIVE (WITH ADD/EDIT/TAG/ANNOTATION) */
+  commonplaceQuotes: [
+    {
+      id: 'q1',
+      quote: 'Beauty is terror. Whatever we call beautiful, we quiver before it.',
+      bookTitle: 'The Secret History',
+      author: 'Donna Tartt',
+      page: 'p. 42, Ch. 1',
+      tag: 'Dark Academia',
+      note: 'Julian’s lecture on the sublime vs. the merely pretty — sets the entire moral thesis of the novel.',
+      color: '#7C2D36'
+    },
+    {
+      id: 'q2',
+      quote: 'The Beauty of the House is immeasurable; its Kindness infinite.',
+      bookTitle: 'Piranesi',
+      author: 'Susanna Clarke',
+      page: 'p. 18, Entry 4',
+      tag: 'Poetic Prose',
+      note: 'Shows how Piranesi finds sacred solace in solitude and observation.',
+      color: '#4B686E'
+    },
+    {
+      id: 'q3',
+      quote: 'Every book, every volume you see here, has a soul. The soul of the person who wrote it and of those who read it and lived and dreamed with it.',
+      bookTitle: 'The Shadow of the Wind',
+      author: 'Carlos Ruiz Zafón',
+      page: 'p. 5, Opening',
+      tag: 'Love of Books',
+      note: 'Daniel’s father introducing him to the Cemetery of Forgotten Books.',
+      color: '#3B271E'
+    },
+    {
+      id: 'q4',
+      quote: 'You have bewitched me, body and soul, and I love, I love, I love you.',
+      bookTitle: 'Pride and Prejudice',
+      author: 'Jane Austen',
+      page: 'p. 398',
+      tag: 'Romance & Longing',
+      note: 'The culmination of slow-burn vulnerability and emotional honesty.',
+      color: '#9E5863'
+    }
+  ],
+  quoteFilterTag: 'all',
+  editingQuoteId: null,
+
+  /* WING II: STORYTELLER'S SNOWFLAKE NOVEL & WORLDBUILDING STUDIO */
+  novelTitle: 'The Clockwork Herbarium',
+  novelSubtitle: 'Book I of the Oakhaven Archives',
+  novelGenre: 'Gaslamp Botanical Fantasy',
+  novelWordGoal: 80000,
+  activeSnowflakeStep: 1,
+  snowflakeStepsMeta: [
+    { step: 1, title: 'Step 1: One-Sentence Logline', prompt: 'Distill your entire novel into one 15–25 word hook naming the protagonist, inciting conflict, and stakes.' },
+    { step: 2, title: 'Step 2: One-Paragraph Three-Act Disasters', prompt: 'Write 5 sentences: Story Setup, Disaster 1, Disaster 2, Disaster 3, and the Climax Resolution.' },
+    { step: 3, title: 'Step 3: Character Goal, Motivation & Conflict', prompt: 'Summarize each main character’s storyline: What do they want? Why? What stops them? How do they change?' },
+    { step: 4, title: 'Step 4: One-Page Synopsis Expansion', prompt: 'Expand each sentence from Step 2 into a full paragraph exploring the turning points.' },
+    { step: 5, title: 'Step 5: Deep Character Voice & Backstory', prompt: 'Write a 1-page narrative summary of the story told strictly from each major character’s worldview.' },
+    { step: 6, title: 'Step 6: Four-Page Multi-Plot Weave', prompt: 'Interweave your subplots, pacing reversals, and worldbuilding reveals across all three acts.' },
+    { step: 7, title: 'Step 7: Character Transformation Bible', prompt: 'Chart the exact emotional state of your protagonist at the beginning, midpoint, dark night of the soul, and finale.' },
+    { step: 8, title: 'Step 8: Scene-by-Scene Master Ledger', prompt: 'List every scene required to tell the story (synced with your Interactive Scene Corkboard tab!).' },
+    { step: 9, title: 'Step 9: Narrative Scene Beats & Dialogue', prompt: 'Draft the key sensory details, opening hooks, and dialogue exchanges for your pivotal scenes.' },
+    { step: 10, title: 'Step 10: First-Draft Manuscript Launch', prompt: 'Begin writing your full prose manuscript (synced with your Distraction-Free Typewriter Studio!).' }
+  ],
+  snowflake: {
+    1: 'A disgraced botanical archivist must decipher a sentient brass-bound herbarium before its extinct nocturnal blooms devour the sunken university of Oakhaven.',
+    2: 'Act I (Setup): Clara Vance discovers the locked Brass Herbarium in the flooded sub-vaults of Oakhaven University.\nDisaster 1: Breaking the wax seal releases spores that put the Chancellor into a glass-like slumber.\nAct II (Disaster 2): Forced to partner with her rival alchemist Julian Thorne, Clara traces the spores to the Glass Marsh, only to learn the university founders cultivated the plague intentionally.\nDisaster 3: Julian is captured by the Censorate Guild, and the Herbarium demands Clara’s own memories as ink.\nAct III (Resolution): Clara rewrites the final botanical taxonomy using her own blood-ink, shattering the Censorate’s monopoly and restoring the sunken conservatory.',
+    3: 'Protagonist (Clara): Wants academic exoneration; motivated by her late father’s tarnished research; hindered by her fear of unrecorded magic.\nDeuteragonist (Julian): Wants to cure his sister’s spore-fever; torn between guild loyalty and Clara’s forbidden folio.',
+    4: 'In the rain-swept university city of Oakhaven, every plant species is cataloged in brass cylinders. When Clara Vance unseals the forbidden Thirteenth Folio, she triggers a race against the Censorate...',
+    5: 'Clara speaks in precise taxonomic Latin metaphors when nervous; keeps dried rosemary in her coat cuffs. Julian smells of bergamot, solder, and rain; carries a pocket astrolabe.',
+    6: 'Subplot A: The Censorate’s secret trade in memory-nectar.\nSubplot B: The slow thawing of the four-year academic rivalry between Clara and Julian over late-night translations.',
+    7: 'Beginning State: Guarded, rule-bound archivist.\nMidpoint Shift: Willing to burn official university ledgers to save living specimens.\nClimax Transformation: Authors a new open-access botanical grimoire for all scholars.',
+    8: 'Use the Interactive Scene Corkboard tab to organize all chapters, POVs, word counts, and conflict beats!',
+    9: 'Chapter 1 Prototype: Rain drummed against the leaded lancet windows of Vault Four. Clara adjusted her brass magnifying loupe...',
+    10: 'CHAPTER ONE — THE THIRTEENTH FOLIO\n\nRain had been falling on the slate roofs of Oakhaven for forty-two consecutive days, turning the university cobbles into dark mirrors of drowned candlelight.\n\nClara Vance dipped her steel nib into the iron-gall inkwell and listened to the whisper of the vellum pages...'
+  },
+  editingCharacterId: null,
+  characters: [
+    {
+      id: 'ch1',
+      name: 'Clara Vance',
+      role: 'Protagonist',
+      archetype: 'The Obsessive Archivist',
+      goal: 'Decode the Thirteenth Herbarium & clear her family name',
+      wound: 'Expelled from the Royal Chair after her father’s controversial expedition',
+      secret: 'She can hear the acoustic frequency of nocturnal plants blooming',
+      quirk: 'Stains her fingertips with walnut ink and presses fern leaves into every ledger'
+    },
+    {
+      id: 'ch2',
+      name: 'Julian Thorne',
+      role: 'Deuteragonist / Rival',
+      archetype: 'The Reluctant Guild Alchemist',
+      goal: 'Synthesize the Glass-Spore antidote before winter solstice',
+      wound: 'Bound by an indentured oath to the High Censor',
+      secret: 'He secretly funded Clara’s basement archive for two years',
+      quirk: 'Taps his brass pocket-watch three times before speaking in debates'
+    },
+    {
+      id: 'ch3',
+      name: 'Provost Helena Sterling',
+      role: 'Antagonist',
+      archetype: 'The Ivory-Tower Gatekeeper',
+      goal: 'Keep the Sunken Conservatory’s origin buried forever',
+      wound: 'Terrified of losing Oakhaven’s royal charter',
+      secret: 'Her own youth is sustained by distilled Night-Bell nectar',
+      quirk: 'Wears a chatelaine of seventeen silver vault keys'
+    }
+  ],
+  editingSceneId: null,
+  scenes: [
+    { id: 'sc1', ch: 'Ch. 1', title: 'The Flooded Sub-Vault', pov: 'Clara', setting: 'Bodleian Sub-Basement', words: 2450, target: 2500, status: 'Complete', conflict: 'Clara finds the wax-sealed brass folio before the night watchman arrives.' },
+    { id: 'sc2', ch: 'Ch. 2', title: 'Spore Awakening', pov: 'Clara', setting: 'Herbarium Glasshouse', words: 1980, target: 2500, status: 'Drafting', conflict: 'The first silver-leaf flower opens at midnight and shatters the bell jar.' },
+    { id: 'sc3', ch: 'Ch. 3', title: 'An Unwelcome Rival', pov: 'Julian', setting: 'Apothecary Lecture Hall', words: 1200, target: 2500, status: 'Outlined', conflict: 'Julian recognizes the spore residue on Clara’s cuff and confronts her.' },
+    { id: 'sc4', ch: 'Ch. 4', title: 'The Glass Marsh Expedition', pov: 'Clara', setting: 'Foggy Fenlands', words: 450, target: 2800, status: 'Outlined', conflict: 'Their lantern boat is surrounded by bioluminescent water-lilies.' }
+  ],
+  loreCategories: ['Magic & Botany', 'Locations & Architecture', 'Factions & Guilds', 'Artifacts & Lore', 'History & Timeline', 'Culture & Customs'],
+  editingLoreId: null,
+  loreEntries: [
+    { id: 'lr1', cat: 'Magic & Botany', title: 'Nocturnal Resonance Flora', summary: 'Plants that only photosynthesize under moonlight or candlelight, storing human memories inside their seed pods.' },
+    { id: 'lr2', cat: 'Locations & Architecture', title: 'The Sunken Athenaeum of Oakhaven', summary: 'A five-story subterranean library whose lowest two tiers are navigated by wooden punt boats along indoor canals.' },
+    { id: 'lr3', cat: 'Factions & Guilds', title: 'The Order of the Brass Loupe', summary: 'Sworn botanical taxonomists who guard rare folios and regulate alchemical ink production.' },
+    { id: 'lr4', cat: 'Artifacts & Lore', title: 'Iron-Gall Memory Ink', summary: 'Distilled from oak galls and silver-fern sap; text written in it only appears when warmed by a brass lamp.' }
+  ]
+};
+
+let state = loadState();
+let readingTimerInterval = null;
+let readingTimerSeconds = 0;
+let readingTimerRunning = false;
+let audioCtx = null;
+let activeNoiseNode = null;
+let activeSoundType = null;
+let wheelAngle = 0;
+let wheelSpinning = false;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    const parsed = JSON.parse(raw);
+    const merged = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
+    if (!merged.genres || !merged.genres.length) merged.genres = [...DEFAULT_GENRES];
+    if (!merged.goals) merged.goals = JSON.parse(JSON.stringify(DEFAULT_STATE.goals));
+    if (!merged.commonplaceQuotes) merged.commonplaceQuotes = JSON.parse(JSON.stringify(DEFAULT_STATE.commonplaceQuotes));
+    if (!merged.snowflakeStepsMeta) merged.snowflakeStepsMeta = JSON.parse(JSON.stringify(DEFAULT_STATE.snowflakeStepsMeta));
+    if (!merged.loreCategories) merged.loreCategories = [...DEFAULT_STATE.loreCategories];
+    if (!merged.visitedTabs) merged.visitedTabs = { bookshelf: true };
+    return merged;
+  } catch (e) {
+    return JSON.parse(JSON.stringify(DEFAULT_STATE));
+  }
+}
+
+function saveState(skipEditIncrement) {
+  if (!skipEditIncrement) {
+    state.editsSinceBackup = (Number(state.editsSinceBackup) || 0) + 1;
+  }
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+  renderHeaderNav();
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toastBanner');
+  if (!el) return;
+  el.innerHTML = msg;
+  el.style.display = 'flex';
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => {
+    el.style.display = 'none';
+  }, 3400);
+}
+
+function promptRenameSanctuary() {
+  const next = prompt('Customize your Sanctuary Header Title:', state.sanctuaryTitle || 'The Bookish & Storyteller’s Sanctuary');
+  if (next && next.trim()) {
+    state.sanctuaryTitle = next.trim();
+    saveState();
+    renderAll();
+    showToast('🪶 Updated Sanctuary Title!');
+  }
+}
+
+/* ==========================================================================
+   WING & SUB-TAB NAVIGATION (CONCISE LABELS + AUTO-COLLAPSING ROOM TIPS)
+   ========================================================================== */
+const WING_TABS = {
+  reader: [
+    { id: 'bookshelf', icon: '🏛️', label: 'Bookshelf' },
+    { id: 'reading-log', icon: '📖', label: 'Reading Log' },
+    { id: 'tbr-wheel', icon: '🎡', label: 'TBR Wheel' },
+    { id: 'page-timer', icon: '🕯️', label: 'Timer & Cat' },
+    { id: 'quotes', icon: '🪶', label: 'Quotes' }
+  ],
+  writer: [
+    { id: 'snowflake', icon: '❄️', label: 'Snowflake' },
+    { id: 'characters', icon: '🎭', label: 'Characters' },
+    { id: 'corkboard', icon: '📌', label: 'Scenes' },
+    { id: 'worldbuilding', icon: '🗺️', label: 'Lore' },
+    { id: 'typewriter', icon: '⌨️', label: 'Typewriter' }
+  ],
+  guide: [
+    { id: 'handbook', icon: '📜', label: 'User Guide' },
+    { id: 'settings', icon: '⚙️', label: 'Setup & Backup' }
+  ]
+};
+
+function setLiteraryTheme(themeId) {
+  state.theme = themeId;
+  document.documentElement.setAttribute('data-theme', themeId);
+  document.querySelectorAll('.theme-swatch-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.id === 'th-' + themeId);
+  });
+  saveState(true);
+  if (state.activeTab === 'tbr-wheel') drawTBRWheelCanvas();
+}
+
+function switchWing(wingId) {
+  state.activeWing = wingId;
+  state.activeTab = WING_TABS[wingId][0].id;
+  document.getElementById('wing-reader').classList.toggle('active', wingId === 'reader');
+  document.getElementById('wing-writer').classList.toggle('active', wingId === 'writer');
+  document.getElementById('wing-guide').classList.toggle('active', wingId === 'guide');
+  saveState(true);
+  renderAll();
+}
+
+function switchTab(tabId) {
+  state.activeTab = tabId;
+  if (!state.visitedTabs) state.visitedTabs = {};
+  if (!state.visitedTabs[tabId]) {
+    state.visitedTabs[tabId] = true;
+    state.guideOpen = true;
+  } else {
+    state.guideOpen = false;
+  }
+  saveState(true);
+  renderAll();
+}
+
+function toggleGuideRibbon() {
+  state.guideOpen = !state.guideOpen;
+  saveState(true);
+  renderAll();
+}
+
+function renderHeaderNav() {
+  const titleEl = document.getElementById('headerSanctuaryTitle');
+  if (titleEl) titleEl.textContent = state.sanctuaryTitle || 'The Bookish & Storyteller’s Sanctuary';
+
+  const tabsContainer = document.getElementById('subnavTabs');
+  const statsContainer = document.getElementById('headerQuickStats');
+  if (!tabsContainer || !statsContainer) return;
+
+  const tabs = WING_TABS[state.activeWing] || WING_TABS.reader;
+  tabsContainer.innerHTML = tabs.map(t => `
+    <button class="subnav-tab ${state.activeTab === t.id ? 'active' : ''}" onclick="switchTab('${t.id}')">
+      <span>${t.icon}</span>${t.label}
+    </button>
+  `).join('');
+
+  const finishedCount = state.books.filter(b => b.status === 'finished').length;
+  const totalPages = state.books.reduce((s, b) => s + (Number(b.pagesRead) || 0), 0);
+  const totalSceneWords = state.scenes.reduce((s, sc) => s + (Number(sc.words) || 0), 0);
+
+  const needsBackup = (Number(state.editsSinceBackup) || 0) >= 3 || !state.lastBackupDate;
+  const backupLabel = needsBackup
+    ? '⚠️ Back up now (.json)'
+    : ('💾 Backed up (' + state.lastBackupDate + ')');
+
+  statsContainer.innerHTML = `
+    <span>📚 ${finishedCount}/${state.goals.yearlyBooksTarget}</span>
+    <span>•</span>
+    <span>📄 ${totalPages.toLocaleString()}p</span>
+    <span>•</span>
+    <span>✒️ ${totalSceneWords.toLocaleString()}w</span>
+    <button class="btn btn-sm ${needsBackup ? 'backup-urgent-btn' : 'btn-vellum'}" style="padding:3px 9px;font-size:11px;" onclick="exportSanctuaryJSON()" title="Download a 1-click .json backup so your library is never lost if browser cache is cleared">
+      ${backupLabel}
+    </button>
+    <button class="btn btn-sm btn-vellum" style="padding:3px 9px;font-size:11px;border-color:#D4A359;" onclick="downloadShelfiePostcardPNG()" title="Download a shareable 1080x1350 Bookish Wrap & Shelfie PNG card for TikTok / Bookstagram">
+      📸 Shelfie PNG
+    </button>
+    <button class="btn btn-sm btn-vellum" style="padding:3px 9px;font-size:11px;border-color:#D4A359;" onclick="openBookishResetModal()">
+      🧹 Reset (0)
+    </button>
+  `;
+}
+
+/* ==========================================================================
+   ROOM QUICK GUIDES (AUTO-COLLAPSED AFTER FIRST VISIT)
+   ========================================================================== */
+const ROOM_GUIDES = {
+  'bookshelf': {
+    title: '3D Walnut Bookcase — Master Library, Genre Shelves & 3D TBR',
+    steps: [
+      '1️⃣ Auto-Expanding Shelves: Each walnut shelf holds 10 volumes and automatically spawns a new tier underneath as your collection grows!',
+      '2️⃣ 3 Shelf Modes: Switch between "🏛️ All Books", "🗂️ Genre Shelves", and "⏳ 3D TBR", or click "📸 Share Shelfie Card (.PNG)" to download a social media wrap card.',
+      '3️⃣ Full Customization: Toggle Reading Goals on/off, add custom genres, and click any book spine to edit every detail.'
+    ]
+  },
+  'reading-log': {
+    title: 'Filterable Reading Log & Full Book Editor',
+    steps: [
+      '1️⃣ Multi-Filter Bar: Filter by Star Rating (5★–1★), Genre, Reading Status, or keyword search.',
+      '2️⃣ Full Customization: Click "✏️ Edit" on any volume to modify its title, author, genre, spine color, page count, rating, quote, or review.'
+    ]
+  },
+  'tbr-wheel': {
+    title: 'Brass TBR Roulette Wheel & Custom Genres',
+    steps: [
+      '1️⃣ Any Genre Welcome: Choose from 14+ built-in genres OR type your own custom genre when adding a TBR book.',
+      '2️⃣ Filter Before Spinning: Click any genre pill above the wheel to spin only among that genre, then promote the winner in one click.'
+    ]
+  },
+  'page-timer': {
+    title: 'Candlelight Page Timer & Barnaby the Library Cat Companion',
+    steps: [
+      '1️⃣ Start the timer while reading — Barnaby the Archivist Cat and your brass candle animate alongside you (with optional Hearth or Rain soundscapes).',
+      '2️⃣ Log your Ending Page when finished to automatically update your book progress, reading speed, and Daily/Weekly/Monthly Goals.'
+    ]
+  },
+  'quotes': {
+    title: 'Commonplace Book — Literary Passages & Margin Notes',
+    steps: [
+      '1️⃣ Record quotes, page numbers, theme tags, and personal margin annotations.',
+      '2️⃣ Filter passages by tag or click "✏️ Edit" on any quote card.'
+    ]
+  },
+  'snowflake': {
+    title: 'Customizable 10-Step Snowflake Novel Studio',
+    steps: [
+      '1️⃣ Edit your Novel Title, Subtitle, Genre, Word Target, and customize step titles/prompts.',
+      '2️⃣ Develop your story from a 1-sentence logline to a full manuscript.'
+    ]
+  },
+  'characters': {
+    title: 'Character Dossiers & Cast Profiles',
+    steps: [
+      '1️⃣ Add or click "✏️" on any character card to edit their Role, Archetype, Goal, Wound, Secret, and Voice Quirk.'
+    ]
+  },
+  'corkboard': {
+    title: 'Scene Corkboard & Pacing Tracker',
+    steps: [
+      '1️⃣ Pin scene cards or click "✏️" on any card to customize its chapter, POV, setting, word count, and conflict beat.'
+    ]
+  },
+  'worldbuilding': {
+    title: 'Worldbuilding & Lore Compendium',
+    steps: [
+      '1️⃣ Create custom Lore Categories and edit or expand any worldbuilding entry anytime.'
+    ]
+  },
+  'typewriter': {
+    title: 'Distraction-Free Typewriter Studio & Scriptorium Cat',
+    steps: [
+      '1️⃣ Write alongside Barnaby by candlelight with live word count and 1-click .txt export.'
+    ]
+  }
+};
+
+function renderGuideRibbon(tabId) {
+  const g = ROOM_GUIDES[tabId];
+  if (!g) return '';
+  return `
+    <div class="guide-ribbon">
+      <div class="guide-ribbon-head" onclick="toggleGuideRibbon()">
+        <div class="guide-ribbon-title">
+          <span>📜 Room Tip: ${g.title}</span>
+        </div>
+        <span style="font-size:12px;font-weight:700;color:var(--text-muted);">
+          ${state.guideOpen ? 'Hide Tip ▲' : 'Show Room Tip ▼'}
+        </span>
+      </div>
+      ${state.guideOpen ? `
+        <div class="guide-ribbon-grid">
+          ${g.steps.map((s, i) => `
+            <div class="guide-step-box">
+              <span class="guide-step-tag">Tip 0${i + 1}</span>
+              <div>${s}</div>
+            </div>
+          `).join('')}
+        </div>
+      ` : ''}
+    </div>
+  `;
+}
+
+/* ==========================================================================
+   MAIN DISPATCHER
+   ========================================================================== */
+function renderAll() {
+  renderHeaderNav();
+  const main = document.getElementById('folioMain');
+  if (!main) return;
+
+  const t = state.activeTab;
+  if (t === 'bookshelf') main.innerHTML = renderBookshelfRoom();
+  else if (t === 'reading-log') main.innerHTML = renderReadingLogRoom();
+  else if (t === 'tbr-wheel') {
+    main.innerHTML = renderTBRWheelRoom();
+    drawTBRWheelCanvas();
+  }
+  else if (t === 'page-timer') main.innerHTML = renderPageTimerRoom();
+  else if (t === 'quotes') main.innerHTML = renderQuotesRoom();
+  else if (t === 'snowflake') main.innerHTML = renderSnowflakeRoom();
+  else if (t === 'characters') main.innerHTML = renderCharactersRoom();
+  else if (t === 'corkboard') main.innerHTML = renderCorkboardRoom();
+  else if (t === 'worldbuilding') main.innerHTML = renderWorldbuildingRoom();
+  else if (t === 'typewriter') main.innerHTML = renderTypewriterRoom();
+  else if (t === 'handbook') main.innerHTML = renderHandbookRoom();
+  else if (t === 'settings') main.innerHTML = renderSettingsRoom();
+}
+
+/* ==========================================================================
+   TOGGLEABLE DAILY, WEEKLY, MONTHLY & YEARLY READING GOALS PANEL
+   ========================================================================== */
+function renderReadingGoalsPanel() {
+  const g = state.goals;
+  const finishedBooks = state.books.filter(b => b.status === 'finished').length;
+  const totalPagesRead = state.books.reduce((s, b) => s + (Number(b.pagesRead) || 0), 0);
+
+  const dailyPct = Math.min(100, Math.round((g.dailyPagesCurrent / Math.max(1, g.dailyPagesTarget)) * 100));
+  const weeklyPct = Math.min(100, Math.round((g.weeklyPagesCurrent / Math.max(1, g.weeklyPagesTarget)) * 100));
+  const monthlyPct = Math.min(100, Math.round((g.monthlyPagesCurrent / Math.max(1, g.monthlyPagesTarget)) * 100));
+  const yearlyBookPct = Math.min(100, Math.round((finishedBooks / Math.max(1, g.yearlyBooksTarget)) * 100));
+  const yearlyPagePct = Math.min(100, Math.round((totalPagesRead / Math.max(1, g.yearlyPagesTarget)) * 100));
+
+  return `
+    <div class="folio-card" style="margin-bottom:22px;padding:16px 20px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="font-size:20px;">🎯</span>
+          <div>
+            <strong class="serif" style="font-size:20px;">Reading Goals (Daily • Weekly • Monthly • Yearly)</strong>
+            <span style="font-size:12px;color:var(--text-muted);margin-left:8px;">Click any target to customize</span>
+          </div>
+        </div>
+        <button class="btn btn-sm ${state.showReadingGoals ? 'btn-burgundy' : 'btn-vellum'}" onclick="toggleReadingGoalsVisibility()">
+          ${state.showReadingGoals ? '👁️ Hide Goals' : '🎯 Show Goals'}
+        </button>
+      </div>
+
+      ${state.showReadingGoals ? `
+        <div class="grid-4" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border-vellum);">
+          <div style="background:var(--bg-parchment);padding:14px;border-radius:12px;border:1px solid var(--border-vellum);">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--accent-burgundy);">☀️ Daily Pages</span>
+              <button class="btn btn-vellum btn-sm" style="padding:2px 7px;font-size:10.5px;" onclick="promptEditGoal('daily')">⚙️ Set</button>
+            </div>
+            <div class="serif" style="font-size:26px;margin:4px 0;">
+              ${g.dailyPagesCurrent} / ${g.dailyPagesTarget} <span style="font-size:14px;font-weight:500;">pgs</span>
+            </div>
+            <div style="height:6px;background:var(--bg-recessed);border-radius:99px;overflow:hidden;margin:6px 0;">
+              <div style="width:${dailyPct}%;height:100%;background:var(--accent-burgundy);"></div>
+            </div>
+            <div style="display:flex;gap:5px;margin-top:8px;">
+              <button class="btn btn-vellum btn-sm" style="flex:1;" onclick="adjustGoalProgress('dailyPagesCurrent', 5)">+5</button>
+              <button class="btn btn-vellum btn-sm" style="flex:1;" onclick="adjustGoalProgress('dailyPagesCurrent', 15)">+15</button>
+              <button class="btn btn-vellum btn-sm" onclick="adjustGoalProgress('dailyPagesCurrent', -g.dailyPagesCurrent)" title="Reset Today">↺</button>
+            </div>
+          </div>
+
+          <div style="background:var(--bg-parchment);padding:14px;border-radius:12px;border:1px solid var(--border-vellum);">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--accent-moss);">📅 Weekly Goal</span>
+              <button class="btn btn-vellum btn-sm" style="padding:2px 7px;font-size:10.5px;" onclick="promptEditGoal('weekly')">⚙️ Set</button>
+            </div>
+            <div class="serif" style="font-size:26px;margin:4px 0;">
+              ${g.weeklyPagesCurrent} / ${g.weeklyPagesTarget} <span style="font-size:14px;font-weight:500;">pgs</span>
+            </div>
+            <div style="font-size:12px;color:var(--text-muted);margin-bottom:4px;">
+              Books: <strong>${g.weeklyBooksCurrent} / ${g.weeklyBooksTarget}</strong>
+              <button class="btn btn-vellum btn-sm" style="padding:1px 6px;font-size:10px;margin-left:4px;" onclick="adjustGoalProgress('weeklyBooksCurrent', 1)">+1</button>
+            </div>
+            <div style="height:6px;background:var(--bg-recessed);border-radius:99px;overflow:hidden;">
+              <div style="width:${weeklyPct}%;height:100%;background:var(--accent-moss);"></div>
+            </div>
+          </div>
+
+          <div style="background:var(--bg-parchment);padding:14px;border-radius:12px;border:1px solid var(--border-vellum);">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:11px;font-weight:700;text-transform:uppercase;color:#9A6B26;">🌙 Monthly Goal</span>
+              <button class="btn btn-vellum btn-sm" style="padding:2px 7px;font-size:10.5px;" onclick="promptEditGoal('monthly')">⚙️ Set</button>
+            </div>
+            <div class="serif" style="font-size:26px;margin:4px 0;">
+              ${g.monthlyBooksCurrent} / ${g.monthlyBooksTarget} <span style="font-size:14px;font-weight:500;">books</span>
+            </div>
+            <div style="font-size:12px;color:var(--text-muted);margin-bottom:4px;">
+              Pages: <strong>${g.monthlyPagesCurrent} / ${g.monthlyPagesTarget}</strong> (${monthlyPct}%)
+            </div>
+            <div style="height:6px;background:var(--bg-recessed);border-radius:99px;overflow:hidden;">
+              <div style="width:${monthlyPct}%;height:100%;background:var(--accent-brass);"></div>
+            </div>
+          </div>
+
+          <div style="background:var(--bg-parchment);padding:14px;border-radius:12px;border:1px solid var(--border-vellum);">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--accent-burgundy);">🏆 Yearly Goal</span>
+              <button class="btn btn-vellum btn-sm" style="padding:2px 7px;font-size:10.5px;" onclick="promptEditGoal('yearly')">⚙️ Set</button>
+            </div>
+            <div class="serif" style="font-size:26px;margin:4px 0;">
+              ${finishedBooks} / ${g.yearlyBooksTarget} <span style="font-size:14px;font-weight:500;">books (${yearlyBookPct}%)</span>
+            </div>
+            <div style="font-size:12px;color:var(--text-muted);margin-bottom:4px;">
+              Pages: <strong>${totalPagesRead.toLocaleString()} / ${g.yearlyPagesTarget.toLocaleString()}</strong> (${yearlyPagePct}%)
+            </div>
+            <div style="height:6px;background:var(--bg-recessed);border-radius:99px;overflow:hidden;">
+              <div style="width:${yearlyBookPct}%;height:100%;background:var(--accent-burgundy);"></div>
+            </div>
+          </div>
+        </div>
+      ` : ''}
+    </div>
+  `;
+}
+
+function toggleReadingGoalsVisibility() {
+  state.showReadingGoals = !state.showReadingGoals;
+  saveState(true);
+  renderAll();
+}
+
+function adjustGoalProgress(key, delta) {
+  state.goals[key] = Math.max(0, (Number(state.goals[key]) || 0) + delta);
+  if (key === 'dailyPagesCurrent' && delta > 0) {
+    state.goals.weeklyPagesCurrent = (Number(state.goals.weeklyPagesCurrent) || 0) + delta;
+    state.goals.monthlyPagesCurrent = (Number(state.goals.monthlyPagesCurrent) || 0) + delta;
+  }
+  saveState();
+  renderAll();
+}
+
+function promptEditGoal(period) {
+  const g = state.goals;
+  if (period === 'daily') {
+    const t = prompt('Set your Daily Reading Page Goal:', g.dailyPagesTarget);
+    if (t !== null) g.dailyPagesTarget = Math.max(1, parseInt(t, 10) || 30);
+  } else if (period === 'weekly') {
+    const tp = prompt('Set your Weekly Page Goal:', g.weeklyPagesTarget);
+    if (tp !== null) g.weeklyPagesTarget = Math.max(1, parseInt(tp, 10) || 200);
+    const tb = prompt('Set your Weekly Book Goal:', g.weeklyBooksTarget);
+    if (tb !== null) g.weeklyBooksTarget = Math.max(1, parseInt(tb, 10) || 1);
+  } else if (period === 'monthly') {
+    const tb = prompt('Set your Monthly Book Goal:', g.monthlyBooksTarget);
+    if (tb !== null) g.monthlyBooksTarget = Math.max(1, parseInt(tb, 10) || 3);
+    const tp = prompt('Set your Monthly Page Goal:', g.monthlyPagesTarget);
+    if (tp !== null) g.monthlyPagesTarget = Math.max(1, parseInt(tp, 10) || 900);
+  } else if (period === 'yearly') {
+    const tb = prompt('Set your Yearly Book Goal:', g.yearlyBooksTarget);
+    if (tb !== null) g.yearlyBooksTarget = Math.max(1, parseInt(tb, 10) || 24);
+    const tp = prompt('Set your Yearly Page Goal:', g.yearlyPagesTarget);
+    if (tp !== null) g.yearlyPagesTarget = Math.max(1, parseInt(tp, 10) || 8000);
+  }
+  saveState();
+  renderAll();
+  showToast('🎯 Updated your personal reading goals!');
+}
+
+/* ==========================================================================
+   WING I, ROOM 1: 3D WALNUT BOOKCASE (AUTO-EXPANDING + GENRE SHELVES + TBR SHELF)
+   ========================================================================== */
+function renderBookshelfRoom() {
+  const selBook = state.books.find(b => b.id === state.selectedBookId) || state.books[0];
+  const finishedCount = state.books.filter(b => b.status === 'finished').length;
+
+  let bookcaseInteriorHTML = '';
+
+  if (state.bookcaseMode === 'master') {
+    const filteredBooks = state.books.filter(b => {
+      if (state.shelfFilter === 'all') return true;
+      if (state.shelfFilter === 'finished') return b.status === 'finished';
+      if (state.shelfFilter === 'reading') return b.status === 'reading';
+      if (state.shelfFilter === '5star') return Number(b.rating) === 5;
+      return b.genre === state.shelfFilter;
+    });
+
+    const shelves = [];
+    for (let i = 0; i < filteredBooks.length; i += 10) {
+      shelves.push(filteredBooks.slice(i, i + 10));
+    }
+    const minShelves = Math.max(2, shelves.length + (state.extraEmptyShelves || 0));
+    while (shelves.length < minShelves) shelves.push([]);
+
+    bookcaseInteriorHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn btn-sm ${state.shelfFilter === 'all' ? 'btn-brass' : 'btn-vellum'}" onclick="setShelfFilter('all')">All (${state.books.length})</button>
+          <button class="btn btn-sm ${state.shelfFilter === 'finished' ? 'btn-brass' : 'btn-vellum'}" onclick="setShelfFilter('finished')">Finished (${finishedCount})</button>
+          <button class="btn btn-sm ${state.shelfFilter === 'reading' ? 'btn-brass' : 'btn-vellum'}" onclick="setShelfFilter('reading')">Reading</button>
+          <button class="btn btn-sm ${state.shelfFilter === '5star' ? 'btn-brass' : 'btn-vellum'}" onclick="setShelfFilter('5star')">★ 5-Star</button>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <button class="btn btn-sm btn-vellum" onclick="addEmptyShelfTier()">➕ Add Shelf Tier</button>
+        </div>
+      </div>
+
+      ${shelves.map((shelfBooks, sIdx) => `
+        <div class="shelf-wing-label">🏛️ Shelf Tier ${sIdx + 1} (${shelfBooks.length}/10)</div>
+        <div class="shelf-tier">
+          <div class="shelf-prop" title="Library Bookend">${sIdx % 2 === 0 ? '🦉' : '🪴'}</div>
+          ${shelfBooks.length > 0 ? shelfBooks.map(b => render3DBookSpine(b, false)).join('') : `
+            <div style="color:rgba(247,241,229,0.65);font-family:'Cormorant Garamond',Georgia,serif;font-size:18px;padding:0 16px 24px;font-style:italic;">
+              Shelf Tier ${sIdx + 1} is ready for your next volumes...
+            </div>
+          `}
+          <div class="shelf-prop">${sIdx % 2 === 0 ? '🌍' : '🫖'}</div>
+          <div class="shelf-prop">${sIdx % 2 === 0 ? '🕯️' : '⏳'}</div>
+        </div>
+        <div class="shelf-plank" style="${sIdx === shelves.length - 1 ? 'margin-bottom:0;' : ''}"></div>
+      `).join('')}
+    `;
+  } else if (state.bookcaseMode === 'genres') {
+    const genresWithBooks = [];
+    state.genres.forEach(gName => {
+      const gBooks = state.books.filter(b => b.genre.toLowerCase() === gName.toLowerCase());
+      if (gBooks.length > 0) genresWithBooks.push({ genre: gName, books: gBooks });
+    });
+    state.books.forEach(b => {
+      if (!genresWithBooks.some(x => x.genre.toLowerCase() === (b.genre || '').toLowerCase())) {
+        genresWithBooks.push({ genre: b.genre || 'General', books: [b] });
+      }
+    });
+
+    bookcaseInteriorHTML = `
+      <div style="margin-bottom:14px;color:rgba(247,241,229,0.85);font-size:13px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <span>🗂️ <strong>Genre-by-Genre Shelves:</strong> Dedicated walnut shelf for each genre in your library.</span>
+        <button class="btn btn-brass btn-sm" onclick="promptAddCustomGenre()">➕ New Genre</button>
+      </div>
+      ${genresWithBooks.length === 0 ? `
+        <div class="shelf-wing-label">🏷️ Genre Shelves (0 Volumes)</div>
+        <div class="shelf-tier">
+          <div class="shelf-prop">🦉</div>
+          <div style="color:rgba(247,241,229,0.65);font-family:'Cormorant Garamond',Georgia,serif;font-size:18px;padding:0 16px 24px;font-style:italic;">
+            Your Genre Shelves are currently empty — add a book below and its genre shelf will appear automatically!
+          </div>
+          <div class="shelf-prop">🕯️</div>
+        </div>
+        <div class="shelf-plank" style="margin-bottom:0;"></div>
+      ` : genresWithBooks.map((gGroup, gIdx) => `
+        <div class="shelf-wing-label">🏷️ ${gGroup.genre} (${gGroup.books.length})</div>
+        <div class="shelf-tier">
+          <div class="shelf-prop">${gIdx % 3 === 0 ? '🕯️' : gIdx % 3 === 1 ? '🦉' : '🌿'}</div>
+          ${gGroup.books.map(b => render3DBookSpine(b, false)).join('')}
+          <div class="shelf-prop">${gIdx % 2 === 0 ? '🪶' : '☕'}</div>
+        </div>
+        <div class="shelf-plank" style="${gIdx === genresWithBooks.length - 1 ? 'margin-bottom:0;' : ''}"></div>
+      `).join('')}
+    `;
+  } else if (state.bookcaseMode === 'tbr') {
+    const tbrShelves = [];
+    for (let i = 0; i < state.tbrList.length; i += 10) {
+      tbrShelves.push(state.tbrList.slice(i, i + 10));
+    }
+    if (tbrShelves.length === 0) tbrShelves.push([]);
+
+    bookcaseInteriorHTML = `
+      <div style="margin-bottom:14px;color:rgba(247,241,229,0.88);font-size:13px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <span>⏳ <strong>3D TBR Shelf:</strong> Click any TBR spine below to move it to "Currently Reading"!</span>
+        <button class="btn btn-brass btn-sm" onclick="switchTab('tbr-wheel')">🎡 Spin TBR Wheel</button>
+      </div>
+      ${tbrShelves.map((tSlice, tIdx) => `
+        <div class="shelf-wing-label">⏳ TBR Tier ${tIdx + 1} (${tSlice.length} Queued)</div>
+        <div class="shelf-tier">
+          <div class="shelf-prop">⏳</div>
+          ${tSlice.length > 0 ? tSlice.map(tItem => render3DBookSpine({
+            id: tItem.id,
+            title: tItem.title,
+            author: tItem.author,
+            pagesTotal: tItem.pages || 350,
+            rating: 0,
+            spineColor: tItem.spineColor || '#5D334C',
+            genre: tItem.genre || 'TBR'
+          }, true)).join('') : `
+            <div style="color:rgba(247,241,229,0.65);font-family:'Cormorant Garamond',Georgia,serif;font-size:18px;padding:0 16px 24px;font-style:italic;">
+              Your TBR Shelf is empty! Add upcoming reads in the TBR Wheel tab.
+            </div>
+          `}
+          <div class="shelf-prop">🕯️</div>
+        </div>
+        <div class="shelf-plank" style="${tIdx === tbrShelves.length - 1 ? 'margin-bottom:0;' : ''}"></div>
+      `).join('')}
+    `;
+  }
+
+  return `
+    ${renderGuideRibbon('bookshelf')}
+
+    <!-- TOGGLEABLE DAILY / WEEKLY / MONTHLY / YEARLY GOALS -->
+    ${renderReadingGoalsPanel()}
+
+    <!-- 3D CARVED WALNUT & BRASS BOOKCASE WITH 3 VIEW MODES & SHELFIE PNG EXPORT -->
+    <div class="bookcase-frame">
+      <div class="bookcase-crown">
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <div class="brass-plaque">🏛️ 3D Walnut Bookcase</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn btn-sm ${state.bookcaseMode === 'master' ? 'btn-brass' : 'btn-vellum'}" onclick="setBookcaseMode('master')">
+              🏛️ All Books (${state.books.length})
+            </button>
+            <button class="btn btn-sm ${state.bookcaseMode === 'genres' ? 'btn-brass' : 'btn-vellum'}" onclick="setBookcaseMode('genres')">
+              🗂️ Genre Shelves
+            </button>
+            <button class="btn btn-sm ${state.bookcaseMode === 'tbr' ? 'btn-brass' : 'btn-vellum'}" onclick="setBookcaseMode('tbr')">
+              ⏳ 3D TBR (${state.tbrList.length})
+            </button>
+            <button class="btn btn-sm btn-brass" onclick="downloadShelfiePostcardPNG()" title="Generate a shareable 1080x1350 PNG card of your bookshelf & stats!">
+              📸 Share Shelfie Card (.PNG)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      ${bookcaseInteriorHTML}
+    </div>
+
+    <!-- SELECTED BOOK FOLIO INSPECTOR + SHELVE NEW BOOK -->
+    <div class="grid-2">
+      ${selBook ? renderSelectedBookInspector(selBook) : `
+        <div class="folio-card" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:36px;">
+          <div style="font-size:42px;margin-bottom:10px;">📚</div>
+          <h3 class="serif" style="font-size:24px;margin-bottom:6px;">Your 3D Walnut Library is Ready</h3>
+          <p style="font-size:13.5px;color:var(--text-muted);max-width:380px;">
+            Use the form on the right to shelve your first volume onto your bookcase, or click <strong>"🧹 Reset (0)"</strong> in the top bar if you want to restore the sample collection.
+          </p>
+        </div>
+      `}
+
+      <div class="folio-card">
+        <div class="folio-card-header">
+          <div class="folio-card-title">➕ Shelve a New Volume</div>
+          <button class="btn btn-vellum btn-sm" onclick="promptAddCustomGenre()">🏷️ + New Genre</button>
+        </div>
+        <div style="display:grid;gap:10px;">
+          <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:10px;">
+            <input type="text" id="nbTitle" placeholder="Book Title (e.g., The Starless Sea)">
+            <input type="text" id="nbAuthor" placeholder="Author Name">
+          </div>
+          <div style="display:grid;grid-template-columns:1.2fr 0.8fr 1fr;gap:10px;">
+            <select id="nbGenre" onchange="handleGenreSelectChange(this, 'nbCustomGenreWrap')">
+              ${state.genres.map(g => `<option value="${g}">${g}</option>`).join('')}
+              <option value="__custom__">➕ Type Custom Genre...</option>
+            </select>
+            <input type="number" id="nbPages" placeholder="Pages" value="380" min="20" max="3000">
+            <select id="nbStatus">
+              <option value="finished">✓ Finished Read</option>
+              <option value="reading">📖 Currently Reading</option>
+            </select>
+          </div>
+          <div id="nbCustomGenreWrap" style="display:none;">
+            <input type="text" id="nbCustomGenreInput" placeholder="Enter your new custom genre (e.g., Spicy Faerie Romance, Cyberpunk)...">
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:center;">
+            <select id="nbRating">
+              <option value="5">★★★★★ (5 Stars — Favorite)</option>
+              <option value="4">★★★★☆ (4 Stars — Loved It)</option>
+              <option value="3">★★★☆☆ (3 Stars — Good)</option>
+              <option value="2">★★☆☆☆ (2 Stars)</option>
+              <option value="1">★☆☆☆☆ (1 Star)</option>
+            </select>
+            <select id="nbSpineColor" onchange="document.getElementById('nbCustomColorPicker').value = this.value">
+              ${SPINE_PALETTE.map(c => `<option value="${c.hex}">🎨 Spine: ${c.name}</option>`).join('')}
+            </select>
+            <input type="color" id="nbCustomColorPicker" value="#7C2D36" title="Or pick any custom HEX spine color!">
+          </div>
+          <input type="text" id="nbTropes" placeholder="Tropes / Themes (e.g., Enemies to Lovers, Secret Society)">
+          <input type="text" id="nbQuote" placeholder="Favorite Quote (auto-syncs to Commonplace Quotes)...">
+          <textarea id="nbReview" rows="2" placeholder="Your literary review & reflections..."></textarea>
+          <button class="btn btn-burgundy" onclick="addNewBookToShelf()">📚 Place Volume onto 3D Bookcase</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderSelectedBookInspector(selBook) {
+  const isEditing = state.editingBookId === selBook.id;
+  if (isEditing) {
+    return `
+      <div class="folio-card">
+        <div class="folio-card-header">
+          <div class="folio-card-title">✏️ Edit Volume Details</div>
+          <button class="btn btn-vellum btn-sm" onclick="cancelEditBook()">Cancel</button>
+        </div>
+        <div style="display:grid;gap:9px;">
+          <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:8px;">
+            <input type="text" id="ebTitle" value="${selBook.title}">
+            <input type="text" id="ebAuthor" value="${selBook.author}">
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 0.7fr 0.7fr 0.8fr;gap:8px;">
+            <select id="ebGenre">
+              ${state.genres.map(g => `<option value="${g}" ${g === selBook.genre ? 'selected' : ''}>${g}</option>`).join('')}
+            </select>
+            <input type="number" id="ebPagesRead" value="${selBook.pagesRead}" title="Pages Read">
+            <input type="number" id="ebPagesTotal" value="${selBook.pagesTotal}" title="Total Pages">
+            <select id="ebStatus">
+              <option value="finished" ${selBook.status === 'finished' ? 'selected' : ''}>Finished</option>
+              <option value="reading" ${selBook.status === 'reading' ? 'selected' : ''}>Reading</option>
+            </select>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;">
+            <select id="ebRating">
+              ${[5,4,3,2,1].map(r => `<option value="${r}" ${Number(selBook.rating) === r ? 'selected' : ''}>${'★'.repeat(r)} (${r} Stars)</option>`).join('')}
+            </select>
+            <input type="color" id="ebSpineColor" value="${selBook.spineColor || '#7C2D36'}" title="Custom Spine Color">
+          </div>
+          <input type="text" id="ebTropes" value="${selBook.tropes || ''}" placeholder="Tropes">
+          <input type="text" id="ebQuote" value="${selBook.favoriteQuote || ''}" placeholder="Favorite Quote">
+          <textarea id="ebReview" rows="3">${selBook.review || ''}</textarea>
+          <button class="btn btn-burgundy" onclick="saveEditedBook('${selBook.id}')">💾 Save Changes</button>
+        </div>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="folio-card">
+      <div class="folio-card-header">
+        <div>
+          <span class="badge ${selBook.status === 'finished' ? 'badge-moss' : 'badge-burgundy'}">
+            ${selBook.status === 'finished' ? '✓ Finished' : '📖 Reading'}
+          </span>
+          <span class="badge badge-brass" style="margin-left:5px;">${selBook.genre}</span>
+          <h2 class="folio-card-title" style="margin-top:4px;">${selBook.title}</h2>
+          <div style="font-size:13.5px;color:var(--text-muted);font-weight:600;">by ${selBook.author} • ${selBook.format || 'Hardcover'}</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:18px;color:var(--accent-brass);letter-spacing:2px;cursor:pointer;" title="Click to cycle star rating" onclick="cycleBookRating('${selBook.id}')">
+            ${'★'.repeat(selBook.rating)}${'☆'.repeat(5 - selBook.rating)}
+          </div>
+          <div style="font-size:11.5px;color:var(--text-muted);">${selBook.pagesRead} / ${selBook.pagesTotal} pages (${Math.round((selBook.pagesRead / selBook.pagesTotal) * 100)}%)</div>
+        </div>
+      </div>
+
+      <div style="background:var(--bg-recessed);padding:12px 15px;border-radius:10px;border-left:3px solid var(--accent-brass);font-family:'Cormorant Garamond',Georgia,serif;font-size:17.5px;font-style:italic;margin-bottom:12px;">
+        “${selBook.favoriteQuote || 'No quote recorded yet.'}”
+      </div>
+
+      <div style="font-size:13px;margin-bottom:10px;">
+        <strong>🏷️ Tropes:</strong> <span style="color:var(--text-muted);">${selBook.tropes || 'Classic Literary'}</span>
+      </div>
+
+      <div style="font-size:13.5px;margin-bottom:14px;">
+        <strong>🖋️ Review:</strong>
+        <p style="color:var(--text-ink);margin-top:4px;">${selBook.review || 'Add your review thoughts...'}</p>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;padding:10px;border-radius:9px;background:var(--bg-parchment);border:1px solid var(--border-vellum);flex-wrap:wrap;">
+        <span style="font-size:12px;font-weight:700;">Current Page:</span>
+        <input type="number" id="quickPageInput" value="${selBook.pagesRead}" min="0" max="${selBook.pagesTotal}" style="width:95px;padding:6px 10px;">
+        <span style="font-size:12px;color:var(--text-muted);">/ ${selBook.pagesTotal} pgs</span>
+        <button class="btn btn-burgundy btn-sm" onclick="updateSelectedBookPage('${selBook.id}')">Save Page</button>
+      </div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-vellum btn-sm" onclick="startEditBook('${selBook.id}')">✏️ Edit Volume</button>
+        ${selBook.status !== 'finished' ? `
+          <button class="btn btn-moss btn-sm" onclick="markBookFinished('${selBook.id}')">✓ Mark Finished</button>
+          <button class="btn btn-brass btn-sm" onclick="switchTab('page-timer')">🕯️ Timer</button>
+        ` : ''}
+        <button class="btn btn-vellum btn-sm" onclick="deleteBook('${selBook.id}')">🗑️ Remove</button>
+      </div>
+    </div>
+  `;
+}
+
+function render3DBookSpine(book, isTBRSpine) {
+  const pages = Number(book.pagesTotal) || 320;
+  const widthPx = Math.max(34, Math.min(56, Math.round(26 + (pages / 28))));
+  const hash = book.id.charCodeAt(book.id.length - 1) || 1;
+  const heightPx = 166 + ((hash * 7) % 26);
+  const isSel = !isTBRSpine && state.selectedBookId === book.id;
+
+  const clickAction = isTBRSpine
+    ? `promoteTBRWinnerToReading('${book.id}')`
+    : `selectBookOnShelf('${book.id}')`;
+
+  const tooltip = isTBRSpine
+    ? `⏳ TBR Volume: ${book.title} by ${book.author} (${book.genre}) — Click to Start Reading!`
+    : `${book.title} by ${book.author} (${book.genre} • ${book.pagesTotal} pages • ${book.rating}★)`;
+
+  return `
+    <div class="book-spine ${isSel ? 'selected-spine' : ''}"
+         style="width:${widthPx}px;height:${heightPx}px;background:${book.spineColor || '#7C2D36'};"
+         onclick="${clickAction}"
+         title="${tooltip}">
+      <div class="spine-gold-band"></div>
+      <div class="spine-title-vertical">${book.title}</div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;">
+        <div class="spine-rating-star">${isTBRSpine ? 'TBR' : '★'.repeat(book.rating || 5)}</div>
+        <div class="spine-gold-band"></div>
+      </div>
+      ${book.status === 'reading' ? '<div class="spine-ribbon" title="Currently Reading Bookmark"></div>' : ''}
+    </div>
+  `;
+}
+
+function setBookcaseMode(mode) {
+  state.bookcaseMode = mode;
+  saveState(true);
+  renderAll();
+}
+
+function addEmptyShelfTier() {
+  state.extraEmptyShelves = (state.extraEmptyShelves || 0) + 1;
+  saveState();
+  renderAll();
+  showToast('🏛️ Added a new carved walnut shelf tier below!');
+}
+
+function handleGenreSelectChange(selEl, wrapId) {
+  const wrap = document.getElementById(wrapId);
+  if (!wrap) return;
+  wrap.style.display = selEl.value === '__custom__' ? 'block' : 'none';
+}
+
+function promptAddCustomGenre() {
+  const g = prompt('Enter a new Genre name (e.g., Spicy Romance, Sci-Fi Opera, Folklore, Biography):');
+  if (g && g.trim()) {
+    const clean = g.trim();
+    if (!state.genres.includes(clean)) {
+      state.genres.push(clean);
+      saveState();
+      renderAll();
+      showToast(`🏷️ Added "${clean}" to your Genres!`);
+    }
+  }
+}
+
+function startEditBook(bookId) {
+  state.selectedBookId = bookId;
+  state.editingBookId = bookId;
+  renderAll();
+}
+
+function cancelEditBook() {
+  state.editingBookId = null;
+  renderAll();
+}
+
+function saveEditedBook(bookId) {
+  const b = state.books.find(x => x.id === bookId);
+  if (!b) return;
+  b.title = document.getElementById('ebTitle').value.trim() || b.title;
+  b.author = document.getElementById('ebAuthor').value.trim() || b.author;
+  b.genre = document.getElementById('ebGenre').value;
+  b.pagesRead = parseInt(document.getElementById('ebPagesRead').value, 10) || 0;
+  b.pagesTotal = Math.max(1, parseInt(document.getElementById('ebPagesTotal').value, 10) || 300);
+  b.status = document.getElementById('ebStatus').value;
+  b.rating = parseInt(document.getElementById('ebRating').value, 10) || 5;
+  b.spineColor = document.getElementById('ebSpineColor').value;
+  b.tropes = document.getElementById('ebTropes').value.trim();
+  b.favoriteQuote = document.getElementById('ebQuote').value.trim();
+  b.review = document.getElementById('ebReview').value.trim();
+  state.editingBookId = null;
+  saveState();
+  renderAll();
+  showToast(`💾 Updated "${b.title}"!`);
+}
+
+function selectBookOnShelf(bookId) {
+  state.selectedBookId = bookId;
+  state.editingBookId = null;
+  saveState(true);
+  renderAll();
+}
+
+function updateSelectedBookPage(bookId) {
+  const b = state.books.find(x => x.id === bookId);
+  const inp = document.getElementById('quickPageInput');
+  if (!b || !inp) return;
+  const newP = Math.min(b.pagesTotal, Math.max(0, parseInt(inp.value, 10) || 0));
+  const diff = Math.max(0, newP - b.pagesRead);
+  b.pagesRead = newP;
+  if (diff > 0) adjustGoalProgress('dailyPagesCurrent', diff);
+  if (b.pagesRead >= b.pagesTotal) b.status = 'finished';
+  saveState();
+  renderAll();
+  showToast(`📖 Updated "${b.title}" to page ${b.pagesRead}/${b.pagesTotal}!`);
+}
+
+function cycleBookRating(bookId) {
+  const b = state.books.find(x => x.id === bookId);
+  if (!b) return;
+  b.rating = (b.rating % 5) + 1;
+  saveState();
+  renderAll();
+}
+
+function setShelfFilter(f) {
+  state.shelfFilter = f;
+  saveState(true);
+  renderAll();
+}
+
+function addNewBookToShelf() {
+  const title = document.getElementById('nbTitle').value.trim();
+  const author = document.getElementById('nbAuthor').value.trim() || 'Unknown Author';
+  let genre = document.getElementById('nbGenre').value;
+  if (genre === '__custom__') {
+    const customG = document.getElementById('nbCustomGenreInput').value.trim();
+    genre = customG || 'General Fiction';
+    if (customG && !state.genres.includes(customG)) state.genres.push(customG);
+  }
+  const pages = parseInt(document.getElementById('nbPages').value, 10) || 320;
+  const status = document.getElementById('nbStatus').value;
+  const rating = parseInt(document.getElementById('nbRating').value, 10) || 5;
+  const spineColor = document.getElementById('nbCustomColorPicker').value || document.getElementById('nbSpineColor').value;
+  const tropes = document.getElementById('nbTropes').value.trim();
+  const quote = document.getElementById('nbQuote').value.trim();
+  const review = document.getElementById('nbReview').value.trim();
+
+  if (!title) {
+    showToast('📜 Please enter a book title first!');
+    return;
+  }
+
+  const newBook = {
+    id: 'b_' + Date.now(),
+    title,
+    author,
+    genre,
+    format: 'Hardcover',
+    status,
+    pagesTotal: pages,
+    pagesRead: status === 'finished' ? pages : Math.round(pages * 0.15),
+    rating,
+    spice: 1,
+    spineColor,
+    tropes: tropes || genre,
+    favoriteQuote: quote || 'A newly shelved treasure in the sanctuary.',
+    review: review || 'Added to personal library archive.'
+  };
+
+  state.books.unshift(newBook);
+  if (quote) {
+    state.commonplaceQuotes.unshift({
+      id: 'q_' + Date.now(),
+      quote,
+      bookTitle: title,
+      author,
+      page: 'Recorded on Shelving',
+      tag: genre,
+      note: review || 'Favorite passage from this volume.',
+      color: spineColor
+    });
+  }
+  state.selectedBookId = newBook.id;
+  saveState();
+  renderAll();
+  showToast(`📚 Shelved "${title}" (${genre}) onto your 3D Walnut Bookcase!`);
+}
+
+function markBookFinished(bookId) {
+  const b = state.books.find(x => x.id === bookId);
+  if (!b) return;
+  b.status = 'finished';
+  b.pagesRead = b.pagesTotal;
+  state.goals.weeklyBooksCurrent = (Number(state.goals.weeklyBooksCurrent) || 0) + 1;
+  state.goals.monthlyBooksCurrent = (Number(state.goals.monthlyBooksCurrent) || 0) + 1;
+  saveState();
+  renderAll();
+  showToast(`🎉 Finished "${b.title}"! Added to your finished shelf & goals.`);
+}
+
+function deleteBook(bookId) {
+  state.books = state.books.filter(x => x.id !== bookId);
+  if (state.books.length > 0) state.selectedBookId = state.books[0].id;
+  saveState();
+  renderAll();
+}
+
+/* ==========================================================================
+   WING I, ROOM 2: READING LOG & BOOK REVIEW ARCHIVE (WITH RATING & GENRE FILTERS!)
+   ========================================================================== */
+function renderReadingLogRoom() {
+  const filtered = state.books.filter(b => {
+    if (state.logFilterStatus !== 'all' && b.status !== state.logFilterStatus) return false;
+    if (state.logFilterRating !== 'all' && Number(b.rating) !== Number(state.logFilterRating)) return false;
+    if (state.logFilterGenre !== 'all' && b.genre !== state.logFilterGenre) return false;
+    if (state.logSearchQuery.trim()) {
+      const q = state.logSearchQuery.toLowerCase();
+      const match = (b.title + ' ' + b.author + ' ' + b.tropes + ' ' + b.genre + ' ' + b.review).toLowerCase().includes(q);
+      if (!match) return false;
+    }
+    return true;
+  });
+
+  return `
+    ${renderGuideRibbon('reading-log')}
+    <div class="folio-card">
+      <div class="folio-card-header">
+        <div>
+          <div class="folio-card-title">📖 Reading Log & Review Archive (${filtered.length})</div>
+          <div style="font-size:12.5px;color:var(--text-muted);">Filter by Star Rating, Genre, Status, or keyword</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-brass btn-sm" onclick="downloadShelfiePostcardPNG()">📸 Share Shelfie PNG</button>
+          <button class="btn btn-vellum btn-sm" onclick="promptAddCustomGenre()">🏷️ + Genre</button>
+          <button class="btn btn-burgundy btn-sm" onclick="switchTab('bookshelf')">➕ Add Book</button>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;padding:14px;background:var(--bg-recessed);border-radius:12px;margin-bottom:18px;align-items:end;">
+        <div>
+          <label style="font-size:11px;font-weight:700;color:var(--text-muted);">Status</label>
+          <select onchange="setLogFilter('status', this.value)">
+            <option value="all" ${state.logFilterStatus === 'all' ? 'selected' : ''}>All (${state.books.length})</option>
+            <option value="finished" ${state.logFilterStatus === 'finished' ? 'selected' : ''}>✓ Finished</option>
+            <option value="reading" ${state.logFilterStatus === 'reading' ? 'selected' : ''}>📖 Reading</option>
+          </select>
+        </div>
+
+        <div>
+          <label style="font-size:11px;font-weight:700;color:var(--text-muted);">Star Rating</label>
+          <select onchange="setLogFilter('rating', this.value)">
+            <option value="all" ${state.logFilterRating === 'all' ? 'selected' : ''}>★ All Ratings</option>
+            <option value="5" ${state.logFilterRating === '5' ? 'selected' : ''}>★★★★★ (5★)</option>
+            <option value="4" ${state.logFilterRating === '4' ? 'selected' : ''}>★★★★☆ (4★)</option>
+            <option value="3" ${state.logFilterRating === '3' ? 'selected' : ''}>★★★☆☆ (3★)</option>
+            <option value="2" ${state.logFilterRating === '2' ? 'selected' : ''}>★★☆☆☆ (2★)</option>
+            <option value="1" ${state.logFilterRating === '1' ? 'selected' : ''}>★☆☆☆☆ (1★)</option>
+          </select>
+        </div>
+
+        <div>
+          <label style="font-size:11px;font-weight:700;color:var(--text-muted);">Genre</label>
+          <select onchange="setLogFilter('genre', this.value)">
+            <option value="all" ${state.logFilterGenre === 'all' ? 'selected' : ''}>🏷️ All Genres</option>
+            ${state.genres.map(g => `<option value="${g}" ${state.logFilterGenre === g ? 'selected' : ''}>${g}</option>`).join('')}
+          </select>
+        </div>
+
+        <div>
+          <label style="font-size:11px;font-weight:700;color:var(--text-muted);">Search</label>
+          <input type="text" value="${state.logSearchQuery}" placeholder="Title, author, trope..." oninput="setLogFilter('search', this.value)">
+        </div>
+
+        <div>
+          <button class="btn btn-vellum btn-sm" style="width:100%;" onclick="resetLogFilters()">↺ Reset Filters</button>
+        </div>
+      </div>
+
+      <div style="display:grid;gap:14px;">
+        ${filtered.length === 0 ? `
+          <div style="padding:28px;text-align:center;color:var(--text-muted);font-size:14px;">
+            No volumes match your current filter. Click "↺ Reset Filters" above to view all books.
+          </div>
+        ` : filtered.map(b => {
+          const pct = Math.min(100, Math.round((b.pagesRead / b.pagesTotal) * 100));
+          return `
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px;border-radius:12px;background:var(--bg-parchment);border:1px solid var(--border-vellum);border-left:6px solid ${b.spineColor};flex-wrap:wrap;">
+              <div style="flex:2;min-width:240px;">
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <span class="badge ${b.status === 'finished' ? 'badge-moss' : 'badge-burgundy'}">${b.status.toUpperCase()}</span>
+                  <span class="badge badge-brass">${b.genre}</span>
+                  <strong class="serif" style="font-size:20px;">${b.title}</strong>
+                  <span style="font-size:13px;color:var(--text-muted);">by ${b.author}</span>
+                </div>
+                <div style="font-size:12.5px;color:var(--text-muted);margin-top:4px;">
+                  🏷️ <strong>Tropes:</strong> ${b.tropes}
+                </div>
+                ${b.favoriteQuote ? `<div class="serif" style="font-size:15.5px;font-style:italic;color:var(--accent-burgundy);margin-top:4px;">“${b.favoriteQuote}”</div>` : ''}
+                <div style="font-size:13px;margin-top:6px;">${b.review}</div>
+              </div>
+              <div style="flex:1;min-width:190px;text-align:right;">
+                <div style="color:var(--accent-brass);font-size:17px;letter-spacing:1px;">${'★'.repeat(b.rating)}${'☆'.repeat(5 - b.rating)}</div>
+                <div style="font-size:12px;color:var(--text-muted);margin:4px 0;">${b.pagesRead} / ${b.pagesTotal} pages (${pct}%)</div>
+                <div style="height:6px;background:var(--bg-recessed);border-radius:99px;overflow:hidden;margin-bottom:8px;">
+                  <div style="width:${pct}%;height:100%;background:${b.spineColor};"></div>
+                </div>
+                <div style="display:flex;gap:6px;justify-content:flex-end;">
+                  <button class="btn btn-vellum btn-sm" onclick="switchTab('bookshelf'); startEditBook('${b.id}')">✏️ Edit</button>
+                  ${b.status !== 'finished' ? `
+                    <button class="btn btn-moss btn-sm" onclick="markBookFinished('${b.id}')">✓ Finish</button>
+                  ` : ''}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function setLogFilter(type, val) {
+  if (type === 'status') state.logFilterStatus = val;
+  if (type === 'rating') state.logFilterRating = val;
+  if (type === 'genre') state.logFilterGenre = val;
+  if (type === 'search') state.logSearchQuery = val;
+  saveState(true);
+  renderAll();
+}
+
+function resetLogFilters() {
+  state.logFilterStatus = 'all';
+  state.logFilterRating = 'all';
+  state.logFilterGenre = 'all';
+  state.logSearchQuery = '';
+  saveState(true);
+  renderAll();
+}
+
+/* ==========================================================================
+   WING I, ROOM 3: BRASS TBR ROULETTE WHEEL (WITH FULL GENRE & CUSTOM GENRE!)
+   ========================================================================== */
+function renderTBRWheelRoom() {
+  const pool = getFilteredTBRPool();
+  const tbrGenres = Array.from(new Set(state.tbrList.map(item => item.genre || 'Fantasy')));
+
+  return `
+    ${renderGuideRibbon('tbr-wheel')}
+    <div class="grid-2">
+      <div class="folio-card" style="text-align:center;">
+        <div class="folio-card-header">
+          <div class="folio-card-title">🎡 Brass TBR Roulette</div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">
+            <button class="btn btn-sm ${state.tbrFilter === 'all' ? 'btn-burgundy' : 'btn-vellum'}" onclick="setTBRFilter('all')">All (${state.tbrList.length})</button>
+            ${tbrGenres.map(g => `
+              <button class="btn btn-sm ${state.tbrFilter === g ? 'btn-burgundy' : 'btn-vellum'}" onclick="setTBRFilter('${g}')">${g}</button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div style="position:relative;max-width:360px;margin:0 auto 16px;">
+          <canvas id="tbrWheelCanvas" width="360" height="360" style="width:100%;height:auto;"></canvas>
+        </div>
+
+        <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-brass" style="font-size:14px;padding:11px 24px;" onclick="spinBrassTBRWheel()">
+            🕯️ Spin TBR Wheel
+          </button>
+          <button class="btn btn-vellum" onclick="switchTab('bookshelf'); setBookcaseMode('tbr')">
+            ⏳ View on 3D TBR Shelf
+          </button>
+        </div>
+
+        ${state.lastWheelWinner ? `
+          <div style="margin-top:16px;padding:14px;border-radius:12px;background:var(--bg-recessed);border:1.5px solid var(--accent-brass);">
+            <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--accent-burgundy);font-weight:700;">✨ Destiny Has Chosen Your Next Read</div>
+            <div class="serif" style="font-size:24px;margin:4px 0;">${state.lastWheelWinner.title}</div>
+            <div style="font-size:12.5px;color:var(--text-muted);margin-bottom:10px;">
+              by ${state.lastWheelWinner.author} • <span class="badge badge-brass">${state.lastWheelWinner.genre}</span> • ${state.lastWheelWinner.pages} pages
+            </div>
+            <button class="btn btn-burgundy btn-sm" onclick="promoteTBRWinnerToReading('${state.lastWheelWinner.id}')">
+              📖 Move to "Currently Reading" on 3D Shelf
+            </button>
+          </div>
+        ` : ''}
+      </div>
+
+      <div class="folio-card">
+        <div class="folio-card-header">
+          <div class="folio-card-title">📚 TBR Stack (${pool.length})</div>
+          <button class="btn btn-vellum btn-sm" onclick="promptAddCustomGenre()">🏷️ + New Genre</button>
+        </div>
+
+        <div style="background:var(--bg-recessed);padding:14px;border-radius:12px;margin-bottom:16px;display:grid;gap:9px;">
+          <div style="font-size:12px;font-weight:700;color:var(--accent-burgundy);">➕ Add Book to TBR Wheel & 3D TBR Shelf</div>
+          <div style="display:grid;grid-template-columns:1.3fr 1fr 0.6fr;gap:8px;">
+            <input type="text" id="tbrTitleInput" placeholder="Book Title...">
+            <input type="text" id="tbrAuthorInput" placeholder="Author...">
+            <input type="number" id="tbrPagesInput" placeholder="Pages" value="350">
+          </div>
+          <div style="display:grid;grid-template-columns:1.3fr auto auto;gap:8px;align-items:center;">
+            <select id="tbrGenreSelect" onchange="handleGenreSelectChange(this, 'tbrCustomGenreWrap')">
+              ${state.genres.map(g => `<option value="${g}">🏷️ ${g}</option>`).join('')}
+              <option value="__custom__">➕ Type a New Custom Genre...</option>
+            </select>
+            <input type="color" id="tbrSpineColorInput" value="#7C2D36" title="Choose Spine Color for 3D TBR Shelf">
+            <button class="btn btn-burgundy" onclick="addTBRBook()">➕ Add</button>
+          </div>
+          <div id="tbrCustomGenreWrap" style="display:none;">
+            <input type="text" id="tbrCustomGenreInput" placeholder="Type your new Genre (e.g., Spicy Romance, Sci-Fi, Crime)...">
+          </div>
+        </div>
+
+        <div style="display:grid;gap:8px;max-height:360px;overflow-y:auto;">
+          ${pool.map(item => `
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:10px;background:var(--bg-parchment);border:1px solid var(--border-vellum);border-left:5px solid ${item.spineColor || '#7C2D36'};">
+              <div>
+                <strong class="serif" style="font-size:17px;">${item.title}</strong>
+                <span style="font-size:12.5px;color:var(--text-muted);margin-left:6px;">by ${item.author} (${item.pages} pgs)</span>
+              </div>
+              <div style="display:flex;gap:6px;align-items:center;">
+                <span class="badge badge-brass">${item.genre}</span>
+                <button class="btn btn-vellum btn-sm" onclick="promoteTBRWinnerToReading('${item.id}')" title="Start Reading Now">📖 Read</button>
+                <button class="btn btn-vellum btn-sm" onclick="removeTBRBook('${item.id}')">✕</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function getFilteredTBRPool() {
+  if (state.tbrFilter === 'all') return state.tbrList;
+  return state.tbrList.filter(b => b.genre === state.tbrFilter);
+}
+
+function setTBRFilter(f) {
+  state.tbrFilter = f;
+  saveState(true);
+  renderAll();
+}
+
+function drawTBRWheelCanvas() {
+  const canvas = document.getElementById('tbrWheelCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const pool = getFilteredTBRPool();
+  const items = pool.length > 0 ? pool : [{ title: 'Add TBR Books!', author: '' }];
+  const W = canvas.width, H = canvas.height;
+  const cx = W / 2, cy = H / 2, r = 152;
+
+  ctx.clearRect(0, 0, W, H);
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(cx, cy, r + 10, 0, Math.PI * 2);
+  ctx.fillStyle = '#3B271E';
+  ctx.fill();
+  ctx.lineWidth = 4;
+  ctx.strokeStyle = '#D4A359';
+  ctx.stroke();
+
+  const sliceAngle = (Math.PI * 2) / items.length;
+  const colors = ['#7C2D36', '#4A5D4E', '#3B271E', '#8F5B3C', '#28384C', '#5D334C', '#6E5A4F', '#944A38'];
+
+  items.forEach((item, i) => {
+    const startA = wheelAngle + i * sliceAngle;
+    const endA = startA + sliceAngle;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, r, startA, endA);
+    ctx.closePath();
+    ctx.fillStyle = item.spineColor || colors[i % colors.length];
+    ctx.fill();
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = '#F7F1E5';
+    ctx.stroke();
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(startA + sliceAngle / 2);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#F7F1E5';
+    ctx.font = '600 12px "Cormorant Garamond", Georgia, serif';
+    const label = item.title.length > 20 ? item.title.slice(0, 18) + '…' : item.title;
+    ctx.fillText(label, r - 14, 4);
+    ctx.restore();
+  });
+
+  ctx.beginPath();
+  ctx.arc(cx, cy, 22, 0, Math.PI * 2);
+  ctx.fillStyle = '#D4A359';
+  ctx.fill();
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = '#2E211B';
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.moveTo(cx - 12, 6);
+  ctx.lineTo(cx + 12, 6);
+  ctx.lineTo(cx, 28);
+  ctx.closePath();
+  ctx.fillStyle = '#D4A359';
+  ctx.fill();
+  ctx.strokeStyle = '#2E211B';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.restore();
+}
+
+function spinBrassTBRWheel() {
+  if (wheelSpinning) return;
+  const pool = getFilteredTBRPool();
+  if (pool.length === 0) {
+    showToast('📚 Add at least 1 book to this TBR genre first!');
+    return;
+  }
+  wheelSpinning = true;
+  const extraSpins = (Math.PI * 2) * (4 + Math.random() * 3);
+  const startAngle = wheelAngle;
+  const duration = 2200;
+  const startTime = performance.now();
+
+  function animate(now) {
+    const t = Math.min(1, (now - startTime) / duration);
+    const easeOut = 1 - Math.pow(1 - t, 3);
+    wheelAngle = startAngle + extraSpins * easeOut;
+    drawTBRWheelCanvas();
+    if (t < 1) {
+      requestAnimationFrame(animate);
+    } else {
+      wheelSpinning = false;
+      const sliceAngle = (Math.PI * 2) / pool.length;
+      const normAngle = ((Math.PI * 1.5 - (wheelAngle % (Math.PI * 2))) + Math.PI * 4) % (Math.PI * 2);
+      const winIdx = Math.floor(normAngle / sliceAngle) % pool.length;
+      state.lastWheelWinner = pool[winIdx];
+      saveState(true);
+      renderAll();
+      showToast(`🎡 The Brass Wheel selected: "${state.lastWheelWinner.title}"!`);
+    }
+  }
+  requestAnimationFrame(animate);
+}
+
+function addTBRBook() {
+  const t = document.getElementById('tbrTitleInput').value.trim();
+  const a = document.getElementById('tbrAuthorInput').value.trim() || 'Author';
+  const pages = parseInt(document.getElementById('tbrPagesInput').value, 10) || 350;
+  const spineColor = document.getElementById('tbrSpineColorInput').value || '#7C2D36';
+  let g = document.getElementById('tbrGenreSelect').value;
+  if (g === '__custom__') {
+    const customG = document.getElementById('tbrCustomGenreInput').value.trim();
+    g = customG || 'Fiction';
+    if (customG && !state.genres.includes(customG)) {
+      state.genres.push(customG);
+    }
+  }
+  if (!t) {
+    showToast('📜 Please enter a book title!');
+    return;
+  }
+  state.tbrList.unshift({ id: 'tbr_' + Date.now(), title: t, author: a, pages, genre: g, spineColor });
+  saveState();
+  renderAll();
+  showToast(`📚 Added "${t}" (${g}) to your TBR Wheel & 3D TBR Shelf!`);
+}
+
+function removeTBRBook(id) {
+  state.tbrList = state.tbrList.filter(x => x.id !== id);
+  saveState();
+  renderAll();
+}
+
+function promoteTBRWinnerToReading(tbrId) {
+  const idx = state.tbrList.findIndex(x => x.id === tbrId);
+  if (idx === -1) return;
+  const item = state.tbrList[idx];
+  const newBook = {
+    id: 'b_' + Date.now(),
+    title: item.title,
+    author: item.author,
+    genre: item.genre || 'Fiction',
+    format: 'Hardcover',
+    status: 'reading',
+    pagesTotal: item.pages || 350,
+    pagesRead: 1,
+    rating: 5,
+    spice: 1,
+    spineColor: item.spineColor || '#7C2D36',
+    tropes: item.genre,
+    favoriteQuote: 'Just opened Chapter One...',
+    review: 'Promoted from the TBR Stack!'
+  };
+  state.books.unshift(newBook);
+  state.tbrList.splice(idx, 1);
+  state.lastWheelWinner = null;
+  state.selectedBookId = newBook.id;
+  state.bookcaseMode = 'master';
+  saveState();
+  switchTab('bookshelf');
+  showToast(`📖 Placed "${newBook.title}" onto your Currently Reading shelf!`);
+}
+
+/* ==========================================================================
+   WING I, ROOM 4: PAGE TIMER, BARNABY THE CAT COMPANION & SPEED PREDICTOR
+   ========================================================================== */
+function renderPageTimerRoom() {
+  const readingBooks = state.books.filter(b => b.status === 'reading');
+  const activeBook = readingBooks[0] || state.books[0];
+  const mins = Math.floor(readingTimerSeconds / 60);
+  const secs = readingTimerSeconds % 60;
+  const clockStr = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+  const pagesLeft = activeBook ? Math.max(0, activeBook.pagesTotal - activeBook.pagesRead) : 150;
+  const estHoursLeft = (pagesLeft / (state.readingSpeedPPH || 35)).toFixed(1);
+
+  return `
+    ${renderGuideRibbon('page-timer')}
+    <div class="grid-2">
+      <div class="folio-card" style="text-align:center;">
+        <div class="folio-card-header">
+          <div class="folio-card-title">🕯️ Reading Timer & Companion</div>
+          <span class="badge badge-brass">Pace: ${state.readingSpeedPPH} pgs/hr</span>
+        </div>
+
+        <div class="companion-widget ${readingTimerRunning ? 'companion-active' : ''}">
+          <div class="companion-avatar">
+            🐈‍⬛
+            <span class="candle-flame-badge">${readingTimerRunning ? '🕯️' : '🌙'}</span>
+          </div>
+          <div>
+            <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--accent-burgundy);">
+              🐾 Body-Doubling Reading Companion • Barnaby the Archivist Cat
+            </div>
+            <div style="font-size:13px;color:var(--text-ink);">
+              ${readingTimerRunning
+                ? '<em>"Purrrr... Barnaby is curled beside your brass lamp, quietly turning pages with you."</em>'
+                : '<em>"Barnaby is waiting on the velvet armchair. Press Start Reading Session to light the candle & read together!"</em>'}
+            </div>
+          </div>
+        </div>
+
+        <div class="typewriter" style="font-size:56px;font-weight:700;color:var(--accent-burgundy);margin:14px 0;" id="readingClockDisplay">
+          ${clockStr}
+        </div>
+
+        <div style="display:flex;justify-content:center;gap:10px;margin-bottom:18px;flex-wrap:wrap;">
+          <button class="btn btn-burgundy" onclick="toggleReadingStopwatch()">
+            ${readingTimerRunning ? '⏸️ Pause Reading Timer' : '▶️ Start Reading Session'}
+          </button>
+          <button class="btn btn-vellum" onclick="resetReadingStopwatch()">↺ Reset Clock</button>
+        </div>
+
+        <div style="padding:12px;border-radius:10px;background:var(--bg-recessed);margin-bottom:18px;">
+          <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-muted);margin-bottom:8px;">
+            🎧 Offline Library Soundscape (WebAudio Synthesizer)
+          </div>
+          <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-sm ${activeSoundType === 'hearth' ? 'btn-burgundy' : 'btn-vellum'}" onclick="toggleLibraryAmbience('hearth')">
+              🔥 Crackling Hearth ${activeSoundType === 'hearth' ? '• ON' : ''}
+            </button>
+            <button class="btn btn-sm ${activeSoundType === 'rain' ? 'btn-burgundy' : 'btn-vellum'}" onclick="toggleLibraryAmbience('rain')">
+              🌧️ Rain on Window ${activeSoundType === 'rain' ? '• ON' : ''}
+            </button>
+            ${activeSoundType ? `<button class="btn btn-sm btn-vellum" onclick="stopLibraryAmbience()">⏹️ Mute</button>` : ''}
+          </div>
+        </div>
+
+        <div style="text-align:left;background:var(--bg-parchment);padding:16px;border-radius:12px;border:1px solid var(--border-vellum);">
+          <div style="font-weight:700;font-size:13.5px;margin-bottom:10px;">📜 Log Completed Reading Session (Auto-Updates Goals!)</div>
+          <div style="display:grid;gap:10px;">
+            <select id="timerBookSelect">
+              ${state.books.map(b => `<option value="${b.id}" ${activeBook && b.id === activeBook.id ? 'selected' : ''}>📖 ${b.title} (p. ${b.pagesRead}/${b.pagesTotal})</option>`).join('')}
+            </select>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+              <div>
+                <label style="font-size:11px;color:var(--text-muted);">Start Page</label>
+                <input type="number" id="sessionStartPage" value="${activeBook ? activeBook.pagesRead : 100}">
+              </div>
+              <div>
+                <label style="font-size:11px;color:var(--text-muted);">End Page</label>
+                <input type="number" id="sessionEndPage" value="${activeBook ? Math.min(activeBook.pagesTotal, activeBook.pagesRead + 25) : 125}">
+              </div>
+              <div>
+                <label style="font-size:11px;color:var(--text-muted);">Minutes Read</label>
+                <input type="number" id="sessionMinsInput" value="30" min="1">
+              </div>
+            </div>
+            <button class="btn btn-brass" onclick="logReadingSpeedSession()">
+              ✨ Update Book Progress, Goals & Speed
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="folio-card">
+        <div class="folio-card-header">
+          <div class="folio-card-title">⏳ Finish-Time Predictor & Session Ledger</div>
+        </div>
+
+        ${activeBook ? `
+          <div style="padding:16px;border-radius:12px;background:var(--bg-recessed);border-left:4px solid var(--accent-moss);margin-bottom:18px;">
+            <div style="font-size:11.5px;text-transform:uppercase;letter-spacing:0.06em;color:var(--accent-moss);font-weight:700;">Active Volume Forecast</div>
+            <div class="serif" style="font-size:22px;margin:4px 0;">${activeBook.title}</div>
+            <div style="font-size:13px;color:var(--text-muted);">
+              Remaining: <strong>${pagesLeft} pages</strong> (${activeBook.pagesRead} of ${activeBook.pagesTotal} read)
+            </div>
+            <div style="font-size:14px;margin-top:8px;font-weight:700;color:var(--accent-burgundy);">
+              🕯️ At your pace of ${state.readingSpeedPPH} pages/hr, you will finish this book in ~${estHoursLeft} hours!
+            </div>
+          </div>
+        ` : ''}
+
+        <div style="font-weight:700;font-size:14px;margin-bottom:10px;">Recent Timed Reading Sessions</div>
+        <div style="display:grid;gap:8px;">
+          ${state.readingSessions.map(rs => `
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-radius:10px;background:var(--bg-parchment);border:1px solid var(--border-vellum);">
+              <div>
+                <strong>${rs.bookTitle}</strong>
+                <div style="font-size:12px;color:var(--text-muted);">${rs.date} • Read ${rs.pagesRead} pages in ${rs.mins} mins</div>
+              </div>
+              <span class="badge badge-moss">${rs.pph} pgs/hr</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function toggleReadingStopwatch() {
+  if (readingTimerRunning) {
+    clearInterval(readingTimerInterval);
+    readingTimerRunning = false;
+    renderAll();
+    return;
+  }
+  readingTimerRunning = true;
+  readingTimerInterval = setInterval(() => {
+    readingTimerSeconds++;
+    const el = document.getElementById('readingClockDisplay');
+    if (el) {
+      const m = Math.floor(readingTimerSeconds / 60);
+      const s = readingTimerSeconds % 60;
+      el.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+    const minsInp = document.getElementById('sessionMinsInput');
+    if (minsInp && readingTimerSeconds >= 60) {
+      minsInp.value = Math.max(1, Math.round(readingTimerSeconds / 60));
+    }
+  }, 1000);
+  renderAll();
+}
+
+function resetReadingStopwatch() {
+  clearInterval(readingTimerInterval);
+  readingTimerRunning = false;
+  readingTimerSeconds = 0;
+  renderAll();
+}
+
+function logReadingSpeedSession() {
+  const bId = document.getElementById('timerBookSelect').value;
+  const startP = parseInt(document.getElementById('sessionStartPage').value, 10) || 0;
+  const endP = parseInt(document.getElementById('sessionEndPage').value, 10) || 0;
+  const mins = Math.max(1, parseInt(document.getElementById('sessionMinsInput').value, 10) || 30);
+
+  const pagesRead = Math.max(1, endP - startP);
+  const pph = Math.round((pagesRead / mins) * 60);
+
+  const book = state.books.find(x => x.id === bId);
+  if (book) {
+    book.pagesRead = Math.min(book.pagesTotal, endP);
+    if (book.pagesRead >= book.pagesTotal) book.status = 'finished';
+  }
+
+  adjustGoalProgress('dailyPagesCurrent', pagesRead);
+  state.readingSpeedPPH = Math.round((state.readingSpeedPPH + pph) / 2);
+  state.totalMinutesRead += mins;
+  state.readingSessions.unshift({
+    id: 'rs_' + Date.now(),
+    bookTitle: book ? book.title : 'Reading Session',
+    date: 'Just now',
+    pagesRead,
+    mins,
+    pph
+  });
+  resetReadingStopwatch();
+  saveState();
+  renderAll();
+  showToast(`🕯️ Logged ${pagesRead} pages (${pph} pages/hr) & updated your goals!`);
+}
+
+function stopLibraryAmbience() {
+  if (activeNoiseNode) {
+    try { activeNoiseNode.stop(); } catch (e) {}
+    activeNoiseNode = null;
+  }
+  activeSoundType = null;
+  renderAll();
+}
+
+function toggleLibraryAmbience(type) {
+  if (activeSoundType === type) {
+    stopLibraryAmbience();
+    return;
+  }
+  stopLibraryAmbience();
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!audioCtx) audioCtx = new Ctx();
+    const bufferSize = audioCtx.sampleRate * 2;
+    const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+    const data = buffer.getChannelData(0);
+    let lastOut = 0.0;
+    for (let i = 0; i < bufferSize; i++) {
+      const white = Math.random() * 2 - 1;
+      data[i] = (lastOut + (0.02 * white)) / 1.02;
+      lastOut = data[i];
+      data[i] *= (type === 'hearth' ? 0.16 : 0.09);
+    }
+    const noise = audioCtx.createBufferSource();
+    noise.buffer = buffer;
+    noise.loop = true;
+    noise.connect(audioCtx.destination);
+    noise.start();
+    activeNoiseNode = noise;
+    activeSoundType = type;
+  } catch (e) {}
+  renderAll();
+}
+
+/* ==========================================================================
+   WING I, ROOM 5: COMMONPLACE QUOTE VAULT (WITH ADD, EDIT, DELETE & TAG FILTER!)
+   ========================================================================== */
+function renderQuotesRoom() {
+  const tags = Array.from(new Set(state.commonplaceQuotes.map(q => q.tag || 'Literary')));
+  const filteredQuotes = state.commonplaceQuotes.filter(q => {
+    if (state.quoteFilterTag === 'all') return true;
+    return q.tag === state.quoteFilterTag;
+  });
+
+  return `
+    ${renderGuideRibbon('quotes')}
+
+    <div class="folio-card" style="margin-bottom:22px;">
+      <div class="folio-card-header">
+        <div class="folio-card-title">🪶 Record a New Literary Passage</div>
+      </div>
+      <div style="display:grid;gap:10px;">
+        <textarea id="cqQuoteText" rows="2" placeholder="Type or paste the literary passage / quote here..."></textarea>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;align-items:center;">
+          <input type="text" id="cqBookTitle" placeholder="Book Title" list="bookTitlesDatalist">
+          <datalist id="bookTitlesDatalist">
+            ${state.books.map(b => `<option value="${b.title}">`).join('')}
+          </datalist>
+          <input type="text" id="cqAuthor" placeholder="Author Name">
+          <input type="text" id="cqPage" placeholder="Page / Ch. (e.g., p. 142)">
+          <input type="text" id="cqTag" placeholder="Theme Tag (e.g., Romance)">
+          <input type="color" id="cqColor" value="#7C2D36" title="Card Accent Color">
+        </div>
+        <div style="display:grid;grid-template-columns:1fr auto;gap:10px;">
+          <input type="text" id="cqNote" placeholder="Your personal margin annotation...">
+          <button class="btn btn-burgundy" onclick="addCommonplaceQuote()">🪶 Inscribe Passage</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="folio-card">
+      <div class="folio-card-header">
+        <div class="folio-card-title">📜 Collected Passages (${filteredQuotes.length})</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn btn-sm ${state.quoteFilterTag === 'all' ? 'btn-burgundy' : 'btn-vellum'}" onclick="setQuoteFilter('all')">All (${state.commonplaceQuotes.length})</button>
+          ${tags.map(t => `
+            <button class="btn btn-sm ${state.quoteFilterTag === t ? 'btn-burgundy' : 'btn-vellum'}" onclick="setQuoteFilter('${t}')">${t}</button>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="grid-2">
+        ${filteredQuotes.map(q => {
+          if (state.editingQuoteId === q.id) {
+            return `
+              <div style="padding:18px;border-radius:12px;background:var(--bg-parchment);border:2px solid var(--accent-burgundy);display:grid;gap:8px;">
+                <textarea id="eqQuote_${q.id}" rows="2">${q.quote}</textarea>
+                <div style="display:grid;grid-template-columns:1fr 1fr 0.7fr;gap:8px;">
+                  <input type="text" id="eqBook_${q.id}" value="${q.bookTitle}">
+                  <input type="text" id="eqAuthor_${q.id}" value="${q.author}">
+                  <input type="text" id="eqPage_${q.id}" value="${q.page}">
+                </div>
+                <input type="text" id="eqTag_${q.id}" value="${q.tag}">
+                <input type="text" id="eqNote_${q.id}" value="${q.note}">
+                <div style="display:flex;gap:8px;">
+                  <button class="btn btn-burgundy btn-sm" onclick="saveEditedQuote('${q.id}')">💾 Save</button>
+                  <button class="btn btn-vellum btn-sm" onclick="state.editingQuoteId=null;renderAll()">Cancel</button>
+                </div>
+              </div>
+            `;
+          }
+          return `
+            <div style="padding:18px;border-radius:12px;background:var(--bg-parchment);border:1px solid var(--border-vellum);border-left:5px solid ${q.color || '#7C2D36'};display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                  <span class="badge badge-brass">${q.tag || 'Literary'}</span>
+                  <span class="typewriter" style="font-size:11.5px;color:var(--text-muted);">${q.page || ''}</span>
+                </div>
+                <div class="serif" style="font-size:19.5px;font-style:italic;margin-bottom:8px;">“${q.quote}”</div>
+                <div style="font-size:13px;color:var(--text-muted);font-weight:700;margin-bottom:8px;">— ${q.bookTitle} (${q.author})</div>
+                ${q.note ? `
+                  <div style="font-size:12.5px;padding:8px 11px;background:var(--bg-recessed);border-radius:8px;color:var(--text-ink);">
+                    🖋️ <strong>Margin Note:</strong> ${q.note}
+                  </div>
+                ` : ''}
+              </div>
+              <div style="display:flex;justify-content:flex-end;gap:6px;">
+                <button class="btn btn-vellum btn-sm" onclick="state.editingQuoteId='${q.id}';renderAll()">✏️ Edit</button>
+                <button class="btn btn-vellum btn-sm" onclick="deleteCommonplaceQuote('${q.id}')">✕</button>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function addCommonplaceQuote() {
+  const quote = document.getElementById('cqQuoteText').value.trim();
+  const bookTitle = document.getElementById('cqBookTitle').value.trim() || 'Literary Journal';
+  const author = document.getElementById('cqAuthor').value.trim() || 'Author';
+  const page = document.getElementById('cqPage').value.trim() || 'p. 1';
+  const tag = document.getElementById('cqTag').value.trim() || 'Favorite Passage';
+  const note = document.getElementById('cqNote').value.trim();
+  const color = document.getElementById('cqColor').value || '#7C2D36';
+
+  if (!quote) {
+    showToast('🪶 Please enter the literary passage first!');
+    return;
+  }
+
+  state.commonplaceQuotes.unshift({
+    id: 'q_' + Date.now(),
+    quote,
+    bookTitle,
+    author,
+    page,
+    tag,
+    note,
+    color
+  });
+  saveState();
+  renderAll();
+  showToast('🪶 Inscribed new passage into your Commonplace Book!');
+}
+
+function saveEditedQuote(qId) {
+  const q = state.commonplaceQuotes.find(x => x.id === qId);
+  if (!q) return;
+  q.quote = document.getElementById('eqQuote_' + qId).value.trim() || q.quote;
+  q.bookTitle = document.getElementById('eqBook_' + qId).value.trim();
+  q.author = document.getElementById('eqAuthor_' + qId).value.trim();
+  q.page = document.getElementById('eqPage_' + qId).value.trim();
+  q.tag = document.getElementById('eqTag_' + qId).value.trim();
+  q.note = document.getElementById('eqNote_' + qId).value.trim();
+  state.editingQuoteId = null;
+  saveState();
+  renderAll();
+  showToast('💾 Updated Commonplace passage!');
+}
+
+function deleteCommonplaceQuote(qId) {
+  state.commonplaceQuotes = state.commonplaceQuotes.filter(x => x.id !== qId);
+  saveState();
+  renderAll();
+}
+
+function setQuoteFilter(tag) {
+  state.quoteFilterTag = tag;
+  saveState(true);
+  renderAll();
+}
+
+/* ==========================================================================
+   WING II: THE STORYTELLER'S SCRIPTORIUM — SNOWFLAKE 10-STEP NOVEL STUDIO
+   ========================================================================== */
+function renderSnowflakeRoom() {
+  const curStep = state.activeSnowflakeStep || 1;
+  const meta = state.snowflakeStepsMeta.find(s => s.step === curStep) || state.snowflakeStepsMeta[0];
+  const completedSteps = Object.values(state.snowflake).filter(v => v && v.trim().length > 20).length;
+
+  return `
+    ${renderGuideRibbon('snowflake')}
+
+    <div class="folio-card" style="margin-bottom:20px;background:linear-gradient(135deg, var(--bg-card), var(--bg-recessed));">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;">
+        <div style="flex:1;min-width:280px;">
+          <span class="badge badge-burgundy">SNOWFLAKE NOVEL ARCHITECT • ${completedSteps}/${state.snowflakeStepsMeta.length} STEPS DEVELOPED</span>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:8px;">
+            <input type="text" value="${state.novelTitle}" onchange="updateNovelMeta('title', this.value)" style="font-family:'Cormorant Garamond',Georgia,serif;font-size:21px;font-weight:700;" title="Novel Title">
+            <input type="text" value="${state.novelSubtitle || ''}" placeholder="Subtitle / Series..." onchange="updateNovelMeta('subtitle', this.value)" style="font-size:13px;" title="Novel Subtitle">
+            <input type="text" value="${state.novelGenre}" onchange="updateNovelMeta('genre', this.value)" style="font-size:13px;" title="Novel Genre">
+            <input type="number" value="${state.novelWordGoal || 80000}" onchange="updateNovelMeta('wordGoal', this.value)" style="font-size:13px;" title="Target Word Goal">
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-vellum btn-sm" onclick="switchTab('corkboard')">📌 Scenes</button>
+          <button class="btn btn-burgundy btn-sm" onclick="switchTab('typewriter')">⌨️ Typewriter</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="grid-template-columns:300px 1fr;">
+      <div class="folio-card" style="padding:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <span style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-muted);">
+            ❄️ Snowflake Steps
+          </span>
+          <button class="btn btn-vellum btn-sm" style="padding:2px 8px;font-size:10.5px;" onclick="addCustomSnowflakeStep()">+ Step</button>
+        </div>
+        ${state.snowflakeStepsMeta.map(s => `
+          <button class="snowflake-step-btn ${s.step === curStep ? 'active' : ''}" onclick="selectSnowflakeStep(${s.step})">
+            <span class="step-num-circle">${s.step}</span>
+            <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${s.title.replace(/^Step \d+:\s*/, '')}</span>
+          </button>
+        `).join('')}
+      </div>
+
+      <div class="folio-card">
+        <div class="folio-card-header">
+          <div style="flex:1;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="badge badge-brass">STEP ${meta.step} OF ${state.snowflakeStepsMeta.length}</span>
+              <button class="btn btn-vellum btn-sm" onclick="promptCustomizeSnowflakeStep(${meta.step})">✏️ Customize Step</button>
+            </div>
+            <h2 class="folio-card-title" style="margin-top:4px;">${meta.title}</h2>
+            <p style="font-size:13px;color:var(--text-muted);">${meta.prompt}</p>
+          </div>
+        </div>
+
+        <textarea id="snowflakeEditor" class="typewriter" rows="13" style="font-size:14.5px;line-height:1.75;padding:16px;" oninput="saveSnowflakeStepText(${meta.step}, this.value)">${state.snowflake[meta.step] || ''}</textarea>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;">
+          <span style="font-size:12px;color:var(--text-muted);">✓ Auto-saved to your browser archive</span>
+          <div style="display:flex;gap:8px;">
+            ${curStep > 1 ? `<button class="btn btn-vellum btn-sm" onclick="selectSnowflakeStep(${curStep - 1})">← Previous</button>` : ''}
+            ${curStep < state.snowflakeStepsMeta.length ? `<button class="btn btn-burgundy btn-sm" onclick="selectSnowflakeStep(${curStep + 1})">Next Step →</button>` : ''}
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function updateNovelMeta(field, val) {
+  if (field === 'title') state.novelTitle = val;
+  if (field === 'subtitle') state.novelSubtitle = val;
+  if (field === 'genre') state.novelGenre = val;
+  if (field === 'wordGoal') state.novelWordGoal = parseInt(val, 10) || 80000;
+  saveState();
+  showToast('✒️ Updated manuscript metadata!');
+}
+
+function promptCustomizeSnowflakeStep(stepNum) {
+  const meta = state.snowflakeStepsMeta.find(s => s.step === stepNum);
+  if (!meta) return;
+  const newT = prompt('Customize Step Title:', meta.title);
+  if (newT && newT.trim()) meta.title = newT.trim();
+  const newP = prompt('Customize Step Guidance Prompt:', meta.prompt);
+  if (newP && newP.trim()) meta.prompt = newP.trim();
+  saveState();
+  renderAll();
+}
+
+function addCustomSnowflakeStep() {
+  const nextNum = state.snowflakeStepsMeta.length + 1;
+  const title = prompt('Enter title for new Snowflake Step ' + nextNum + ':', `Step ${nextNum}: Epilogue & Series Hooks`);
+  if (!title) return;
+  state.snowflakeStepsMeta.push({
+    step: nextNum,
+    title: title.trim(),
+    prompt: 'Custom story development stage.'
+  });
+  state.snowflake[nextNum] = '';
+  state.activeSnowflakeStep = nextNum;
+  saveState();
+  renderAll();
+}
+
+function selectSnowflakeStep(stepNum) {
+  state.activeSnowflakeStep = stepNum;
+  saveState(true);
+  renderAll();
+}
+
+function saveSnowflakeStepText(stepNum, val) {
+  state.snowflake[stepNum] = val;
+  saveState();
+}
+
+/* ==========================================================================
+   WING II, ROOM 2: CHARACTER DOSSIERS & ARCS (WITH FULL EDIT SUPPORT)
+   ========================================================================== */
+function renderCharactersRoom() {
+  return `
+    ${renderGuideRibbon('characters')}
+    <div class="folio-card" style="margin-bottom:20px;">
+      <div class="folio-card-header"><div class="folio-card-title">➕ Create Character Dossier</div></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:10px;">
+        <input type="text" id="chName" placeholder="Character Full Name">
+        <input type="text" id="chRole" placeholder="Role (e.g., Protagonist, Rival)" value="Protagonist">
+        <input type="text" id="chArchetype" placeholder="Archetype (e.g., The Scholar)">
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:10px;">
+        <input type="text" id="chGoal" placeholder="External Goal">
+        <input type="text" id="chWound" placeholder="Internal Wound">
+        <input type="text" id="chSecret" placeholder="Hidden Secret">
+        <input type="text" id="chQuirk" placeholder="Voice / Habit Quirk">
+      </div>
+      <button class="btn btn-burgundy" onclick="addCharacterDossier()">🎭 Add Character</button>
+    </div>
+
+    <div class="grid-3">
+      ${state.characters.map(c => {
+        if (state.editingCharacterId === c.id) {
+          return `
+            <div class="folio-card" style="display:grid;gap:8px;border:2px solid var(--accent-burgundy);">
+              <input type="text" id="ecName_${c.id}" value="${c.name}" placeholder="Name">
+              <input type="text" id="ecRole_${c.id}" value="${c.role}" placeholder="Role">
+              <input type="text" id="ecArch_${c.id}" value="${c.archetype}" placeholder="Archetype">
+              <input type="text" id="ecGoal_${c.id}" value="${c.goal}" placeholder="Goal">
+              <input type="text" id="ecWound_${c.id}" value="${c.wound}" placeholder="Wound">
+              <input type="text" id="ecSecret_${c.id}" value="${c.secret || ''}" placeholder="Secret">
+              <input type="text" id="ecQuirk_${c.id}" value="${c.quirk}" placeholder="Quirk">
+              <div style="display:flex;gap:6px;">
+                <button class="btn btn-burgundy btn-sm" onclick="saveEditedCharacter('${c.id}')">💾 Save</button>
+                <button class="btn btn-vellum btn-sm" onclick="state.editingCharacterId=null;renderAll()">Cancel</button>
+              </div>
+            </div>
+          `;
+        }
+        return `
+          <div class="folio-card">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+              <span class="badge badge-burgundy">${c.role}</span>
+              <div style="display:flex;gap:4px;">
+                <button class="btn btn-vellum btn-sm" style="padding:2px 7px;" onclick="state.editingCharacterId='${c.id}';renderAll()">✏️</button>
+                <button class="btn btn-vellum btn-sm" style="padding:2px 7px;" onclick="deleteCharacter('${c.id}')">✕</button>
+              </div>
+            </div>
+            <h3 class="serif" style="font-size:23px;">${c.name}</h3>
+            <div style="font-size:12.5px;color:var(--accent-brass);font-weight:700;margin-bottom:10px;">${c.archetype}</div>
+            <div style="display:grid;gap:6px;font-size:13px;">
+              <div><strong>🎯 Goal:</strong> ${c.goal}</div>
+              <div><strong>💔 Wound:</strong> ${c.wound}</div>
+              <div><strong>🗝️ Secret:</strong> ${c.secret || 'Unrevealed'}</div>
+              <div><strong>🪶 Quirk:</strong> ${c.quirk}</div>
+            </div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+}
+
+function addCharacterDossier() {
+  const name = document.getElementById('chName').value.trim();
+  if (!name) return;
+  state.characters.push({
+    id: 'ch_' + Date.now(),
+    name,
+    role: document.getElementById('chRole').value.trim() || 'Character',
+    archetype: document.getElementById('chArchetype').value.trim() || 'The Scholar',
+    goal: document.getElementById('chGoal').value.trim() || 'Uncover the truth',
+    wound: document.getElementById('chWound').value.trim() || 'Haunted by the past',
+    secret: document.getElementById('chSecret').value.trim() || 'Keeps a hidden ledger',
+    quirk: document.getElementById('chQuirk').value.trim() || 'Speaks in quiet metaphors'
+  });
+  saveState();
+  renderAll();
+  showToast(`🎭 Added "${name}" to Character Dossiers!`);
+}
+
+function saveEditedCharacter(cId) {
+  const c = state.characters.find(x => x.id === cId);
+  if (!c) return;
+  c.name = document.getElementById('ecName_' + cId).value.trim() || c.name;
+  c.role = document.getElementById('ecRole_' + cId).value.trim();
+  c.archetype = document.getElementById('ecArch_' + cId).value.trim();
+  c.goal = document.getElementById('ecGoal_' + cId).value.trim();
+  c.wound = document.getElementById('ecWound_' + cId).value.trim();
+  c.secret = document.getElementById('ecSecret_' + cId).value.trim();
+  c.quirk = document.getElementById('ecQuirk_' + cId).value.trim();
+  state.editingCharacterId = null;
+  saveState();
+  renderAll();
+  showToast(`💾 Updated character "${c.name}"!`);
+}
+
+function deleteCharacter(id) {
+  state.characters = state.characters.filter(x => x.id !== id);
+  saveState();
+  renderAll();
+}
+
+/* ==========================================================================
+   WING II, ROOM 3: SCENE CORKBOARD & PACING (WITH FULL EDIT & DELETE)
+   ========================================================================== */
+function renderCorkboardRoom() {
+  return `
+    ${renderGuideRibbon('corkboard')}
+    <div class="folio-card" style="margin-bottom:20px;">
+      <div class="folio-card-header"><div class="folio-card-title">📌 Pin New Scene Card</div></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;">
+        <input type="text" id="scCh" placeholder="Ch. 5" value="Ch. 5">
+        <input type="text" id="scTitle" placeholder="Scene Title...">
+        <input type="text" id="scPov" placeholder="POV Character" value="Clara">
+        <input type="text" id="scSetting" placeholder="Setting Location">
+        <input type="number" id="scWords" placeholder="Words" value="0">
+        <input type="number" id="scTarget" placeholder="Target" value="2500">
+        <button class="btn btn-burgundy" onclick="addSceneCard()">📌 Pin Scene</button>
+      </div>
+      <input type="text" id="scConflict" placeholder="Core Scene Conflict & Outcome Beat..." style="margin-top:8px;">
+    </div>
+
+    <div class="corkboard-grid">
+      ${state.scenes.map(sc => {
+        if (state.editingSceneId === sc.id) {
+          return `
+            <div class="index-card" style="display:grid;gap:7px;border:2px solid var(--accent-burgundy);">
+              <div style="display:grid;grid-template-columns:0.6fr 1fr;gap:6px;">
+                <input type="text" id="escCh_${sc.id}" value="${sc.ch}">
+                <input type="text" id="escPov_${sc.id}" value="${sc.pov}">
+              </div>
+              <input type="text" id="escTitle_${sc.id}" value="${sc.title}">
+              <input type="text" id="escSetting_${sc.id}" value="${sc.setting}">
+              <textarea id="escConflict_${sc.id}" rows="2">${sc.conflict}</textarea>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                <input type="number" id="escWords_${sc.id}" value="${sc.words}" title="Current Words">
+                <input type="number" id="escTarget_${sc.id}" value="${sc.target}" title="Target Words">
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button class="btn btn-burgundy btn-sm" onclick="saveEditedScene('${sc.id}')">💾 Save</button>
+                <button class="btn btn-vellum btn-sm" onclick="state.editingSceneId=null;renderAll()">Cancel</button>
+              </div>
+            </div>
+          `;
+        }
+        return `
+          <div class="index-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span class="typewriter" style="font-size:12px;font-weight:700;color:var(--accent-burgundy);">${sc.ch} • POV: ${sc.pov}</span>
+              <div style="display:flex;gap:4px;align-items:center;">
+                <span class="badge ${sc.status === 'Complete' ? 'badge-moss' : 'badge-brass'}" style="cursor:pointer;" onclick="cycleSceneStatus('${sc.id}')" title="Click to cycle status">${sc.status}</span>
+                <button class="btn btn-vellum btn-sm" style="padding:2px 6px;" onclick="state.editingSceneId='${sc.id}';renderAll()">✏️</button>
+                <button class="btn btn-vellum btn-sm" style="padding:2px 6px;" onclick="deleteSceneCard('${sc.id}')">✕</button>
+              </div>
+            </div>
+            <h3 class="serif" style="font-size:20px;margin-bottom:4px;">${sc.title}</h3>
+            <div style="font-size:12px;color:var(--text-muted);margin-bottom:8px;">📍 ${sc.setting}</div>
+            <p style="font-size:13px;margin-bottom:12px;">${sc.conflict}</p>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;border-top:1px dashed var(--border-vellum);padding-top:8px;">
+              <span class="typewriter">${sc.words} / ${sc.target} words</span>
+              <button class="btn btn-vellum btn-sm" onclick="cycleSceneStatus('${sc.id}')">Status →</button>
+            </div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+}
+
+function addSceneCard() {
+  const title = document.getElementById('scTitle').value.trim();
+  if (!title) return;
+  state.scenes.push({
+    id: 'sc_' + Date.now(),
+    ch: document.getElementById('scCh').value.trim() || 'Ch.',
+    title,
+    pov: document.getElementById('scPov').value.trim() || 'Protagonist',
+    setting: document.getElementById('scSetting').value.trim() || 'Archive',
+    words: parseInt(document.getElementById('scWords').value, 10) || 0,
+    target: parseInt(document.getElementById('scTarget').value, 10) || 2500,
+    status: 'Outlined',
+    conflict: document.getElementById('scConflict').value.trim() || 'Key turning point.'
+  });
+  saveState();
+  renderAll();
+  showToast(`📌 Pinned "${title}" to Scene Corkboard!`);
+}
+
+function saveEditedScene(sId) {
+  const sc = state.scenes.find(x => x.id === sId);
+  if (!sc) return;
+  sc.ch = document.getElementById('escCh_' + sId).value.trim();
+  sc.pov = document.getElementById('escPov_' + sId).value.trim();
+  sc.title = document.getElementById('escTitle_' + sId).value.trim();
+  sc.setting = document.getElementById('escSetting_' + sId).value.trim();
+  sc.conflict = document.getElementById('escConflict_' + sId).value.trim();
+  sc.words = parseInt(document.getElementById('escWords_' + sId).value, 10) || 0;
+  sc.target = parseInt(document.getElementById('escTarget_' + sId).value, 10) || 2500;
+  state.editingSceneId = null;
+  saveState();
+  renderAll();
+  showToast('💾 Updated Scene Card!');
+}
+
+function deleteSceneCard(sId) {
+  state.scenes = state.scenes.filter(x => x.id !== sId);
+  saveState();
+  renderAll();
+}
+
+function cycleSceneStatus(id) {
+  const sc = state.scenes.find(x => x.id === id);
+  if (!sc) return;
+  const order = ['Outlined', 'Drafting', 'Complete'];
+  sc.status = order[(order.indexOf(sc.status) + 1) % order.length];
+  saveState();
+  renderAll();
+}
+
+/* ==========================================================================
+   WING II, ROOM 4: WORLDBUILDING & LORE COMPENDIUM (CUSTOM CATEGORIES & EDIT)
+   ========================================================================== */
+function renderWorldbuildingRoom() {
+  return `
+    ${renderGuideRibbon('worldbuilding')}
+    <div class="folio-card" style="margin-bottom:20px;">
+      <div class="folio-card-header">
+        <div class="folio-card-title">🗺️ Add Worldbuilding & Lore Entry</div>
+        <button class="btn btn-vellum btn-sm" onclick="promptAddLoreCategory()">➕ Custom Category</button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:10px;">
+        <select id="lrCat">
+          ${state.loreCategories.map(c => `<option value="${c}">${c}</option>`).join('')}
+        </select>
+        <input type="text" id="lrTitle" placeholder="Entry Title (e.g., The Sunken Conservatory)">
+        <button class="btn btn-burgundy" onclick="addLoreEntry()">➕ Record Lore</button>
+      </div>
+      <textarea id="lrSummary" rows="2" placeholder="Describe the rules, sensory details, history, and story relevance..."></textarea>
+    </div>
+
+    <div class="grid-2">
+      ${state.loreEntries.map(lr => {
+        if (state.editingLoreId === lr.id) {
+          return `
+            <div class="folio-card" style="display:grid;gap:8px;border:2px solid var(--accent-burgundy);">
+              <select id="elrCat_${lr.id}">
+                ${state.loreCategories.map(c => `<option value="${c}" ${c === lr.cat ? 'selected' : ''}>${c}</option>`).join('')}
+              </select>
+              <input type="text" id="elrTitle_${lr.id}" value="${lr.title}">
+              <textarea id="elrSum_${lr.id}" rows="3">${lr.summary}</textarea>
+              <div style="display:flex;gap:6px;">
+                <button class="btn btn-burgundy btn-sm" onclick="saveEditedLore('${lr.id}')">💾 Save</button>
+                <button class="btn btn-vellum btn-sm" onclick="state.editingLoreId=null;renderAll()">Cancel</button>
+              </div>
+            </div>
+          `;
+        }
+        return `
+          <div class="folio-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span class="badge badge-brass">${lr.cat}</span>
+              <div style="display:flex;gap:4px;">
+                <button class="btn btn-vellum btn-sm" onclick="state.editingLoreId='${lr.id}';renderAll()">✏️</button>
+                <button class="btn btn-vellum btn-sm" onclick="deleteLoreEntry('${lr.id}')">✕</button>
+              </div>
+            </div>
+            <h3 class="serif" style="font-size:21px;margin-bottom:6px;">${lr.title}</h3>
+            <p style="font-size:13.5px;color:var(--text-ink);">${lr.summary}</p>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+}
+
+function promptAddLoreCategory() {
+  const c = prompt('Enter new Worldbuilding Category name (e.g., Magic Systems, Royal Houses, Cosmology, Languages):');
+  if (c && c.trim()) {
+    state.loreCategories.push(c.trim());
+    saveState();
+    renderAll();
+    showToast(`🗺️ Added category "${c.trim()}"!`);
+  }
+}
+
+function addLoreEntry() {
+  const title = document.getElementById('lrTitle').value.trim();
+  const summary = document.getElementById('lrSummary').value.trim();
+  if (!title) return;
+  state.loreEntries.unshift({
+    id: 'lr_' + Date.now(),
+    cat: document.getElementById('lrCat').value,
+    title,
+    summary: summary || 'Recorded in the worldbuilding bible.'
+  });
+  saveState();
+  renderAll();
+  showToast(`🗺️ Added "${title}" to Worldbuilding Bible!`);
+}
+
+function saveEditedLore(lId) {
+  const lr = state.loreEntries.find(x => x.id === lId);
+  if (!lr) return;
+  lr.cat = document.getElementById('elrCat_' + lId).value;
+  lr.title = document.getElementById('elrTitle_' + lId).value.trim() || lr.title;
+  lr.summary = document.getElementById('elrSum_' + lId).value.trim();
+  state.editingLoreId = null;
+  saveState();
+  renderAll();
+  showToast('💾 Updated Lore Entry!');
+}
+
+function deleteLoreEntry(lId) {
+  state.loreEntries = state.loreEntries.filter(x => x.id !== lId);
+  saveState();
+  renderAll();
+}
+
+/* ==========================================================================
+   WING II, ROOM 5: DISTRACTION-FREE TYPEWRITER DRAFT STUDIO + BARNABY CAT
+   ========================================================================== */
+function renderTypewriterRoom() {
+  const draftText = state.snowflake[10] || '';
+  const wordCount = draftText.trim() ? draftText.trim().split(/\s+/).length : 0;
+
+  return `
+    ${renderGuideRibbon('typewriter')}
+    <div class="folio-card" style="max-width:940px;margin:0 auto;">
+      <div class="folio-card-header">
+        <div>
+          <div class="folio-card-title">⌨️ Typewriter Studio — ${state.novelTitle}</div>
+          <div style="font-size:12.5px;color:var(--text-muted);">Live Word Count: <strong class="typewriter" id="liveWordCount">${wordCount}</strong> / ${(state.novelWordGoal || 80000).toLocaleString()} words</div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-brass btn-sm" onclick="downloadManuscriptTxt()">⬇️ Export Manuscript (.txt)</button>
+        </div>
+      </div>
+
+      <div class="companion-widget companion-active" style="margin-bottom:14px;">
+        <div class="companion-avatar">
+          🐈‍⬛
+          <span class="candle-flame-badge">🕯️</span>
+        </div>
+        <div>
+          <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--accent-burgundy);">
+            🐾 Scriptorium Body-Doubling Companion • Barnaby & Candlelight
+          </div>
+          <div style="font-size:13px;color:var(--text-ink);">
+            <em>"Barnaby is watching your typewriter keys clack by candlelight. Keep writing—every sentence counts!"</em>
+          </div>
+        </div>
+      </div>
+
+      <textarea class="typewriter" rows="18" style="font-size:15px;line-height:1.85;padding:24px;background:var(--bg-parchment);border:1px solid var(--border-vellum);" oninput="updateTypewriterDraft(this.value)">${draftText}</textarea>
+    </div>
+  `;
+}
+
+function updateTypewriterDraft(val) {
+  state.snowflake[10] = val;
+  const wc = val.trim() ? val.trim().split(/\s+/).length : 0;
+  const el = document.getElementById('liveWordCount');
+  if (el) el.textContent = wc;
+  saveState();
+}
+
+function downloadManuscriptTxt() {
+  const blob = new Blob([state.snowflake[10] || ''], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = (state.novelTitle || 'manuscript').toLowerCase().replace(/\s+/g, '_') + '.txt';
+  a.click();
+  showToast('📜 Exported manuscript .txt file!');
+}
+
+/* ==========================================================================
+   WING III: COMPREHENSIVE 9-CHAPTER ENCYCLOPEDIA USER GUIDELINE
+   ========================================================================== */
+const HANDBOOK_CHAPTERS = [
+  {
+    id: 1,
+    title: '1. Welcome, Offline Privacy & Backups',
+    content: `
+      <h2 class="serif" style="font-size:26px;margin-bottom:8px;">Chapter 1: How Your Sanctuary Works & Protecting Your Data</h2>
+      <p style="margin-bottom:12px;">Welcome to <strong>The Bookish & Storyteller’s Sanctuary</strong>. This sanctuary runs <strong>100% offline in your browser</strong> and saves every change automatically into your browser’s local storage.</p>
+      <div style="display:grid;gap:10px;background:var(--bg-parchment);padding:16px;border-radius:12px;border:1px solid var(--border-vellum);">
+        <div><strong>• ⚠️ IMPORTANT — Back Up Your Library Regularly:</strong> Because browser storage is tied to your current browser, clearing your browser history/cache or switching devices will reset local storage. Whenever the top bar shows <strong>"⚠️ Back up now (.json)"</strong>, click it to download a 1-click backup file!</div>
+        <div><strong>• 6 Literary Color Palettes (Including 2 Night Dark Modes):</strong> Switch anytime between <em>Dark Academia, Regency Tea, Conservatory, Gothic Velvet, 🌙 Bodleian Night,</em> and <em>🌌 Starlit Night</em>.</div>
+        <div><strong>• 📸 Shareable Shelfie Card (.PNG):</strong> Click <strong>"📸 Shelfie PNG"</strong> in the top bar or bookcase header to download a 1080×1350 social media card of your bookshelf and reading stats for BookTok, Instagram Stories, or Goodreads!</div>
+      </div>
+    `
+  },
+  {
+    id: 2,
+    title: '2. 3D Walnut Bookcase & Genre Shelves',
+    content: `
+      <h2 class="serif" style="font-size:26px;margin-bottom:8px;">Chapter 2: Mastering the 3D Carved Walnut Bookcase</h2>
+      <div style="display:grid;gap:10px;background:var(--bg-parchment);padding:16px;border-radius:12px;border:1px solid var(--border-vellum);">
+        <div><strong>• Auto-Expanding Shelves:</strong> Each walnut shelf holds <strong>10 books</strong>. When you shelve your 11th, 21st, or 31st book, a new shelf tier automatically appears below—or click <strong>"➕ Add Shelf Tier"</strong> anytime.</div>
+        <div><strong>• 3 View Modes:</strong> Switch between <strong>🏛️ All Books</strong>, <strong>🗂️ Genre Shelves</strong> (a dedicated shelf & brass plaque for each genre!), and <strong>⏳ 3D TBR</strong> (click any TBR spine to start reading it immediately).</div>
+      </div>
+    `
+  },
+  {
+    id: 3,
+    title: '3. Daily, Weekly, Monthly & Yearly Goals',
+    content: `
+      <h2 class="serif" style="font-size:26px;margin-bottom:8px;">Chapter 3: Setting & Toggling Your Personal Reading Goals</h2>
+      <div style="display:grid;gap:10px;background:var(--bg-parchment);padding:16px;border-radius:12px;border:1px solid var(--border-vellum);">
+        <div><strong>• Show or Hide Anytime:</strong> Click <strong>"👁️ Hide Goals"</strong> to collapse the goals panel, or <strong>"🎯 Show Goals"</strong> to expand it.</div>
+        <div><strong>• Custom Targets:</strong> Click <strong>"⚙️ Set"</strong> on Daily, Weekly, Monthly, or Yearly cards to set your own page and book targets.</div>
+      </div>
+    `
+  },
+  {
+    id: 4,
+    title: '4. Reading Log Filters & Custom Genres',
+    content: `
+      <h2 class="serif" style="font-size:26px;margin-bottom:8px;">Chapter 4: Filtering Your Reading Log & Creating Custom Genres</h2>
+      <div style="display:grid;gap:10px;background:var(--bg-parchment);padding:16px;border-radius:12px;border:1px solid var(--border-vellum);">
+        <div><strong>• Unlimited Custom Genres:</strong> Click <strong>"🏷️ + New Genre"</strong> or choose <em>"➕ Type Custom Genre..."</em> in any book/TBR form to add genres like <em>Spicy Romance, Sci-Fi, History,</em> or <em>Folklore</em>.</div>
+        <div><strong>• Multi-Filter Bar:</strong> Filter your Reading Log simultaneously by Status, Star Rating (5★–1★), Genre, or keyword search.</div>
+      </div>
+    `
+  },
+  {
+    id: 5,
+    title: '5. TBR Wheel, Timer & Barnaby the Cat',
+    content: `
+      <h2 class="serif" style="font-size:26px;margin-bottom:8px;">Chapter 5: The TBR Roulette Wheel & Body-Doubling Cat Companion</h2>
+      <div style="display:grid;gap:10px;background:var(--bg-parchment);padding:16px;border-radius:12px;border:1px solid var(--border-vellum);">
+        <div><strong>• Brass TBR Wheel:</strong> Filter the wheel by any genre pill at the top and spin to let destiny choose your next read!</div>
+        <div><strong>• 🐈‍⬛ Barnaby the Archivist Cat Companion:</strong> In the <strong>🕯️ Timer & Cat</strong> and <strong>⌨️ Typewriter</strong> rooms, Barnaby and a flickering brass candle keep you company while you read or write.</div>
+      </div>
+    `
+  },
+  {
+    id: 6,
+    title: '6. Commonplace Book (Quotes & Notes)',
+    content: `
+      <h2 class="serif" style="font-size:26px;margin-bottom:8px;">Chapter 6: Recording & Editing Passages in Your Commonplace Book</h2>
+      <div style="display:grid;gap:10px;background:var(--bg-parchment);padding:16px;border-radius:12px;border:1px solid var(--border-vellum);">
+        <div><strong>• Inscribe & Annotate:</strong> Save quotes with book title, author, page/chapter, theme tag, accent color, and margin notes. Filter by tag or click <strong>"✏️ Edit"</strong> anytime.</div>
+      </div>
+    `
+  },
+  {
+    id: 7,
+    title: '7. 10-Step Snowflake Novel Studio',
+    content: `
+      <h2 class="serif" style="font-size:26px;margin-bottom:8px;">Chapter 7: Planning & Writing Your Book with the Snowflake Method</h2>
+      <div style="display:grid;gap:10px;background:var(--bg-parchment);padding:16px;border-radius:12px;border:1px solid var(--border-vellum);">
+        <div><strong>• Customizable Steps:</strong> Edit your novel title, genre, word goal, and even customize step titles/prompts or add new steps via <strong>"+ Step"</strong>.</div>
+      </div>
+    `
+  },
+  {
+    id: 8,
+    title: '8. Characters, Scene Corkboard & Lore',
+    content: `
+      <h2 class="serif" style="font-size:26px;margin-bottom:8px;">Chapter 8: Customizing Characters, Scenes & Worldbuilding Lore</h2>
+      <div style="display:grid;gap:10px;background:var(--bg-parchment);padding:16px;border-radius:12px;border:1px solid var(--border-vellum);">
+        <div><strong>• Full Inline Editing:</strong> Click <strong>"✏️"</strong> on any Character Dossier, Corkboard Scene Card, or Worldbuilding Lore entry to edit every field.</div>
+      </div>
+    `
+  },
+  {
+    id: 9,
+    title: '9. Resetting to 0 (Blank Slate) & Backups',
+    content: `
+      <h2 class="serif" style="font-size:26px;margin-bottom:8px;">Chapter 9: How to Clear Sample Data & Start from Zero (Blank Slate)</h2>
+      <div style="display:grid;gap:10px;background:var(--bg-parchment);padding:16px;border-radius:12px;border:1px solid var(--border-vellum);">
+        <div><strong>• 🧹 Top-Bar "Reset (0)" Button:</strong> Click <strong>"🧹 Reset (0)"</strong> in the top sub-navigation bar (or open <em>⚙️ Setup & Backup</em>) at any time to clear all sample data (or only the Reader or Writer wing) to 0, or reopen the Welcome Setup screen.</div>
+      </div>
+    `
+  }
+];
+
+function renderHandbookRoom() {
+  const curCh = HANDBOOK_CHAPTERS.find(c => c.id === state.activeHandbookChapter) || HANDBOOK_CHAPTERS[0];
+  return `
+    <div class="folio-card" style="margin-bottom:20px;">
+      <span class="badge badge-burgundy" style="margin-bottom:6px;">COMPLETE ENCYCLOPEDIA MANUAL</span>
+      <h1 class="serif" style="font-size:30px;margin-bottom:6px;">📜 Master User Guideline (A–Z)</h1>
+      <p style="font-size:14px;color:var(--text-muted);">
+        Every feature, customization control, shelf mode, Shelfie PNG generator, Blank Slate reset option, and writing tool explained in detail.
+      </p>
+    </div>
+
+    <div class="grid-2" style="grid-template-columns:300px 1fr;">
+      <div class="folio-card" style="padding:16px;">
+        <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-muted);margin-bottom:10px;">
+          📖 Manual Chapters (1–9)
+        </div>
+        ${HANDBOOK_CHAPTERS.map(ch => `
+          <button class="handbook-toc-btn ${ch.id === curCh.id ? 'active' : ''}" onclick="state.activeHandbookChapter=${ch.id};renderAll()">
+            ${ch.title}
+          </button>
+        `).join('')}
+      </div>
+
+      <div class="folio-card" style="line-height:1.75;font-size:14px;">
+        ${curCh.content}
+      </div>
+    </div>
+  `;
+}
+
+/* ==========================================================================
+   CUSTOMIZATION STUDIO, BLANK SLATE RESET & BACKUP ROOM
+   ========================================================================== */
+function renderSettingsRoom() {
+  return `
+    <div class="grid-2" style="margin-bottom:20px;">
+      <div class="folio-card">
+        <div class="folio-card-header"><div class="folio-card-title">🎨 Sanctuary Identity & Genre Manager</div></div>
+        <div style="display:grid;gap:12px;">
+          <div>
+            <label style="font-size:12px;font-weight:700;">Sanctuary Header Title</label>
+            <div style="display:flex;gap:8px;margin-top:4px;">
+              <input type="text" id="setSanctuaryTitle" value="${state.sanctuaryTitle || 'The Bookish & Storyteller’s Sanctuary'}">
+              <button class="btn btn-burgundy btn-sm" onclick="state.sanctuaryTitle=document.getElementById('setSanctuaryTitle').value.trim();saveState();renderAll();showToast('🪶 Title saved!')">Save</button>
+            </div>
+          </div>
+
+          <div>
+            <button class="btn btn-vellum btn-sm" onclick="openWelcomeOnboardingModal()">🪶 Open Welcome Setup Screen</button>
+          </div>
+
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <label style="font-size:12px;font-weight:700;">Custom Literary Genres (${state.genres.length})</label>
+              <button class="btn btn-brass btn-sm" onclick="promptAddCustomGenre()">➕ Add Genre</button>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;padding:10px;background:var(--bg-recessed);border-radius:10px;">
+              ${state.genres.map(g => `
+                <span class="badge badge-burgundy" style="padding:5px 10px;font-size:11.5px;">
+                  ${g}
+                  <span style="cursor:pointer;margin-left:5px;opacity:0.75;" onclick="removeGenre('${g}')" title="Remove genre">✕</span>
+                </span>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="folio-card">
+        <div class="folio-card-header"><div class="folio-card-title">🧹 Blank Slate Reset (Start from 0) & JSON Backup</div></div>
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:14px;">
+          Clear the sample showcase to start from zero, or export/import a portable JSON backup file so your data is never lost.
+        </p>
+        <div style="display:grid;gap:10px;">
+          <button class="btn btn-burgundy" onclick="clearBookishAllToZero()">✨ Clear Everything to 0 — Full Blank Slate (Reader + Storyteller)</button>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <button class="btn btn-vellum" onclick="clearReaderWingToZero()">📚 Clear Reader Wing Only</button>
+            <button class="btn btn-vellum" onclick="clearStorytellerWingToZero()">✒️ Clear Storyteller Wing Only</button>
+          </div>
+          <hr style="border:none;border-top:1px dashed var(--border-vellum);margin:4px 0;">
+          <button class="btn btn-brass" onclick="exportSanctuaryJSON()">⬇️ Download Full Sanctuary Backup (.json)</button>
+          <label class="btn btn-vellum" style="cursor:pointer;justify-content:center;">
+            ⬆️ Import Backup JSON File
+            <input type="file" accept=".json" style="display:none;" onchange="importSanctuaryJSON(event)">
+          </label>
+          <button class="btn btn-vellum" onclick="resetSanctuaryDemo()">↺ Restore Original Sample Literary Collection</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function removeGenre(gName) {
+  state.genres = state.genres.filter(g => g !== gName);
+  saveState();
+  renderAll();
+}
+
+function exportSanctuaryJSON() {
+  state.editsSinceBackup = 0;
+  state.lastBackupDate = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  saveState(true);
+  const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(state, null, 2));
+  const a = document.createElement('a');
+  a.setAttribute('href', dataStr);
+  a.setAttribute('download', 'bookish_storyteller_sanctuary_backup.json');
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  renderHeaderNav();
+  showToast('⬇️ Backup saved! Your library & novel are safely downloaded (.json).');
+}
+
+function importSanctuaryJSON(ev) {
+  const file = ev.target.files && ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const parsed = JSON.parse(e.target.result);
+      state = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
+      state.onboardingCompleted = true;
+      saveState(true);
+      renderAll();
+      showToast('⬆️ Backup restored successfully!');
+    } catch (err) {
+      showToast('⚠️ Invalid JSON backup file.');
+    }
+  };
+  reader.readAsText(file);
+}
+
+function resetSanctuaryDemo() {
+  localStorage.removeItem(STORAGE_KEY);
+  state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+  state.onboardingCompleted = true;
+  document.documentElement.setAttribute('data-theme', state.theme);
+  saveState(true);
+  renderAll();
+  showToast('↺ Restored default literary collection!');
+}
+
+function openBookishResetModal() {
+  let modal = document.getElementById('bookishResetModalBackdrop');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.id = 'bookishResetModalBackdrop';
+    modal.style.cssText = 'position:fixed;inset:0;background:rgba(18,12,10,0.68);backdrop-filter:blur(3px);z-index:999;display:flex;align-items:center;justify-content:center;padding:20px;';
+    modal.onclick = function(e) { if (e.target === modal) closeBookishResetModal(); };
+    document.body.appendChild(modal);
+  }
+  modal.style.display = 'flex';
+  modal.innerHTML = `
+    <div class="folio-card" style="max-width:620px;width:100%;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,0.45);border:2px solid var(--accent-brass);">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h2 class="serif" style="font-size:24px;">🧹 Reset Sanctuary — Start from Zero (Blank Slate)</h2>
+        <button class="btn btn-sm btn-vellum" onclick="closeBookishResetModal()">✕</button>
+      </div>
+      <p style="font-size:13.5px;color:var(--text-muted);margin-bottom:16px;">
+        Choose how you would like to reset your sanctuary:
+      </p>
+      <div style="display:grid;gap:10px;margin-bottom:16px;">
+        <div style="background:var(--bg-parchment);border:1px solid var(--border-vellum);border-radius:10px;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+          <div>
+            <strong style="display:block;font-size:14px;color:var(--accent-burgundy);">✨ Option 1: Full Blank Slate (Clear Everything to 0)</strong>
+            <span style="font-size:12px;color:var(--text-muted);">Empties all sample Books, TBR Wheel, Quotes, Sessions, Snowflake Steps, Characters, Scenes & Lore, and resets goals to 0.</span>
+          </div>
+          <button class="btn btn-burgundy btn-sm" onclick="clearBookishAllToZero();closeBookishResetModal();">✨ Clear All to 0</button>
+        </div>
+
+        <div style="background:var(--bg-parchment);border:1px solid var(--border-vellum);border-radius:10px;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+          <div>
+            <strong style="display:block;font-size:14px;">📚 Option 2: Clear Reader Wing Only (0 Books, TBR & Quotes)</strong>
+            <span style="font-size:12px;color:var(--text-muted);">Empties only the 3D Bookshelf, Reading Log, TBR Wheel, and Quotes while keeping your Storyteller Novel intact.</span>
+          </div>
+          <button class="btn btn-vellum btn-sm" onclick="clearReaderWingToZero();closeBookishResetModal();">📚 Clear Reader Wing</button>
+        </div>
+
+        <div style="background:var(--bg-parchment);border:1px solid var(--border-vellum);border-radius:10px;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+          <div>
+            <strong style="display:block;font-size:14px;">✒️ Option 3: Clear Storyteller Wing Only (Start New Novel from 0)</strong>
+            <span style="font-size:12px;color:var(--text-muted);">Clears the 10 Snowflake steps, Character Dossiers, Scene Corkboard, and Worldbuilding Lore while keeping your Reading Library intact.</span>
+          </div>
+          <button class="btn btn-vellum btn-sm" onclick="clearStorytellerWingToZero();closeBookishResetModal();">✒️ Clear Storyteller Wing</button>
+        </div>
+
+        <div style="background:var(--bg-parchment);border:1px solid var(--border-vellum);border-radius:10px;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+          <div>
+            <strong style="display:block;font-size:14px;">↺ Option 4: Restore Original Sample Literary Collection</strong>
+            <span style="font-size:12px;color:var(--text-muted);">Restores all initial demo books, quotes, TBR titles, and the sample Snowflake novel.</span>
+          </div>
+          <button class="btn btn-brass btn-sm" onclick="resetSanctuaryDemo();closeBookishResetModal();">↺ Restore Demo Data</button>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;">
+        <button class="btn btn-vellum btn-sm" onclick="closeBookishResetModal()">Cancel</button>
+      </div>
+    </div>
+  `;
+}
+
+function closeBookishResetModal() {
+  const modal = document.getElementById('bookishResetModalBackdrop');
+  if (modal) modal.style.display = 'none';
+}
+
+function clearReaderWingToZero() {
+  state.books = [];
+  state.tbrList = [];
+  state.commonplaceQuotes = [];
+  state.readingSessions = [];
+  state.selectedBookId = null;
+  state.editingBookId = null;
+  state.editingQuoteId = null;
+  state.lastWheelWinner = null;
+  state.extraEmptyShelves = 0;
+  state.totalMinutesRead = 0;
+  if (state.goals) {
+    state.goals.dailyPagesCurrent = 0;
+    state.goals.weeklyPagesCurrent = 0;
+    state.goals.weeklyBooksCurrent = 0;
+    state.goals.monthlyPagesCurrent = 0;
+    state.goals.monthlyBooksCurrent = 0;
+  }
+  saveState();
+  renderAll();
+  showToast('✨ Reader Wing cleared to 0 (Blank Slate)! Ready for your own books.');
+}
+
+function clearStorytellerWingToZero() {
+  state.novelTitle = 'Untitled Novel Project';
+  state.novelSubtitle = 'First Draft';
+  state.novelGenre = 'Fiction';
+  state.snowflake = {};
+  (state.snowflakeStepsMeta || []).forEach(s => {
+    state.snowflake[s.step] = '';
+  });
+  state.characters = [];
+  state.scenes = [];
+  state.loreEntries = [];
+  state.editingCharacterId = null;
+  state.editingSceneId = null;
+  state.editingLoreId = null;
+  saveState();
+  renderAll();
+  showToast('✨ Storyteller Wing cleared to 0! Ready for your new novel.');
+}
+
+function clearBookishAllToZero() {
+  clearReaderWingToZero();
+  clearStorytellerWingToZero();
+  showToast('✨ Entire Sanctuary cleared to 0 (Blank Slate)!');
+}
+
+/* ==========================================================================
+   FIRST-RUN WELCOME ONBOARDING MODAL (SAMPLE LIBRARY vs. BLANK SLATE 0)
+   ========================================================================== */
+function openWelcomeOnboardingModal() {
+  let modal = document.getElementById('bookishWelcomeModalBackdrop');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.id = 'bookishWelcomeModalBackdrop';
+    modal.style.cssText = 'position:fixed;inset:0;background:rgba(15,10,8,0.75);backdrop-filter:blur(4px);z-index:1100;display:flex;align-items:center;justify-content:center;padding:18px;';
+    document.body.appendChild(modal);
+  }
+  modal.style.display = 'flex';
+  modal.innerHTML = `
+    <div class="folio-card" style="max-width:640px;width:100%;padding:26px;border:2px solid var(--accent-brass);box-shadow:0 24px 64px rgba(0,0,0,0.55);">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+        <div class="crest-emblem" style="width:42px;height:42px;font-size:20px;">🪶</div>
+        <div>
+          <span class="badge badge-brass">WELCOME TO YOUR LITERARY SANCTUARY</span>
+          <h2 class="serif" style="font-size:26px;line-height:1.15;margin-top:2px;">Set Up Your Reading & Writing Sanctuary</h2>
+        </div>
+      </div>
+      <p style="font-size:13.5px;color:var(--text-muted);margin-bottom:14px;">
+        Personalize your sanctuary title, choose your favorite atmosphere (including 2 night-reading dark modes), and pick how you would like to begin:
+      </p>
+
+      <div style="display:grid;gap:12px;margin-bottom:18px;">
+        <div>
+          <label style="font-size:11.5px;font-weight:700;text-transform:uppercase;color:var(--text-muted);">1. Your Sanctuary Name</label>
+          <input type="text" id="welcomeTitleInput" value="${state.sanctuaryTitle || 'The Bookish & Storyteller’s Sanctuary'}" placeholder="e.g., Eylem’s Literary Athenaeum" style="margin-top:4px;">
+        </div>
+
+        <div>
+          <label style="font-size:11.5px;font-weight:700;text-transform:uppercase;color:var(--text-muted);">2. Choose Your Color Palette (4 Light + 2 Night Dark Modes)</label>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px;margin-top:6px;">
+            <button class="btn btn-sm btn-vellum" onclick="setLiteraryTheme('dark-academia')">☕ Dark Academia</button>
+            <button class="btn btn-sm btn-vellum" onclick="setLiteraryTheme('regency-tea')">🍵 Regency Tea</button>
+            <button class="btn btn-sm btn-vellum" onclick="setLiteraryTheme('botanical-conservatory')">🌿 Conservatory</button>
+            <button class="btn btn-sm btn-vellum" onclick="setLiteraryTheme('gothic-velvet')">🥀 Gothic Velvet</button>
+            <button class="btn btn-sm btn-vellum" onclick="setLiteraryTheme('midnight-bodleian')">🌙 Bodleian Night</button>
+            <button class="btn btn-sm btn-vellum" onclick="setLiteraryTheme('starlit-observatory')">🌌 Starlit Night</button>
+          </div>
+        </div>
+
+        <div style="background:var(--bg-recessed);padding:14px;border-radius:12px;border:1px solid var(--border-vellum);">
+          <label style="font-size:11.5px;font-weight:700;text-transform:uppercase;color:var(--accent-burgundy);display:block;margin-bottom:8px;">3. How Would You Like to Start?</label>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <button class="btn btn-brass" style="padding:12px;flex-direction:column;gap:3px;" onclick="completeWelcomeOnboarding('demo')">
+              <span style="font-size:14px;">🏛️ Explore Sample Library</span>
+              <span style="font-size:11px;font-weight:500;opacity:0.85;">Start with 10 sample books & demo novel</span>
+            </button>
+            <button class="btn btn-burgundy" style="padding:12px;flex-direction:column;gap:3px;" onclick="completeWelcomeOnboarding('blank')">
+              <span style="font-size:14px;">✨ Start Fresh (Blank Slate 0)</span>
+              <span style="font-size:11px;font-weight:500;opacity:0.9;">Empty all shelves & start from zero</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div style="font-size:11.5px;color:var(--text-muted);display:flex;justify-content:space-between;align-items:center;">
+        <span>💡 Tip: Your data saves in this browser. Use <strong>⚠️ Back up now (.json)</strong> in the top bar anytime!</span>
+        <button class="btn btn-sm btn-vellum" onclick="completeWelcomeOnboarding('keep')">Close</button>
+      </div>
+    </div>
+  `;
+}
+
+function completeWelcomeOnboarding(mode) {
+  const inp = document.getElementById('welcomeTitleInput');
+  if (inp && inp.value.trim()) {
+    state.sanctuaryTitle = inp.value.trim();
+  }
+  state.onboardingCompleted = true;
+  if (mode === 'blank') {
+    clearBookishAllToZero();
+    state.onboardingCompleted = true;
+  }
+  saveState(true);
+  const modal = document.getElementById('bookishWelcomeModalBackdrop');
+  if (modal) modal.style.display = 'none';
+  renderAll();
+}
+
+/* ==========================================================================
+   SHAREABLE "BOOKISH WRAP & SHELFIE POSTCARD" (.PNG GENERATOR FOR BOOKTOK)
+   ========================================================================== */
+function downloadShelfiePostcardPNG() {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1080;
+  canvas.height = 1350;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const isDark = state.theme === 'midnight-bodleian' || state.theme === 'starlit-observatory';
+  const bgTop = state.theme === 'starlit-observatory' ? '#111622' : (isDark ? '#18120F' : '#2E211B');
+  const bgBot = state.theme === 'starlit-observatory' ? '#1E2942' : '#3D2B22';
+
+  const grad = ctx.createLinearGradient(0, 0, 0, 1350);
+  grad.addColorStop(0, bgTop);
+  grad.addColorStop(1, bgBot);
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 1080, 1350);
+
+  ctx.strokeStyle = '#D4A359';
+  ctx.lineWidth = 6;
+  ctx.strokeRect(42, 42, 996, 1266);
+  ctx.lineWidth = 2;
+  ctx.strokeRect(56, 56, 968, 1238);
+
+  ctx.fillStyle = '#D4A359';
+  ctx.font = '700 22px Georgia, serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('✦ LILART LITERARY ARCHIVE & READING WRAP ✦', 540, 118);
+
+  ctx.fillStyle = '#F7F1E5';
+  ctx.font = '700 52px Georgia, serif';
+  const titleText = (state.sanctuaryTitle || 'The Bookish Sanctuary').slice(0, 34);
+  ctx.fillText(titleText, 540, 185);
+
+  const finishedBooks = state.books.filter(b => b.status === 'finished');
+  const totalPages = state.books.reduce((s, b) => s + (Number(b.pagesRead) || 0), 0);
+  const fiveStarCount = state.books.filter(b => Number(b.rating) === 5).length;
+
+  const statBoxes = [
+    { label: 'VOLUMES READ', val: String(finishedBooks.length) },
+    { label: 'PAGES TURNED', val: totalPages.toLocaleString() },
+    { label: '5★ FAVORITES', val: String(fiveStarCount) },
+    { label: 'READING PACE', val: (state.readingSpeedPPH || 38) + ' p/hr' }
+  ];
+
+  statBoxes.forEach((st, idx) => {
+    const bx = 92 + idx * 228;
+    const by = 230;
+    ctx.fillStyle = 'rgba(247, 241, 229, 0.08)';
+    ctx.fillRect(bx, by, 208, 120);
+    ctx.strokeStyle = 'rgba(212, 163, 89, 0.45)';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(bx, by, 208, 120);
+
+    ctx.fillStyle = '#D4A359';
+    ctx.font = '700 40px Courier, monospace';
+    ctx.fillText(st.val, bx + 104, by + 64);
+
+    ctx.fillStyle = '#DFD3BE';
+    ctx.font = '600 15px sans-serif';
+    ctx.fillText(st.label, bx + 104, by + 98);
+  });
+
+  ctx.fillStyle = '#1A110D';
+  ctx.fillRect(92, 395, 896, 360);
+  ctx.strokeStyle = '#D4A359';
+  ctx.lineWidth = 3;
+  ctx.strokeRect(92, 395, 896, 360);
+
+  ctx.fillStyle = '#5C4032';
+  ctx.fillRect(92, 715, 896, 40);
+
+  const shelfSample = state.books.slice(0, 10);
+  if (shelfSample.length === 0) {
+    ctx.fillStyle = '#B09E8A';
+    ctx.font = 'italic 28px Georgia, serif';
+    ctx.fillText('A Freshly Polished Walnut Shelf Awaits Your Books...', 540, 575);
+  } else {
+    let curX = 135;
+    shelfSample.forEach((b, idx) => {
+      const spW = 68;
+      const spH = 230 + ((idx * 17) % 45);
+      const spY = 715 - spH;
+      ctx.fillStyle = b.spineColor || '#7C2D36';
+      ctx.fillRect(curX, spY, spW, spH);
+      ctx.strokeStyle = '#F3D28B';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(curX, spY, spW, spH);
+
+      ctx.save();
+      ctx.translate(curX + spW / 2 + 5, spY + spH / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.fillStyle = '#FFFDF9';
+      ctx.font = '700 16px Georgia, serif';
+      ctx.textAlign = 'center';
+      ctx.fillText((b.title || 'Book').slice(0, 22), 0, 0);
+      ctx.restore();
+
+      curX += spW + 12;
+    });
+  }
+
+  const topBook = finishedBooks[0] || state.books[0] || { title: 'The Secret History', author: 'Donna Tartt', genre: 'Dark Academia' };
+  const topQuote = (state.commonplaceQuotes && state.commonplaceQuotes[0])
+    ? state.commonplaceQuotes[0].quote
+    : (topBook.favoriteQuote || 'Every book, every volume you see here, has a soul.');
+
+  ctx.fillStyle = '#D4A359';
+  ctx.font = '700 20px Georgia, serif';
+  ctx.fillText('★ CROWN JEWEL ON THE SHELF ★', 540, 830);
+
+  ctx.fillStyle = '#F7F1E5';
+  ctx.font = '700 38px Georgia, serif';
+  ctx.fillText((topBook.title || '').slice(0, 38), 540, 882);
+
+  ctx.fillStyle = '#DFD3BE';
+  ctx.font = 'italic 24px Georgia, serif';
+  ctx.fillText('by ' + (topBook.author || 'Author') + '  •  ' + (topBook.genre || 'Literary'), 540, 922);
+
+  ctx.fillStyle = 'rgba(247, 241, 229, 0.07)';
+  ctx.fillRect(92, 970, 896, 210);
+  ctx.strokeStyle = 'rgba(212, 163, 89, 0.4)';
+  ctx.strokeRect(92, 970, 896, 210);
+
+  ctx.fillStyle = '#F7F1E5';
+  ctx.font = 'italic 26px Georgia, serif';
+  const qClean = '“' + topQuote.slice(0, 110) + (topQuote.length > 110 ? '…”' : '”');
+  ctx.fillText(qClean.slice(0, 58), 540, 1055);
+  if (qClean.length > 58) {
+    ctx.fillText(qClean.slice(58, 118), 540, 1098);
+  }
+
+  ctx.fillStyle = '#D4A359';
+  ctx.font = '600 18px Courier, monospace';
+  ctx.fillText('Curated in The Bookish & Storyteller’s Sanctuary • LilArt Planning', 540, 1255);
+
+  try {
+    const dataUrl = canvas.toDataURL('image/png');
+    const a = document.createElement('a');
+    a.href = dataUrl;
+    a.download = 'bookish_shelfie_wrap_card.png';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    showToast('📸 Downloaded your 1080×1350 Shelfie Wrap Postcard (.PNG)!');
+  } catch (e) {
+    showToast('📸 Shelfie Postcard rendered!');
+  }
+}
+
+// INITIALIZE ON LOAD
+document.documentElement.setAttribute('data-theme', state.theme || 'dark-academia');
+renderAll();
+if (!state.onboardingCompleted) {
+  openWelcomeOnboardingModal();
+}
+</script>
+
+<!-- LilArt mobile add-on (start) -->
+<script>
+(function(){
+  var SLUG = "bookish-sanctuary";
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+  }
+  var ua = navigator.userAgent || '';
+  var iOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var standalone = window.navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+  var KEY = 'lilart.homescreen.' + SLUG;
+  var seen = false; try { seen = localStorage.getItem(KEY) === '1'; } catch (e) {}
+  if (!iOS || standalone || seen) return;
+  function show(){
+    var box = document.createElement('div');
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-label', 'Add this app to your Home Screen');
+    box.style.cssText = 'position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom, 0px) + 76px);z-index:2147483647;max-width:460px;margin:0 auto;background:#FFFDF8;color:#2A2420;border:1px solid rgba(0,0,0,.12);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:14px 44px 14px 16px;font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;';
+    box.innerHTML = '<strong style="display:block;font-size:16px;margin-bottom:4px">Keep this app on your iPad or iPhone</strong>' +
+      'Tap <b>Share</b> <span aria-hidden="true">&#x2191;</span> in Safari, then <b>Add to Home Screen</b>. ' +
+      'It opens like an app and your data stays safe on this device. Use <b>Back up</b> in the app now and then too.';
+    var x = document.createElement('button');
+    x.type = 'button'; x.setAttribute('aria-label', 'Close');
+    x.textContent = '\u00D7';
+    x.style.cssText = 'position:absolute;top:6px;right:8px;width:34px;height:34px;border:0;background:transparent;font-size:24px;line-height:1;color:#6b6258;cursor:pointer';
+    x.onclick = function(){ try { localStorage.setItem(KEY, '1'); } catch (e) {} box.remove(); };
+    box.appendChild(x);
+    document.body.appendChild(box);
+  }
+  // Wait for the first tap so the app's own welcome screen is never covered.
+  var done = false;
+  function later(){ if (done) return; done = true; setTimeout(show, 1500); }
+  document.addEventListener('click', later, { once: true, capture: true });
+  setTimeout(later, 25000);
+})();
+</script>
+<!-- LilArt mobile add-on (end) -->
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+ "name": "Academic Command Center \u2014 by LilArt Planning",
+ "short_name": "Academic HQ",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#FFFDF8",
+ "theme_color": "#2E4A7A",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

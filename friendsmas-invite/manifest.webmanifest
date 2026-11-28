@@ -1,0 +1,21 @@
+{
+ "name": "Friendsmas Party \u00b7 Invitation Editor",
+ "short_name": "Friendsmas",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#FFFDF8",
+ "theme_color": "#2F6B4A",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

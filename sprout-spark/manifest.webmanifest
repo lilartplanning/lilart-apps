@@ -1,0 +1,21 @@
+{
+ "name": "Sprout & Spark \u2014 Cozy ADHD Life Dashboard | LilArt Planning",
+ "short_name": "Sprout & Spark",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#FFFDF8",
+ "theme_color": "#6E8B4E",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
