@@ -1,5 +1,5 @@
 // Offline support for Tidecall Tarot. Network first; cached copy when offline. Card images are cached as they are seen.
-var CACHE = 'lilart-tidecall-tarot-app-w5n9-v1';
+var CACHE = 'lilart-tidecall-tarot-app-w5n9-v2';
 var FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./apple-touch-icon.png", "./cards/back.webp", "./fonts/head.woff2", "./fonts/body.woff2", "./fonts/bodyb.woff2", "./fonts/hand.woff2"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));

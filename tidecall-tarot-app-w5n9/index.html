@@ -175,13 +175,15 @@ function drawV() {
   return h;
 }
 function startReadingSilently() { const sp = DATA.spreads[0]; reading = {sp: 0, deck: shuffle([...Array(78).keys()]), picks: sp.p.map(() => null), saved: false}; reading.fan = reading.deck.slice(0, 9); }
+function revealPicks() {
+  reading.picks.forEach((p, k) => { if (!p || p.shown) return; p.shown = true; const el = $('#cd' + k); if (el) requestAnimationFrame(() => setTimeout(() => el.classList.add('on'), 40)); });
+}
 function layoutFan() {
+  revealPicks();   // must run even when the fan is gone (last card drawn)
   const fan = $('#fan'); if (!fan) return;
   const bs = [...fan.children], n = bs.length, w = fan.clientWidth, mid = (n - 1) / 2;
   const step = Math.min(42, (w - 130) / Math.max(1, n - 1));
   bs.forEach((b, k) => { const o = k - mid; b.style.transform = `translateX(${o * step}px) translateY(${o * o * 1.6}px) rotate(${o * 4}deg)`; });
-  // reveal flips for already-picked cards
-  reading.picks.forEach((p, k) => { if (!p || p.shown) return; p.shown = true; const el = $('#cd' + k); if (el) requestAnimationFrame(() => setTimeout(() => el.classList.add('on'), 40)); });
 }
 function pick(k) {
   const i = reading.picks.findIndex(p => !p); if (i < 0) return;
