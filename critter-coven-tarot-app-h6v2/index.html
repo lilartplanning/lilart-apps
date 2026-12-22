@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Critter Coven Tarot · Tap to Draw</title>
+<meta name="description" content="Critter Coven Tarot by LilArt Planning: draw cards, read spreads and keep a reading journal.">
+<meta name="theme-color" content="#FCF6EA">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Critters">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="preload" href="cards/back.webp" as="image">
+<style>@font-face{font-family:'head';src:url(fonts/head.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'body';src:url(fonts/body.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'bodyb';src:url(fonts/bodyb.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'hand';src:url(fonts/hand.woff2) format('woff2');font-display:swap}
+:root{--bg:#FCF6EA;--card:#FFFFFF;--ink:#4A3A30;--muted:#7E6E63;--accent:#6F4FA0;--title:#7A5BA8;--soft:#EFE6F8;--line:#93B985;--onacc:#FFFFFF;--r:16px}
+html[data-theme=dark]{--bg:#1F2A22;--card:#2B382E;--ink:#F3EEDF;--muted:#B9C4AE;--accent:#CDB6EC;--title:#DCCBF4;--soft:#38473B;--line:#7FA573;--onacc:#1F2A22}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:body,Georgia,serif;font-size:17px;line-height:1.5;-webkit-tap-highlight-color:transparent}
+html.big body{font-size:20px}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:720px;margin:0 auto;padding:16px 16px calc(96px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:head,Georgia,serif;color:var(--title);font-weight:normal;margin:.2em 0}
+h1{font-size:2.3em;line-height:1.05} h2{font-size:1.6em} h3{font-size:1.2em}
+.hand{font-family:hand,cursive}
+.muted{color:var(--muted)}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.top .sp{flex:1}
+.icon{border:0;background:var(--soft);border-radius:999px;min-width:44px;height:44px;padding:0 14px;font-family:bodyb}
+.hero{text-align:center;padding:10px 0 4px}
+.hero img{width:132px;border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.25);transform:rotate(-4deg)}
+.menu{display:grid;gap:12px;margin-top:18px}
+.mbtn{display:flex;align-items:center;gap:14px;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:var(--r);padding:16px 18px;min-height:64px}
+.mbtn b{display:block;font-family:head;font-weight:normal;font-size:1.25em;color:var(--accent)}
+.mbtn span{color:var(--muted);font-size:.9em}
+.mbtn .go{margin-left:auto;font-size:1.6em;color:var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{background:var(--soft);border-radius:999px;padding:3px 12px;font-family:bodyb;font-size:.85em}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.seg button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:44px}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--onacc);border-color:var(--accent)}
+.fan{position:relative;height:190px;margin:14px auto 40px;max-width:600px}
+.fan button{position:absolute;left:50%;bottom:0;width:92px;height:138px;margin-left:-46px;border:0;padding:0;background:none;transform-origin:50% 100%;transition:transform .35s ease, opacity .3s}
+.fan button img{width:100%;height:100%;border-radius:9px;box-shadow:0 6px 16px rgba(0,0,0,.28)}
+.fan button:focus-visible img{outline:3px solid var(--accent);outline-offset:2px}
+.fan button.taken{opacity:0;pointer-events:none}
+.slots{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin:14px 0}
+.slot{width:30%;max-width:150px;min-width:96px;text-align:center}
+.slot .cd{position:relative;aspect-ratio:2/3;perspective:900px}
+.slot .cd .in{position:absolute;inset:0;transition:transform .6s;transform-style:preserve-3d}
+.slot .cd.on .in{transform:rotateY(180deg)}
+.slot .cd img{position:absolute;inset:0;width:100%;height:100%;border-radius:10px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 6px 14px rgba(0,0,0,.25)}
+.slot .cd .face{transform:rotateY(180deg)}
+.slot .cd.rev .face{transform:rotateY(180deg) rotate(180deg)}
+.slot .empty{position:absolute;inset:0;border:2px dashed var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:head;font-size:1.6em;color:var(--line)}
+.slot .lab{font-size:.85em;margin-top:6px;color:var(--muted)}
+.slot .nm{font-family:bodyb;font-size:.9em}
+.slot button.open{border:0;background:none;padding:0;width:100%}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:14px 0}
+.pbtn{border:0;border-radius:999px;background:var(--accent);color:var(--onacc);padding:12px 22px;min-height:48px;font-family:bodyb}
+.sbtn{border:1.5px solid var(--line);border-radius:999px;background:var(--card);padding:12px 20px;min-height:48px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.grid button{border:0;padding:0;background:none;text-align:center;font-size:.8em}
+.grid img{width:100%;border-radius:8px;aspect-ratio:2/3;object-fit:cover;background:var(--soft)}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;z-index:50}
+.sheet .box{background:var(--bg);width:100%;max-width:720px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 18px calc(24px + env(safe-area-inset-bottom))}
+.cardview{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.cardview img{width:min(46%,240px);border-radius:12px;box-shadow:0 8px 22px rgba(0,0,0,.3);transition:transform .4s}
+.cardview img.rev{transform:rotate(180deg)}
+.cardview .txt{flex:1;min-width:220px}
+.box section{background:var(--card);border-radius:14px;padding:12px 14px;margin:10px 0}
+.box section.hl{outline:2px solid var(--accent)}
+.box section h4{margin:0 0 4px;font-family:bodyb;font-size:.8em;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+textarea{width:100%;min-height:90px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:10px;font:inherit}
+.hist{display:grid;gap:10px}
+.hist .it{background:var(--card);border-radius:14px;padding:12px 14px;border:1px solid var(--soft)}
+.hist .th{display:flex;gap:6px;margin:6px 0} .hist .th img{width:44px;border-radius:5px} .hist .th img.rev{transform:rotate(180deg)}
+.nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--soft);display:flex;justify-content:center;gap:4px;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:40}
+.nav button{flex:1;max-width:130px;border:0;background:none;padding:8px 4px;border-radius:12px;font-size:.78em;min-height:52px}
+.nav button[aria-current=page]{background:var(--soft);font-family:bodyb;color:var(--accent)}
+.nav .ic{display:block;font-size:1.35em;line-height:1.1}
+.foot{font-size:.8em;color:var(--muted);margin-top:28px;text-align:center}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--soft)}
+.toggle input{width:26px;height:26px;accent-color:var(--accent)}
+.search{width:100%;border:1.5px solid var(--line);border-radius:999px;padding:10px 16px;background:var(--card);color:var(--ink);font:inherit;min-height:46px}
+html.calm *{transition:none!important;animation:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@keyframes shuf{0%{transform:translateX(0) rotate(0)}25%{transform:translateX(-26px) rotate(-6deg)}50%{transform:translateX(24px) rotate(5deg)}100%{transform:translateX(0) rotate(0)}}
+.shuffling button{animation:shuf .5s ease 2}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<noscript>Please turn on JavaScript to use this app.</noscript>
+<script>
+const DATA = {"deck": "Critter Coven", "tag": "a cozy woodland tarot", "note": "COZY NOTE", "cards": [{"n": "The Fool", "s": "Major", "k": ["fresh start", "leap", "adventure"], "u": "A little fox kit leaps off the mossy cliff after a butterfly, bundle on a stick. A new adventure is calling. You don't need to know where the path goes to take the first hop.", "r": "Hopping without looking. Check the ground, pack a snack, then leap.", "o": "Every big adventure starts with a small hop.", "q": "What new path is my curious heart pulling me toward?"}, {"n": "The Magician", "s": "Major", "k": ["making it happen", "skill", "focus"], "u": "Raccoon the Magician has a teacup, a sword, a coin and a wand on the table. Everything you need is already gathered. Choose your spell and begin.", "r": "Lots of tricks, no real plan. Slow down and focus on one.", "o": "I have everything I need to begin.", "q": "Which of my talents am I ready to use?"}, {"n": "The High Priestess", "s": "Major", "k": ["intuition", "quiet wisdom", "secrets"], "u": "A snowy owl sits beneath the pomegranate vines with a secret scroll. Listen to the quiet voice inside you; it knows.", "r": "Ignoring your gut. Find a quiet perch and listen again.", "o": "My inner owl is wise.", "q": "What is my quiet inner voice saying?"}, {"n": "The Empress", "s": "Major", "k": ["nurturing", "abundance", "cozy comfort"], "u": "Mama Bunny rests in the golden wheat with her little ones. Abundance, comfort and care for everything that grows.", "r": "Caring for everyone but yourself. You're one of the bunnies too.", "o": "I deserve the same care I give.", "q": "How can I nurture myself this week?"}, {"n": "The Emperor", "s": "Major", "k": ["structure", "stability", "leadership"], "u": "The wise ram sits on his stone throne, steady as a mountain. Build routines and boundaries that keep your burrow safe.", "r": "Too stubborn, or no structure at all. Find a gentle middle.", "o": "Steady routines keep me safe.", "q": "What simple structure would help my days feel calmer?"}, {"n": "The Hierophant", "s": "Major", "k": ["learning", "tradition", "gentle teachers"], "u": "The old tortoise teaches two little ducklings with books and golden keys. Learn from those who walked the path before you.", "r": "A rule that no longer fits. You can honor tradition and still choose your own way.", "o": "I'm always learning.", "q": "Who is a wise teacher in my life?"}, {"n": "The Lovers", "s": "Major", "k": ["love", "harmony", "heart choices"], "u": "Two swans make a heart on the pond under a sunny angel. Love, harmony and choices made with your whole heart.", "r": "Out of tune with someone, or with yourself. Swim back toward what matters.", "o": "I choose with my heart.", "q": "What choice would feel loving and true?"}, {"n": "The Chariot", "s": "Major", "k": ["determination", "momentum", "victory"], "u": "A brave mouse rides a walnut-shell chariot pulled by a black kitty and a white kitty. Small but mighty: steer with confidence.", "r": "Going in circles. Get both kitties pulling in the same direction.", "o": "I'm small but mighty.", "q": "Where do I want to steer my little chariot?"}, {"n": "Strength", "s": "Major", "k": ["gentle courage", "patience", "kindness"], "u": "A tiny bunny pats a sleepy lion. Kindness is a superpower; soft paws can calm big feelings.", "r": "Doubting your own courage. Be gentle with yourself.", "o": "My gentleness is strong.", "q": "Where can I meet something big with soft courage?"}, {"n": "The Hermit", "s": "Major", "k": ["solitude", "reflection", "inner light"], "u": "A badger in a purple cloak climbs the snowy hill with a glowing lantern. Quiet time helps you find your own light.", "r": "Hiding away too long, or never taking a pause. Find balance.", "o": "My lantern lights my way.", "q": "What would I learn with a quiet afternoon to myself?"}, {"n": "Wheel of Fortune", "s": "Major", "k": ["luck", "cycles", "change"], "u": "A kitty rides the golden wheel with a snake, a lion, a calf and an eagle in the clouds. Luck is turning; seasons change.", "r": "A bumpy turn of the wheel. Keep going; it rolls back around.", "o": "Every season brings something good.", "q": "What season of life am I in right now?"}, {"n": "Justice", "s": "Major", "k": ["fairness", "truth", "balance"], "u": "Wise Owl holds the scales and a sword. Be honest, be fair, and the scales stay balanced.", "r": "Something feels unfair. Speak up kindly and make it right.", "o": "I act with honesty and kindness.", "q": "What would be the fairest thing to do?"}, {"n": "The Hanged Man", "s": "Major", "k": ["pause", "new view", "letting go"], "u": "A sleepy sloth hangs upside down from a blossoming branch, smiling. Slow down and see the world from a new angle.", "r": "Stuck hanging too long. Time to climb down and move.", "o": "Slow is okay.", "q": "What looks different if I pause and turn it around?"}, {"n": "Death", "s": "Major", "k": ["endings", "change", "new beginnings"], "u": "A raven carries a white rose while a butterfly rises from its cocoon at sunrise. One season ends so another can bloom.", "r": "Holding on to something that's already finished. Let the leaves fall.", "o": "Endings make room for new wings.", "q": "What am I ready to let go of?"}, {"n": "Temperance", "s": "Major", "k": ["balance", "patience", "healing"], "u": "A gentle heron pours water between two teacups at the pond. Mix slowly, take your time, find your balance.", "r": "Too much or too little. Pour a little back.", "o": "I go at my own pace.", "q": "Where do I need more balance?"}, {"n": "The Devil", "s": "Major", "k": ["habits", "temptation", "feeling stuck"], "u": "A winged goat sits on a pedestal with two little imps tied by loose ribbons. Notice what's holding you; those ribbons slip off easily.", "r": "Untying the ribbons. You're remembering you're free.", "o": "I can untie what holds me.", "q": "What habit is time to gently untie?"}, {"n": "The Tower", "s": "Major", "k": ["sudden change", "surprise", "a fresh build"], "u": "Two kittens leap from a toy-block tower as lightning knocks the crown off. A wobbly thing falls so a sturdier one can be built.", "r": "Hanging on to a wobbly tower. Let it tumble.", "o": "I can rebuild even better.", "q": "What needs a fresh foundation?"}, {"n": "The Star", "s": "Major", "k": ["hope", "healing", "wishes"], "u": "A spotted fawn pours water into the starlit pond. After the storm comes hope. Make a wish.", "r": "Feeling a little lost. Look up; your star is still shining.", "o": "My wishes matter.", "q": "What am I hoping for?"}, {"n": "The Moon", "s": "Major", "k": ["dreams", "intuition", "the unknown"], "u": "A puppy and a wolf pup howl at the big full moon while a little crayfish peeks out. Not everything is clear yet; trust your feelings.", "r": "The fog is lifting. The scary thing was just a shadow.", "o": "I can find my way in the moonlight.", "q": "What is my intuition whispering?"}, {"n": "The Sun", "s": "Major", "k": ["joy", "warmth", "success"], "u": "A golden puppy rolls happily in the sunflowers. Pure joy, warmth and good things shining on you.", "r": "A cloudy day. The sun is still there, just behind a cloud.", "o": "Joy finds me.", "q": "What makes me feel sunny inside?"}, {"n": "Judgement", "s": "Major", "k": ["awakening", "calling", "fresh start"], "u": "A bluebird blows a golden trumpet and woodland friends pop out of their burrows. Wake up, stretch, answer the call.", "r": "Being too hard on yourself. Forgive, then rise.", "o": "I'm ready for my next chapter.", "q": "What is calling me to wake up?"}, {"n": "The World", "s": "Major", "k": ["completion", "celebration", "wholeness"], "u": "A kitty dances in a flower wreath with friends in every corner. You've come full circle. Celebrate!", "r": "Almost there. Finish the last little step.", "o": "I'm proud of how far I've come.", "q": "What am I ready to celebrate?"}, {"n": "Ace of Wands", "s": "Wands", "k": ["spark", "inspiration", "new idea"], "u": "A fox kit holds up a wand sprouting a glowing leaf. A brand-new idea is ready to grow.", "r": "The spark is there but sleepy. Give it a little sunshine.", "o": "My ideas are worth growing.", "q": "What new idea makes my tail wag?"}, {"n": "Two of Wands", "s": "Wands", "k": ["planning", "dreaming", "next steps"], "u": "A fox holds a little globe beside two wands, looking out at the islands. Dream big, then plan your first step.", "r": "Staying in your cozy den out of fear. The world is waiting.", "o": "My future is full of possibility.", "q": "Where would I go if I were brave?"}, {"n": "Three of Wands", "s": "Wands", "k": ["progress", "patience", "looking ahead"], "u": "A fox on a cliff watches paper boats sail down the river. Your efforts are on their way.", "r": "Waiting feels long. Keep watching the horizon.", "o": "Good things are sailing toward me.", "q": "What am I looking forward to?"}, {"n": "Four of Wands", "s": "Wands", "k": ["celebration", "home", "friendship"], "u": "Two foxes dance under a flower garland in front of a cozy cottage. Celebrate home and the friends who make it special.", "r": "A little tension at home. Make room for a small celebration anyway.", "o": "Home is where my friends are.", "q": "What deserves a little party?"}, {"n": "Five of Wands", "s": "Wands", "k": ["play-fighting", "friction", "teamwork"], "u": "Five fox kits tumble around a circle of wands. A bit of friction can be playful if everyone stays kind.", "r": "Ready to stop squabbling and work together.", "o": "I can disagree kindly.", "q": "What is this friction teaching me?"}, {"n": "Six of Wands", "s": "Wands", "k": ["victory", "recognition", "cheers"], "u": "A fox wearing a laurel crown rides a pony through a cheering parade. You did it! Enjoy the cheers.", "r": "Waiting for others to clap. Cheer for yourself too.", "o": "I'm proud of my wins.", "q": "What win can I celebrate?"}, {"n": "Seven of Wands", "s": "Wands", "k": ["standing up", "courage", "conviction"], "u": "A determined fox stands on the hill holding one wand against six. Stand up for what matters.", "r": "Tired of defending. Pick your battles.", "o": "I stand up for myself.", "q": "What is worth standing up for?"}, {"n": "Eight of Wands", "s": "Wands", "k": ["speed", "news", "moving forward"], "u": "A fox chases eight wands flying through the sky. Things are moving fast; news is coming.", "r": "Delays or rushing. Slow your paws a little.", "o": "Good news is on its way.", "q": "What am I ready to set in motion?"}, {"n": "Nine of Wands", "s": "Wands", "k": ["resilience", "tired but strong", "almost there"], "u": "A tired fox with a bandage leans on a wand, guarding the rest. You're so close; keep going.", "r": "Exhausted. Rest and ask a friend for help.", "o": "I'm stronger than I feel.", "q": "What would help me finish?"}, {"n": "Ten of Wands", "s": "Wands", "k": ["heavy load", "responsibility", "ask for help"], "u": "A determined fox carries a huge bundle of ten wands. You're carrying a lot; put some down.", "r": "Finally sharing the load. Your paws feel lighter.", "o": "I don't have to carry everything.", "q": "What can I put down?"}, {"n": "Page of Wands", "s": "Wands", "k": ["curiosity", "exploring", "new hobby"], "u": "A fox kit sniffs a minty sprouting wand. Follow your curiosity; it leads somewhere fun.", "r": "Too many ideas at once. Pick one to explore.", "o": "My curiosity is a gift.", "q": "What would I love to try?"}, {"n": "Knight of Wands", "s": "Wands", "k": ["adventure", "boldness", "energy"], "u": "A fox knight gallops on a pony with a leafy wand held high. Bold, brave and ready for adventure.", "r": "Rushing off too fast. Bring a map.", "o": "I'm brave.", "q": "Where am I ready to be bold?"}, {"n": "Queen of Wands", "s": "Wands", "k": ["confidence", "warmth", "sunshine"], "u": "The Fox Queen sits on her sunflower throne with a little black cat. Warm, confident and herself.", "r": "Feeling small. Remember your shine.", "o": "I'm warm, bright and enough.", "q": "When do I feel most like myself?"}, {"n": "King of Wands", "s": "Wands", "k": ["leadership", "vision", "inspiring others"], "u": "The Fox King holds a blossoming wand on his cozy throne. Lead with kindness and big dreams.", "r": "Too bossy. Lead by example.", "o": "I lead with a kind heart.", "q": "What dream do I want to share?"}, {"n": "Ace of Cups", "s": "Cups", "k": ["new love", "feelings", "overflowing joy"], "u": "An otter lifts an overflowing teacup while a dove flies above. New love and happy feelings are pouring in.", "r": "Bottled-up feelings. Let a little out.", "o": "My heart is full.", "q": "Where is love showing up for me?"}, {"n": "Two of Cups", "s": "Cups", "k": ["friendship", "connection", "partnership"], "u": "Two otters share sweet tea by the pond. A special bond where both friends care.", "r": "One-sided effort. Talk it through kindly.", "o": "I'm surrounded by caring friends.", "q": "Which friendship feels like a warm cup of tea?"}, {"n": "Three of Cups", "s": "Cups", "k": ["celebration", "friends", "joy"], "u": "Three otters dance and raise their teacups. Celebrate with the friends who make you happy.", "r": "Feeling left out or overdoing it. Find your true friends.", "o": "My friends are treasures.", "q": "Who do I want to celebrate with?"}, {"n": "Four of Cups", "s": "Cups", "k": ["grumpy", "bored", "missing good things"], "u": "A grumpy otter crosses his arms at three teacups while a cloud offers a fourth. Look up; something nice is being offered.", "r": "Coming out of a grumpy mood. Ready to say yes.", "o": "I notice the good around me.", "q": "What gift am I overlooking?"}, {"n": "Five of Cups", "s": "Cups", "k": ["sadness", "disappointment", "what remains"], "u": "A wistful otter looks at three spilled teacups by the stream. It's okay to feel sad. Two cups are still full.", "r": "Feeling better and seeing what's left.", "o": "I can be sad and still hopeful.", "q": "What is still good here?"}, {"n": "Six of Cups", "s": "Cups", "k": ["childhood", "nostalgia", "sweetness"], "u": "Two otter pups share teacups full of flowers at a picnic. Sweet memories and simple kindness.", "r": "Stuck in the past. Bring the sweetness into today.", "o": "My inner child is welcome here.", "q": "What did I love when I was little?"}, {"n": "Seven of Cups", "s": "Cups", "k": ["daydreams", "choices", "wishes"], "u": "An otter dreams of seven floating teacups: a castle, a pearl, crystals, an apple. Dream big, then choose one.", "r": "The fog clears. You know which dream is yours.", "o": "I choose the dream that's truly mine.", "q": "Which wish matters most to me?"}, {"n": "Eight of Cups", "s": "Cups", "k": ["moving on", "seeking more", "new journey"], "u": "An otter walks away from eight teacups under the moon. It's okay to look for something more.", "r": "Afraid to leave. Check in with your heart.", "o": "I'm allowed to outgrow things.", "q": "What am I ready to leave behind?"}, {"n": "Nine of Cups", "s": "Cups", "k": ["wishes", "contentment", "happiness"], "u": "A happy otter sits on a cushion beneath nine teacups. The wish card! Something you hoped for is here.", "r": "Wanting more and more. Enjoy what you have.", "o": "My wishes come true.", "q": "What wish has already come true?"}, {"n": "Ten of Cups", "s": "Cups", "k": ["family", "harmony", "happy home"], "u": "An otter family picnics under a rainbow of teacups. Love, belonging and a happy home.", "r": "Expecting perfect. Real happiness is a little messy.", "o": "I belong.", "q": "Who feels like home?"}, {"n": "Page of Cups", "s": "Cups", "k": ["sweet surprise", "creativity", "feelings"], "u": "An otter pup finds a tiny fish in her teacup. A sweet surprise or a creative idea is coming.", "r": "Feeling extra sensitive. Be gentle with your heart.", "o": "My imagination is magic.", "q": "What creative idea surprised me lately?"}, {"n": "Knight of Cups", "s": "Cups", "k": ["romance", "invitation", "following the heart"], "u": "An otter knight rides a seahorse holding a teacup. A sweet invitation or a romantic gesture.", "r": "Moody or unrealistic. Make sure the dream is real.", "o": "I follow my heart.", "q": "What is my heart inviting me toward?"}, {"n": "Queen of Cups", "s": "Cups", "k": ["compassion", "caring", "intuition"], "u": "The Otter Queen sits in a seashell throne holding her teacup. Deeply caring and wise with feelings.", "r": "Giving too much. Fill your own teacup first.", "o": "My kindness includes me.", "q": "How can I care for my own feelings?"}, {"n": "King of Cups", "s": "Cups", "k": ["calm", "emotional balance", "wisdom"], "u": "The Otter King sips tea calmly on his throne while waves splash around. Feel everything and stay steady.", "r": "Bottling feelings up. Let some out gently.", "o": "I stay calm in the waves.", "q": "What helps me stay steady?"}, {"n": "Ace of Swords", "s": "Swords", "k": ["clarity", "truth", "bright ideas"], "u": "A blue jay holds up a sword with a laurel crown. A clear, bright idea cuts through the fog.", "r": "Mixed-up thoughts. Ask questions first.", "o": "My mind is clear.", "q": "What truth do I need to say?"}, {"n": "Two of Swords", "s": "Swords", "k": ["indecision", "stuck", "choosing"], "u": "A blindfolded blue jay holds two crossed swords on a stump. A choice is waiting; peek out and look honestly.", "r": "Ready to decide.", "o": "I can make a choice and adjust later.", "q": "What am I avoiding deciding?"}, {"n": "Three of Swords", "s": "Swords", "k": ["heartache", "sadness", "healing"], "u": "A blue jay sits in the rain by a heart with three swords. Hearts hurt sometimes. Let yourself feel it.", "r": "The rain is stopping. Your heart is healing.", "o": "My heart can heal.", "q": "What sadness needs some kindness?"}, {"n": "Four of Swords", "s": "Swords", "k": ["rest", "nap", "recovery"], "u": "A blue jay naps in a cozy nest under four swords. Rest is important. Take a nap.", "r": "Restless or worn out. Your body wants a real break.", "o": "Naps are good for me.", "q": "What would real rest look like?"}, {"n": "Five of Swords", "s": "Swords", "k": ["squabbles", "winning vs. kindness", "peace"], "u": "A smug blue jay holds swords while others fly away. Is winning worth losing friends?", "r": "Ready to make peace.", "o": "I choose kindness over winning.", "q": "Is this argument worth it?"}, {"n": "Six of Swords", "s": "Swords", "k": ["moving on", "calmer waters", "journey"], "u": "Blue jays row a little boat to calmer waters. Things are getting better.", "r": "Holding on to old worries. Leave them on the shore.", "o": "I'm moving toward peace.", "q": "What do I want to leave behind?"}, {"n": "Seven of Swords", "s": "Swords", "k": ["sneaky", "secrets", "clever plans"], "u": "A sneaky blue jay tiptoes away with an armful of swords. Be clever, but be honest.", "r": "Coming clean. Honesty feels lighter.", "o": "I choose honesty.", "q": "Where am I not telling the whole story?"}, {"n": "Eight of Swords", "s": "Swords", "k": ["feeling stuck", "worries", "freedom"], "u": "A blindfolded blue jay stands among swords, but the path is open. You're freer than you think.", "r": "Taking off the blindfold. You can see your options.", "o": "I'm not as stuck as I feel.", "q": "What worry is keeping me stuck?"}, {"n": "Nine of Swords", "s": "Swords", "k": ["worry", "bad dreams", "night thoughts"], "u": "A blue jay wakes up in a basket under nine swords at night. Worries feel bigger in the dark. Morning is coming.", "r": "The worry is getting smaller. Talk to a friend.", "o": "My worries are not facts.", "q": "What would I tell a friend with this worry?"}, {"n": "Ten of Swords", "s": "Swords", "k": ["the end of something", "fresh dawn"], "u": "A dramatic blue jay lies among ten swords as the sun rises. That chapter is over; things can only get better.", "r": "Getting back up again.", "o": "A new day is starting.", "q": "What sunrise is coming after this?"}, {"n": "Page of Swords", "s": "Swords", "k": ["curiosity", "questions", "learning"], "u": "A curious blue jay in a scarf raises a little sword. Ask questions, learn new things.", "r": "Too much chatter. Listen too.", "o": "My questions matter.", "q": "What do I want to learn about?"}, {"n": "Knight of Swords", "s": "Swords", "k": ["bold", "fast", "determined"], "u": "A blue jay knight charges ahead on a galloping pony. Fast, brave and focused.", "r": "Rushing or careless. Slow down a little.", "o": "I act with courage.", "q": "Where should I charge, and where should I slow down?"}, {"n": "Queen of Swords", "s": "Swords", "k": ["honesty", "clear boundaries", "wisdom"], "u": "The Blue Jay Queen holds her sword high on her throne with butterflies. Kind but clear.", "r": "Too cold or too guarded. Let warmth in.", "o": "I can be honest and kind.", "q": "What boundary do I need to say?"}, {"n": "King of Swords", "s": "Swords", "k": ["wisdom", "fairness", "clear thinking"], "u": "The wise Blue Jay King sits tall with his sword. Fair decisions and clear thinking.", "r": "Too harsh or overthinking. Add some heart.", "o": "I think clearly and fairly.", "q": "What would a wise decision look like?"}, {"n": "Ace of Pentacles", "s": "Pentacles", "k": ["opportunity", "new start", "good fortune"], "u": "A hedgehog hugs a big golden star coin under a rose arch. A golden opportunity is here.", "r": "A missed chance. Another one is coming.", "o": "Good things grow for me.", "q": "What opportunity is waiting?"}, {"n": "Two of Pentacles", "s": "Pentacles", "k": ["balance", "juggling", "flexibility"], "u": "A cheerful hedgehog juggles two golden coins by the sea. Keep your balance and stay flexible.", "r": "Too many things at once. Drop one.", "o": "I find my rhythm.", "q": "What can I take off my plate?"}, {"n": "Three of Pentacles", "s": "Pentacles", "k": ["teamwork", "building", "cooperation"], "u": "Three hedgehogs build a stone arch together. Teamwork makes lovely things.", "r": "Not working together. Make a plan as a team.", "o": "We build better together.", "q": "Who can help me build my dream?"}, {"n": "Four of Pentacles", "s": "Pentacles", "k": ["saving", "security", "holding tight"], "u": "A hedgehog guards four golden coins, one on her head! Saving is good, just don't hold too tight.", "r": "Learning to share.", "o": "I feel safe and generous.", "q": "What am I holding too tightly?"}, {"n": "Five of Pentacles", "s": "Pentacles", "k": ["hard times", "cold", "help nearby"], "u": "Two hedgehogs walk through the snow past a glowing window. Hard times, but warmth and help are close.", "r": "Things are getting warmer. Accept help.", "o": "Asking for help is brave.", "q": "Where can I find warmth and support?"}, {"n": "Six of Pentacles", "s": "Pentacles", "k": ["sharing", "generosity", "kindness"], "u": "A hedgehog shares coins with friends at the market. Giving and receiving in balance.", "r": "Always giving and never receiving. Check the balance.", "o": "I give and receive with joy.", "q": "How can I share kindness today?"}, {"n": "Seven of Pentacles", "s": "Pentacles", "k": ["patience", "growing", "slow and steady"], "u": "A hedgehog gardener leans on her hoe, watching coins grow on the vine. Good things take time.", "r": "Impatient. Keep watering.", "o": "Slow growth is still growth.", "q": "What am I patiently growing?"}, {"n": "Eight of Pentacles", "s": "Pentacles", "k": ["practice", "craft", "hard work"], "u": "A hedgehog artisan carefully carves golden coins. Practice makes beautiful things.", "r": "Trying to be perfect. Enjoy the learning.", "o": "Every practice makes me better.", "q": "What skill am I practicing?"}, {"n": "Nine of Pentacles", "s": "Pentacles", "k": ["independence", "comfort", "treat yourself"], "u": "A hedgehog strolls through her coin vineyard with a little bird. Enjoy the cozy life you've grown.", "r": "Relying on others to feel good. Build your own comfort.", "o": "I create my own cozy life.", "q": "What little treat would feel lovely?"}, {"n": "Ten of Pentacles", "s": "Pentacles", "k": ["family", "legacy", "home"], "u": "A hedgehog family gathers under an arch of golden coins with their puppy. Family, roots and lasting happiness.", "r": "Family worries. Focus on what matters most.", "o": "I'm building something lasting.", "q": "What do I want to pass on?"}, {"n": "Page of Pentacles", "s": "Pentacles", "k": ["learning", "new skill", "small steps"], "u": "A curious hedgehog in a little vest studies a starry coin. Start learning something new.", "r": "Putting things off. Take one tiny step.", "o": "Little steps add up.", "q": "What do I want to learn?"}, {"n": "Knight of Pentacles", "s": "Pentacles", "k": ["steady", "reliable", "hard-working"], "u": "A hedgehog knight rides a pony past the plowed field. Slow and steady wins the race.", "r": "Stuck in a rut. Try something new.", "o": "I'm steady and reliable.", "q": "What routine is helping me most?"}, {"n": "Queen of Pentacles", "s": "Pentacles", "k": ["nurturing", "home", "practical care"], "u": "The Hedgehog Queen holds her golden coin with a bunny at her side. Cozy, caring and grounded.", "r": "Forgetting yourself. Take care of you too.", "o": "My home is my cozy place.", "q": "How can I make my space feel nurturing?"}, {"n": "King of Pentacles", "s": "Pentacles", "k": ["abundance", "success", "stability"], "u": "The Hedgehog King sits among grapes with his golden coin. Steady success and plenty to share.", "r": "Too focused on stuff. Remember what matters.", "o": "I'm worthy of abundance.", "q": "What does real success mean to me?"}], "spreads": [{"t": "Morning Tea Pull", "d": "One card with your morning cup: today's little message.", "p": ["Today's message"]}, {"t": "Den · Path · Meadow", "d": "Where you rest, where you're going, what's waiting.", "p": ["My den (now)", "My path (next)", "The meadow (what's waiting)"]}, {"t": "Four Friends", "d": "One card for each suit animal to check in with yourself.", "p": ["Fox: my spark", "Otter: my feelings", "Blue jay: my thoughts", "Hedgehog: my body and home"]}, {"t": "Cozy Season", "d": "A gentle reading for slowing down.", "p": ["What needs rest", "What brings comfort", "What to let go", "One cozy ritual"]}, {"t": "Friendship Picnic", "d": "For friendships old and new.", "p": ["What I bring", "What they bring", "What we share", "How to nurture it"]}, {"t": "Lost in the Woods", "d": "When you feel a little lost.", "p": ["Where I am", "What's blocking the path", "A helper nearby", "The next small step", "Where the path leads"]}, {"t": "Garden Grow", "d": "For goals that need time.", "p": ["The seed", "Sunshine (what helps)", "Weeds (what to pull)", "The harvest"]}, {"t": "Sleepy Bunny", "d": "A soft bedtime reading.", "p": ["What today taught me", "What I can release", "A sweet dream wish"]}], "suits": {"Wands": "foxes", "Cups": "otters", "Swords": "blue jays", "Pentacles": "hedgehogs"}, "home": "The kettle is on and the critters are gathering.", "hint": "Tap a card from the clearing", "empty": "No readings yet. Your first one will nest here.", "key": "lilart.tarot.cc"};
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const img = i => 'cards/' + String(i).padStart(2, '0') + '.webp';
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(DATA.key + '.' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(DATA.key + '.' + k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+};
+let S = Object.assign({theme: 'light', big: false, calm: false, rev: true}, store.get('settings', {}));
+function applySettings() {
+  const t = S.theme === 'auto' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : S.theme;
+  document.documentElement.dataset.theme = t;
+  document.documentElement.classList.toggle('big', !!S.big);
+  document.documentElement.classList.toggle('calm', !!S.calm);
+}
+applySettings();
+let view = 'home', reading = null;
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+function nav() {
+  const items = [['home', '⌂', 'Home'], ['draw', '✦', 'Draw'], ['spreads', '☰', 'Spreads'], ['cards', '▦', 'All cards'], ['journal', '✎', 'Journal']];
+  return '<nav class="nav" aria-label="Main">' + items.map(([v, ic, t]) =>
+    `<button data-go="${v}" ${view === v ? 'aria-current="page"' : ''}><span class="ic" aria-hidden="true">${ic}</span>${t}</button>`).join('') + '</nav>';
+}
+function topbar(title) {
+  return `<div class="top"><h2 style="margin:0">${title}</h2><span class="sp"></span><button class="icon" data-go="settings" aria-label="Settings">Aa</button></div>`;
+}
+function render() {
+  const app = $('#app'); let h = '';
+  if (view === 'home') h = homeV(); else if (view === 'draw') h = drawV(); else if (view === 'spreads') h = spreadsV();
+  else if (view === 'cards') h = cardsV(); else if (view === 'journal') h = journalV(); else if (view === 'settings') h = settingsV();
+  app.innerHTML = '<main class="wrap">' + h + foot() + '</main>' + nav();
+  if (view === 'draw') layoutFan();
+  window.scrollTo(0, 0);
+}
+function foot() { return `<p class="foot">${esc(DATA.deck)} Tarot by LilArt Planning · for reflection and fun, not a prediction or professional advice.<br>Your readings stay on this device.</p>`; }
+function homeV() {
+  return `<div class="top"><span class="sp"></span><button class="icon" data-go="settings" aria-label="Settings">Aa</button></div>
+  <div class="hero"><img src="cards/back.webp" alt="${esc(DATA.deck)} card back"><h1>${esc(DATA.deck)}</h1><p class="hand" style="font-size:1.5em;margin:0">${esc(DATA.tag)}</p><p class="muted">${esc(DATA.home)}</p></div>
+  <div class="menu">
+   <button class="mbtn" data-spread="0"><div><b>Draw a card</b><span>One card, one message for today</span></div><span class="go">›</span></button>
+   <button class="mbtn" data-spread="1"><div><b>${esc(DATA.spreads[1].t)}</b><span>${esc(DATA.spreads[1].d)}</span></div><span class="go">›</span></button>
+   <button class="mbtn" data-go="spreads"><div><b>All ${DATA.spreads.length} spreads</b><span>From one card to five</span></div><span class="go">›</span></button>
+   <button class="mbtn" data-go="cards"><div><b>All 78 cards</b><span>Look up any card and its meaning</span></div><span class="go">›</span></button>
+   <button class="mbtn" data-go="journal"><div><b>My readings</b><span>Saved readings and notes</span></div><span class="go">›</span></button>
+  </div>`;
+}
+function spreadsV() {
+  return topbar('Spreads') + '<div class="menu">' + DATA.spreads.map((s, i) =>
+    `<button class="mbtn" data-spread="${i}"><div><b>${esc(s.t)}</b><span>${esc(s.d)} · ${s.p.length} card${s.p.length > 1 ? 's' : ''}</span></div><span class="go">›</span></button>`).join('') + '</div>';
+}
+function startReading(i) {
+  const sp = DATA.spreads[i];
+  reading = {sp: i, deck: shuffle([...Array(78).keys()]), picks: sp.p.map(() => null), fan: null, saved: false};
+  reading.fan = reading.deck.slice(0, Math.max(9, sp.p.length + 6));
+  view = 'draw'; render();
+}
+function drawV() {
+  if (!reading) startReadingSilently();
+  const sp = DATA.spreads[reading.sp], done = reading.picks.every(p => p);
+  let h = topbar(esc(sp.t)) + `<p class="muted" style="margin:0">${esc(sp.d)}</p>`;
+  h += `<div class="seg" role="group" aria-label="Reversed cards"><button data-rev="1" aria-pressed="${S.rev}">Reversals on</button><button data-rev="0" aria-pressed="${!S.rev}">Upright only</button></div>`;
+  if (!done) {
+    h += `<p style="text-align:center;margin:6px 0 0" class="hand" aria-live="polite"><span style="font-size:1.4em">${esc(DATA.hint)}</span> · ${reading.picks.filter(p => p).length}/${sp.p.length}</p>`;
+    h += '<div class="fan" id="fan">' + reading.fan.map((c, k) => `<button data-pick="${k}" aria-label="Face-down card ${k + 1}" class="${reading.picks.some(p => p && p.fk === k) ? 'taken' : ''}"><img src="cards/back.webp" alt=""></button>`).join('') + '</div>';
+  }
+  h += '<div class="slots">' + sp.p.map((lab, k) => {
+    const p = reading.picks[k];
+    if (!p) return `<div class="slot"><div class="cd"><div class="empty">${k + 1}</div></div><div class="lab">${esc(lab)}</div></div>`;
+    return `<div class="slot"><button class="open" data-card="${p.c}" data-r="${p.r ? 1 : 0}" data-pos="${esc(lab)}" aria-label="${esc(DATA.cards[p.c].n)}${p.r ? ' reversed' : ''}, ${esc(lab)}. Open meaning"><div class="cd ${p.r ? 'rev' : ''} ${p.shown ? 'on' : ''}" id="cd${k}"><div class="in"><img src="cards/back.webp" alt=""><img class="face" src="${img(p.c)}" alt=""></div></div></button><div class="lab">${esc(lab)}</div><div class="nm">${esc(DATA.cards[p.c].n)}${p.r ? ' · reversed' : ''}</div></div>`;
+  }).join('') + '</div>';
+  h += '<div class="actions">';
+  if (done) h += `<button class="pbtn" data-save="1">${reading.saved ? 'Saved ✓' : 'Save to journal'}</button>`;
+  h += `<button class="sbtn" data-again="1">Shuffle again</button></div>`;
+  return h;
+}
+function startReadingSilently() { const sp = DATA.spreads[0]; reading = {sp: 0, deck: shuffle([...Array(78).keys()]), picks: sp.p.map(() => null), saved: false}; reading.fan = reading.deck.slice(0, 9); }
+function layoutFan() {
+  const fan = $('#fan'); if (!fan) return;
+  const bs = [...fan.children], n = bs.length, w = fan.clientWidth, mid = (n - 1) / 2;
+  const step = Math.min(42, (w - 130) / Math.max(1, n - 1));
+  bs.forEach((b, k) => { const o = k - mid; b.style.transform = `translateX(${o * step}px) translateY(${o * o * 1.6}px) rotate(${o * 4}deg)`; });
+  // reveal flips for already-picked cards
+  reading.picks.forEach((p, k) => { if (!p || p.shown) return; p.shown = true; const el = $('#cd' + k); if (el) requestAnimationFrame(() => setTimeout(() => el.classList.add('on'), 40)); });
+}
+function pick(k) {
+  const i = reading.picks.findIndex(p => !p); if (i < 0) return;
+  const c = reading.fan[k];
+  reading.picks[i] = {c, r: S.rev && Math.random() < 0.3, fk: k};
+  reading.fan[k] = c;
+  const doneNow = reading.picks.every(p => p);
+  render();
+  if (doneNow) { const s = $('.slots'); if (s) s.scrollIntoView({behavior: S.calm ? 'auto' : 'smooth', block: 'center'}); }
+}
+function cardsV() {
+  const groups = ['Major', 'Wands', 'Cups', 'Swords', 'Pentacles'];
+  const f = (window._q || '').toLowerCase();
+  let h = topbar('All 78 cards') + `<input class="search" type="search" placeholder="Search a card or keyword" aria-label="Search cards" value="${esc(window._q || '')}" id="q">`;
+  for (const g of groups) {
+    const list = DATA.cards.map((c, i) => [c, i]).filter(([c]) => c.s === g && (!f || (c.n + ' ' + c.k.join(' ')).toLowerCase().includes(f)));
+    if (!list.length) continue;
+    h += `<h3>${g === 'Major' ? 'Major Arcana' : g}${DATA.suits[g] ? ' <span class="muted" style="font-size:.7em">· ' + esc(DATA.suits[g]) + '</span>' : ''}</h3><div class="grid">` +
+      list.map(([c, i]) => `<button data-card="${i}" data-r="0"><img loading="lazy" src="${img(i)}" alt=""><div>${esc(c.n)}</div></button>`).join('') + '</div>';
+  }
+  return h;
+}
+function journalV() {
+  const H = store.get('history', []);
+  let h = topbar('My readings');
+  if (!H.length) return h + `<p class="muted">${esc(DATA.empty)}</p>`;
+  h += '<div class="hist">' + H.map((r, k) => `<div class="it"><div style="display:flex;gap:8px;align-items:baseline"><b>${esc(r.t)}</b><span class="sp" style="flex:1"></span><span class="muted" style="font-size:.85em">${new Date(r.d).toLocaleDateString()}</span></div>
+    <div class="th">${r.c.map(p => `<button style="border:0;padding:0;background:none" data-card="${p.c}" data-r="${p.r ? 1 : 0}" aria-label="${esc(DATA.cards[p.c].n)}"><img class="${p.r ? 'rev' : ''}" src="${img(p.c)}" alt=""></button>`).join('')}</div>
+    <div class="muted" style="font-size:.9em">${r.c.map((p, i) => esc(r.p[i] + ': ' + DATA.cards[p.c].n + (p.r ? ' (reversed)' : ''))).join(' · ')}</div>
+    <textarea aria-label="Notes for this reading" data-note="${k}" placeholder="Notes, feelings, what happened next…">${esc(r.n || '')}</textarea>
+    <div class="actions" style="justify-content:flex-end;margin:8px 0 0"><button class="sbtn" data-del="${k}">Delete</button></div></div>`).join('') + '</div>';
+  h += `<div class="actions"><button class="sbtn" data-export="1">Copy all as text</button></div>`;
+  return h;
+}
+function settingsV() {
+  const t = (v, l) => `<button data-theme="${v}" aria-pressed="${S.theme === v}">${l}</button>`;
+  return topbar('Settings') + `<div class="seg" role="group" aria-label="Theme">${t('light', 'Light')}${t('dark', 'Dark')}${t('auto', 'Match device')}</div>
+  <label class="toggle"><span>Larger text</span><input type="checkbox" data-set="big" ${S.big ? 'checked' : ''}></label>
+  <label class="toggle"><span>Calm mode (no animations)</span><input type="checkbox" data-set="calm" ${S.calm ? 'checked' : ''}></label>
+  <label class="toggle"><span>Reversed cards</span><input type="checkbox" data-set="rev" ${S.rev ? 'checked' : ''}></label>
+  <h3 style="margin-top:22px">Keep it like an app</h3><p class="muted">iPhone or iPad: tap Share in Safari, then Add to Home Screen. Android: open the browser menu and choose Add to Home screen or Install app. It also works offline after your first visit.</p>
+  <h3>Your data</h3><p class="muted">Readings and notes are saved only in this browser on this device. Nothing is uploaded. Use “Copy all as text” in My readings to keep a backup.</p>`;
+}
+function openCard(i, r, pos) {
+  const c = DATA.cards[i];
+  const el = document.createElement('div'); el.className = 'sheet'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', c.n);
+  el.innerHTML = `<div class="box"><div class="top">${pos ? `<span class="chip">${esc(pos)}</span>` : ''}<span class="sp"></span><button class="icon" data-close="1" aria-label="Close">✕</button></div>
+   <div class="cardview"><img class="${r ? 'rev' : ''}" src="${img(i)}" alt="${esc(c.n)}${r ? ', reversed' : ''}"><div class="txt"><h2>${esc(c.n)}</h2>${r ? '<span class="chip" style="background:var(--accent);color:var(--onacc)">Reversed</span>' : ''}
+   <div class="chips">${c.k.map(k => `<span class="chip">${esc(k)}</span>`).join('')}</div>
+   <button class="sbtn" data-turn="1" style="margin-top:4px">${r ? 'Show upright' : 'Turn upside down'}</button></div></div>
+   <section class="${r ? '' : 'hl'}"><h4>Upright</h4>${esc(c.u)}</section>
+   <section class="${r ? 'hl' : ''}"><h4>Reversed</h4>${esc(c.r)}</section>
+   <section><h4>${esc(DATA.note)}</h4><span class="hand" style="font-size:1.3em">${esc(c.o)}</span></section>
+   <section><h4>Journal prompt</h4><em>${esc(c.q)}</em></section></div>`;
+  document.body.appendChild(el);
+  const close = () => { el.remove(); last && last.focus && last.focus(); };
+  const last = document.activeElement;
+  el.addEventListener('click', e => {
+    if (e.target === el || e.target.closest('[data-close]')) close();
+    if (e.target.closest('[data-turn]')) { el.remove(); openCard(i, !r, pos); }
+  });
+  el.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  $('[data-close]', el).focus();
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('button,[data-card]'); if (!t) return;
+  const d = t.dataset;
+  if (d.go) { view = d.go; if (view === 'draw' && !reading) startReadingSilently(); render(); }
+  else if (d.spread !== undefined) startReading(+d.spread);
+  else if (d.pick !== undefined) pick(+d.pick);
+  else if (d.card !== undefined) openCard(+d.card, d.r === '1', d.pos);
+  else if (d.rev !== undefined) { S.rev = d.rev === '1'; store.set('settings', S); render(); }
+  else if (d.again) { const fan = $('#fan'); if (fan && !S.calm) { fan.classList.add('shuffling'); setTimeout(() => startReading(reading.sp), 600); } else startReading(reading.sp); }
+  else if (d.save) {
+    if (reading.saved) return;
+    const sp = DATA.spreads[reading.sp], H = store.get('history', []);
+    H.unshift({t: sp.t, p: sp.p, c: reading.picks.map(p => ({c: p.c, r: p.r})), d: Date.now(), n: ''});
+    if (store.set('history', H.slice(0, 300))) { reading.saved = true; render(); } else alert('Your browser is not letting this page save. Try turning off private browsing.');
+  }
+  else if (d.del !== undefined) { const H = store.get('history', []); H.splice(+d.del, 1); store.set('history', H); render(); }
+  else if (d.export) {
+    const H = store.get('history', []);
+    const txt = H.map(r => new Date(r.d).toLocaleString() + ' · ' + r.t + '\n' + r.c.map((p, i) => '  ' + r.p[i] + ': ' + DATA.cards[p.c].n + (p.r ? ' (reversed)' : '')).join('\n') + (r.n ? '\n  Notes: ' + r.n : '')).join('\n\n');
+    (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => { t.textContent = 'Copied ✓'; }).catch(() => { const w = document.createElement('textarea'); w.value = txt; t.after(w); w.select(); });
+  }
+  else if (d.theme) { S.theme = d.theme; store.set('settings', S); applySettings(); render(); }
+});
+document.addEventListener('change', e => {
+  const d = e.target.dataset;
+  if (d.set) { S[d.set] = e.target.checked; store.set('settings', S); applySettings(); }
+});
+document.addEventListener('input', e => {
+  if (e.target.id === 'q') { window._q = e.target.value; const pos = e.target.selectionStart; render(); const q = $('#q'); q.focus(); q.setSelectionRange(pos, pos); }
+  if (e.target.dataset.note !== undefined) { const H = store.get('history', []); H[+e.target.dataset.note].n = e.target.value; store.set('history', H); }
+});
+window.addEventListener('resize', () => { if (view === 'draw') layoutFan(); });
+render();
+</script>
+<script>
+(function(){
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+  }
+})();
+</script>
+</body>
+</html>

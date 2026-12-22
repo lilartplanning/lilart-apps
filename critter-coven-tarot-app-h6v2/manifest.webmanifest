@@ -1,0 +1,21 @@
+{
+ "name": "Critter Coven Tarot",
+ "short_name": "Critters",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#FCF6EA",
+ "theme_color": "#FCF6EA",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
