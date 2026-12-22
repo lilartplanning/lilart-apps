@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tidecall Tarot · Tap to Draw</title>
+<meta name="description" content="Tidecall Tarot by LilArt Planning: draw cards, read spreads and keep a reading journal.">
+<meta name="theme-color" content="#EEF7F4">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tidecall">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="preload" href="cards/back.webp" as="image">
+<style>@font-face{font-family:'head';src:url(fonts/head.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'body';src:url(fonts/body.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'bodyb';src:url(fonts/bodyb.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'hand';src:url(fonts/hand.woff2) format('woff2');font-display:swap}
+:root{--bg:#EEF7F4;--card:#FFFFFF;--ink:#203B40;--muted:#5F7E80;--accent:#2F7F86;--title:#1F5F66;--soft:#D7ECE8;--line:#8FCFC4;--onacc:#FFFFFF;--r:16px}
+html[data-theme=dark]{--bg:#0E2E34;--card:#16424A;--ink:#E8F5F2;--muted:#A6C6C4;--accent:#8FCFC4;--title:#C9B8EC;--soft:#1D4F57;--line:#3E7F86;--onacc:#0E2E34}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:body,Georgia,serif;font-size:17px;line-height:1.5;-webkit-tap-highlight-color:transparent}
+html.big body{font-size:20px}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:720px;margin:0 auto;padding:16px 16px calc(96px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:head,Georgia,serif;color:var(--title);font-weight:normal;margin:.2em 0}
+h1{font-size:2.3em;line-height:1.05} h2{font-size:1.6em} h3{font-size:1.2em}
+.hand{font-family:hand,cursive}
+.muted{color:var(--muted)}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.top .sp{flex:1}
+.icon{border:0;background:var(--soft);border-radius:999px;min-width:44px;height:44px;padding:0 14px;font-family:bodyb}
+.hero{text-align:center;padding:10px 0 4px}
+.hero img{width:132px;border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.25);transform:rotate(-4deg)}
+.menu{display:grid;gap:12px;margin-top:18px}
+.mbtn{display:flex;align-items:center;gap:14px;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:var(--r);padding:16px 18px;min-height:64px}
+.mbtn b{display:block;font-family:head;font-weight:normal;font-size:1.25em;color:var(--accent)}
+.mbtn span{color:var(--muted);font-size:.9em}
+.mbtn .go{margin-left:auto;font-size:1.6em;color:var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{background:var(--soft);border-radius:999px;padding:3px 12px;font-family:bodyb;font-size:.85em}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.seg button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:44px}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--onacc);border-color:var(--accent)}
+.fan{position:relative;height:190px;margin:14px auto 40px;max-width:600px}
+.fan button{position:absolute;left:50%;bottom:0;width:92px;height:138px;margin-left:-46px;border:0;padding:0;background:none;transform-origin:50% 100%;transition:transform .35s ease, opacity .3s}
+.fan button img{width:100%;height:100%;border-radius:9px;box-shadow:0 6px 16px rgba(0,0,0,.28)}
+.fan button:focus-visible img{outline:3px solid var(--accent);outline-offset:2px}
+.fan button.taken{opacity:0;pointer-events:none}
+.slots{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin:14px 0}
+.slot{width:30%;max-width:150px;min-width:96px;text-align:center}
+.slot .cd{position:relative;aspect-ratio:2/3;perspective:900px}
+.slot .cd .in{position:absolute;inset:0;transition:transform .6s;transform-style:preserve-3d}
+.slot .cd.on .in{transform:rotateY(180deg)}
+.slot .cd img{position:absolute;inset:0;width:100%;height:100%;border-radius:10px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 6px 14px rgba(0,0,0,.25)}
+.slot .cd .face{transform:rotateY(180deg)}
+.slot .cd.rev .face{transform:rotateY(180deg) rotate(180deg)}
+.slot .empty{position:absolute;inset:0;border:2px dashed var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:head;font-size:1.6em;color:var(--line)}
+.slot .lab{font-size:.85em;margin-top:6px;color:var(--muted)}
+.slot .nm{font-family:bodyb;font-size:.9em}
+.slot button.open{border:0;background:none;padding:0;width:100%}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:14px 0}
+.pbtn{border:0;border-radius:999px;background:var(--accent);color:var(--onacc);padding:12px 22px;min-height:48px;font-family:bodyb}
+.sbtn{border:1.5px solid var(--line);border-radius:999px;background:var(--card);padding:12px 20px;min-height:48px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.grid button{border:0;padding:0;background:none;text-align:center;font-size:.8em}
+.grid img{width:100%;border-radius:8px;aspect-ratio:2/3;object-fit:cover;background:var(--soft)}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;z-index:50}
+.sheet .box{background:var(--bg);width:100%;max-width:720px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 18px calc(24px + env(safe-area-inset-bottom))}
+.cardview{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.cardview img{width:min(46%,240px);border-radius:12px;box-shadow:0 8px 22px rgba(0,0,0,.3);transition:transform .4s}
+.cardview img.rev{transform:rotate(180deg)}
+.cardview .txt{flex:1;min-width:220px}
+.box section{background:var(--card);border-radius:14px;padding:12px 14px;margin:10px 0}
+.box section.hl{outline:2px solid var(--accent)}
+.box section h4{margin:0 0 4px;font-family:bodyb;font-size:.8em;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+textarea{width:100%;min-height:90px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:10px;font:inherit}
+.hist{display:grid;gap:10px}
+.hist .it{background:var(--card);border-radius:14px;padding:12px 14px;border:1px solid var(--soft)}
+.hist .th{display:flex;gap:6px;margin:6px 0} .hist .th img{width:44px;border-radius:5px} .hist .th img.rev{transform:rotate(180deg)}
+.nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--soft);display:flex;justify-content:center;gap:4px;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:40}
+.nav button{flex:1;max-width:130px;border:0;background:none;padding:8px 4px;border-radius:12px;font-size:.78em;min-height:52px}
+.nav button[aria-current=page]{background:var(--soft);font-family:bodyb;color:var(--accent)}
+.nav .ic{display:block;font-size:1.35em;line-height:1.1}
+.foot{font-size:.8em;color:var(--muted);margin-top:28px;text-align:center}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--soft)}
+.toggle input{width:26px;height:26px;accent-color:var(--accent)}
+.search{width:100%;border:1.5px solid var(--line);border-radius:999px;padding:10px 16px;background:var(--card);color:var(--ink);font:inherit;min-height:46px}
+html.calm *{transition:none!important;animation:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@keyframes shuf{0%{transform:translateX(0) rotate(0)}25%{transform:translateX(-26px) rotate(-6deg)}50%{transform:translateX(24px) rotate(5deg)}100%{transform:translateX(0) rotate(0)}}
+.shuffling button{animation:shuf .5s ease 2}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<noscript>Please turn on JavaScript to use this app.</noscript>
+<script>
+const DATA = {"deck": "Tidecall", "tag": "a mermaid sea witch tarot", "note": "WHAT THE TIDE SAYS", "cards": [{"n": "The Fool", "s": "Major", "k": ["new tide", "curiosity", "leap"], "u": "A freckled mermaid leaps from a moonlit wave toward open water, a little seahorse at her side. Something new is calling. You don't need to see the far shore to start swimming.", "r": "You're diving in without checking the depth, or you keep circling the shallows. Take one brave, informed stroke.", "o": "Every wave starts somewhere.", "q": "Where would I swim if I trusted the water to hold me?"}, {"n": "The Magician", "s": "Major", "k": ["skill", "focus", "intention"], "u": "A merman raises a glowing coral branch toward the light, with shell, sea glass and pearl on the rock in front of him. Every tool is already within reach. Choose one intention and bring it up to the surface.", "r": "Ideas scattered like driftwood, or talent used to impress instead of create. Gather your tools and pick one.", "o": "You already have what the sea gave you.", "q": "What can I make real this week with what's already in my hands?"}, {"n": "The High Priestess", "s": "Major", "k": ["intuition", "mystery", "deep knowing"], "u": "A serene priestess sits between a dark pillar and a white coral one, a kelp scroll closed in her lap. Some answers live below the surface. Get quiet and let them rise.", "r": "You're ignoring the pull of your gut, or drowning in other people's opinions. Float, listen, wait.", "o": "The deep keeps its secrets until you're still.", "q": "What do I already know but haven't said out loud?"}, {"n": "The Empress", "s": "Major", "k": ["abundance", "nurture", "softness"], "u": "A radiant mermaid rests on a bed of anemones, crowned with starfish, fish nuzzling her hand. Life wants to grow around you. Rest, nourish, create, receive.", "r": "Giving to everyone but yourself, or feeling dried out and uninspired. Refill your own tide pool first.", "o": "Soft is not the same as weak.", "q": "How can I care for myself the way I care for others?"}, {"n": "The Emperor", "s": "Major", "k": ["structure", "leadership", "protection"], "u": "An older merman king sits on a rock throne with a trident and a pearl orb. Stable ground, clear rules, steady leadership. Build the reef that keeps you safe.", "r": "Too rigid, too controlling, or no structure at all. Look for the boundary that helps instead of the one that cages.", "o": "Even the sea needs a shoreline.", "q": "Where in my life would a little more structure feel like relief?"}, {"n": "The Hierophant", "s": "Major", "k": ["tradition", "learning", "guidance"], "u": "An elder teacher in a pearl headdress raises two fingers in a sunken amphitheater while two young merfolk listen. There's wisdom in tradition and in a good teacher. Learn the old currents before you chart new ones.", "r": "Rules that no longer fit, or a teacher you've outgrown. You're allowed to question the map.", "o": "Old currents still know the way.", "q": "What tradition or teaching still serves me, and which one doesn't?"}, {"n": "The Lovers", "s": "Major", "k": ["love", "alignment", "choice"], "u": "Two merfolk face each other in a sunbeam, a winged sea spirit glowing above, a coral tree and a jellyfish tree on either side. A meaningful bond or a values-based choice. Choose with your whole heart.", "r": "Mixed signals, values that don't match, or choosing just to please someone. Come back to what you truly want.", "o": "Love is two tides meeting.", "q": "Which choice feels most like me, not who I think I should be?"}, {"n": "The Chariot", "s": "Major", "k": ["drive", "direction", "willpower"], "u": "A mermaid stands in a shell chariot pulled by a black and a white dolphin racing over the waves. Two forces, one direction. Hold the reins and keep going.", "r": "Pulled in two directions or pushing too hard. Slow down long enough to steer.", "o": "You steer, the dolphins swim.", "q": "What would happen if I committed to one direction for the next month?"}, {"n": "Strength", "s": "Major", "k": ["courage", "gentleness", "patience"], "u": "A calm mermaid gently holds the jaws of a great orca that rests beside her. Real strength is soft and steady. Kindness tames what force can't.", "r": "Self-doubt, or being too hard on yourself. Treat your inner orca with patience, not punishment.", "o": "Gentle hands calm big waters.", "q": "Where could gentleness work better than force right now?"}, {"n": "The Hermit", "s": "Major", "k": ["solitude", "reflection", "inner light"], "u": "An old merman in a kelp cloak descends into the deep with a lantern holding a small star. Time alone, time to search inward. Your own light is enough to see by.", "r": "Isolating too long, or never getting any quiet. Find the balance between the deep and the shore.", "o": "Your lantern works best in the dark.", "q": "What am I looking for that only I can find?"}, {"n": "Wheel of Fortune", "s": "Major", "k": ["cycles", "change", "turning point"], "u": "A giant nautilus shell turns in the open sea while creatures watch from the clouds. Tides rise and fall. Luck turns, and you're turning with it.", "r": "Resisting a change that's already here, or feeling stuck in a loop. Ride the next wave instead of fighting it.", "o": "No tide stays out forever.", "q": "What cycle in my life is ready to turn?"}, {"n": "Justice", "s": "Major", "k": ["fairness", "truth", "cause and effect"], "u": "A mermaid judge holds a sea-glass sword and a scale made of two scallop shells. What goes around comes around. Be honest, be fair, own your part.", "r": "Something feels unfair, or you're avoiding accountability. Clear the water and look at the facts.", "o": "The sea returns what it's given.", "q": "Where do I need to be more honest, with others or with myself?"}, {"n": "The Hanged Man", "s": "Major", "k": ["pause", "surrender", "new perspective"], "u": "A calm merman hangs upside down from driftwood by a loose kelp strand, a soft halo around his head. Pause. Float. Let things look different from upside down.", "r": "Stalling because you're afraid to let go, or waiting for something that isn't coming. Loosen the kelp.", "o": "Sometimes the current carries you better than your fins.", "q": "What would I see if I stopped struggling for a moment?"}, {"n": "Death", "s": "Major", "k": ["endings", "transformation", "release"], "u": "A calm rider in pearl armor crosses still water at dusk on a sea horse made of foam, carrying a banner with a white sea rose. One chapter ends so another can begin. Let the old shell go.", "r": "Holding on to something that's already over. Release it gently; the sunset is not the end of the sea.", "o": "Hermit crabs move house when the shell gets small.", "q": "What am I ready to outgrow?"}, {"n": "Temperance", "s": "Major", "k": ["balance", "healing", "moderation"], "u": "A winged sea angel pours a shimmering stream between two scallop shells, one fin in the tide pool. Mix things slowly. Healing happens a little at a time.", "r": "All or nothing, too much too fast. Come back to the middle of the current.", "o": "Slow water carves the deepest coves.", "q": "What would balance look like for me today, in small doses?"}, {"n": "The Devil", "s": "Major", "k": ["attachment", "temptation", "habits"], "u": "A shadowy anglerfish dangles its glowing lure over a sunken ship. The kelp around the merfolk is loose; they could slip free any time. Notice what's luring you.", "r": "Breaking free from a habit or a pattern that held you. The lure loses its glow once you see it clearly.", "o": "Not every light in the deep is the moon.", "q": "What lure keeps pulling me back, and what does it promise me?"}, {"n": "The Tower", "s": "Major", "k": ["upheaval", "sudden change", "revelation"], "u": "Lightning strikes a lighthouse on a sea cliff; its lantern falls and two figures dive into the waves. Something built on shaky rock is coming down. It's scary, and it clears the way.", "r": "Bracing for a storm you can feel coming, or dodging the truth. Better to dive than to cling.", "o": "Storms wash the coast clean.", "q": "What has to fall so something truer can be built?"}, {"n": "The Star", "s": "Major", "k": ["hope", "healing", "renewal"], "u": "A mermaid with silver locs pours water from two abalone shells under a sky of stars, plankton glowing in the tide pool. After the storm, calm. Hope is coming back.", "r": "Feeling hopeless or disconnected from your own magic. Look up; the stars didn't leave.", "o": "The water remembers the stars.", "q": "What gives me hope right now, even a little?"}, {"n": "The Moon", "s": "Major", "k": ["intuition", "illusion", "the unknown"], "u": "A sea witch floats beneath a huge full moon between two jellyfish, a hermit crab climbing onto the path. Things are hazy. Feel your way, don't force clarity.", "r": "Fears fading, the fog lifting, or ignoring warning signs. Trust what you sense, check what you assume.", "o": "Moonlight shows the shape, not the details.", "q": "What fear might be making things look bigger than they are?"}, {"n": "The Sun", "s": "Major", "k": ["joy", "success", "warmth"], "u": "A laughing mer-child rides a dolphin through sunlit water, sea sunflowers along the reef. Pure joy, clarity and good energy. Let yourself be happy.", "r": "Joy is there but clouded, or you're forcing positivity. Look for one simple, real bright spot.", "o": "Sunlight reaches further than you think.", "q": "What made me feel like a kid again recently?"}, {"n": "Judgement", "s": "Major", "k": ["awakening", "calling", "second chance"], "u": "A sea angel blows a conch horn and merfolk rise from giant clam shells, arms raised. You're being called to rise. Forgive the past and answer.", "r": "Ignoring the call or judging yourself too harshly. You're allowed to start again.", "o": "The conch calls everyone, including you.", "q": "What part of me is ready to wake up?"}, {"n": "The World", "s": "Major", "k": ["completion", "wholeness", "celebration"], "u": "A mermaid dances inside a wreath of kelp and pearls in a starry sea. A cycle is complete. Celebrate how far you've swum.", "r": "Almost there but not quite, or skipping the ending. Finish, then celebrate.", "o": "You've swum the whole ocean.", "q": "What am I finishing, and how will I celebrate it?"}, {"n": "Ace of Wands", "s": "Wands", "k": ["spark", "inspiration", "new energy"], "u": "A hand rises from the waves holding a glowing red coral branch with tiny buds. A new idea, a burst of energy. Grab it while it's warm.", "r": "The spark is there but you're not acting, or it fizzles fast. Feed it one small action.", "o": "Coral grows a little every day.", "q": "What idea keeps lighting me up?"}, {"n": "Two of Wands", "s": "Wands", "k": ["planning", "choices", "future"], "u": "A merman holds a sea-glass globe beside two coral branches, looking out to sea. You've started; now you're planning the bigger journey.", "r": "Fear of leaving the familiar reef, or plans that never leave the rock. Pick a direction.", "o": "The horizon is only far until you swim toward it.", "q": "Where do I want to be a year from now?"}, {"n": "Three of Wands", "s": "Wands", "k": ["expansion", "waiting", "progress"], "u": "A mermaid on a sea stack watches ships sail into the sunrise, three coral branches beside her. Your plans are in motion. Keep your eyes on the horizon.", "r": "Delays or frustration that things aren't moving yet. Ships take time to come in.", "o": "Your ships are already sailing.", "q": "What have I set in motion that I need to trust?"}, {"n": "Four of Wands", "s": "Wands", "k": ["celebration", "home", "milestones"], "u": "Two merfolk celebrate under a seaweed garland strung between four coral branches, a reef palace behind. A happy milestone, a safe home, a reason to celebrate.", "r": "Celebrations feel off or home doesn't feel like home. Make your own small ritual of joy.", "o": "Every reef was once one tiny coral.", "q": "What deserves a celebration that I've been skipping?"}, {"n": "Five of Wands", "s": "Wands", "k": ["competition", "friction", "play"], "u": "Five young merfolk spar with coral branches in churning water. Clashing ideas, healthy competition, a little chaos.", "r": "Avoiding conflict, or the friction is no longer playful. Find the common current.", "o": "Waves crash, then they settle.", "q": "Is this conflict helping me grow or just wearing me out?"}, {"n": "Six of Wands", "s": "Wands", "k": ["victory", "recognition", "confidence"], "u": "A merman in a sea-flower wreath rides a white sea horse while others raise coral branches. A win worth celebrating. Let yourself be seen.", "r": "Waiting for praise to feel worthy, or fear of being visible. Cheer for yourself first.", "o": "Let the reef cheer for you.", "q": "What win am I proud of, big or small?"}, {"n": "Seven of Wands", "s": "Wands", "k": ["standing ground", "boundaries", "defense"], "u": "A mermaid on a high rock holds one coral branch against six thrust up from the waves. Stand your ground. Your position is worth protecting.", "r": "Feeling overwhelmed or giving in too soon. Rest, then decide what's truly worth defending.", "o": "You can hold your rock.", "q": "What boundary do I need to hold this week?"}, {"n": "Eight of Wands", "s": "Wands", "k": ["speed", "movement", "news"], "u": "Eight coral branches fly through clear water like arrows. Things are moving fast now. Messages, momentum, go time.", "r": "Delays, crossed signals, or rushing ahead. Pause before you hit send.", "o": "When the current runs, let it.", "q": "What's speeding up in my life, and am I ready?"}, {"n": "Nine of Wands", "s": "Wands", "k": ["resilience", "persistence", "last push"], "u": "A weary merman with a bandaged head leans on one coral branch, eight more behind him. You're tired but nearly there. Keep going, carefully.", "r": "Burnout or defensiveness. Ask for help before you guard yourself into exhaustion.", "o": "Tired waves still reach the shore.", "q": "What would help me finish without burning out?"}, {"n": "Ten of Wands", "s": "Wands", "k": ["burden", "responsibility", "overload"], "u": "A mermaid swims bent under a heavy bundle of ten coral branches. You're carrying too much. Not all of it is yours.", "r": "Putting some down at last, or refusing help. Lighten the load.", "o": "Even the sea lets go of what it can't hold.", "q": "What could I hand off, drop or do later?"}, {"n": "Page of Wands", "s": "Wands", "k": ["curiosity", "enthusiasm", "exploring"], "u": "A curious young mermaid studies a red coral branch, little fish around her. A playful new interest. Follow your curiosity.", "r": "Restless, scattered or all talk. Choose one spark to explore.", "o": "Curiosity is a kind of magic.", "q": "What do I want to learn just for fun?"}, {"n": "Knight of Wands", "s": "Wands", "k": ["action", "adventure", "passion"], "u": "A merman gallops through the surf on a sea horse, coral branch raised. Bold, fast, passionate action.", "r": "Impulsive, impatient or burning out fast. Aim the fire before you ride.", "o": "Ride the wave, don't become it.", "q": "Where do I need more boldness, and where less haste?"}, {"n": "Queen of Wands", "s": "Wands", "k": ["confidence", "warmth", "charisma"], "u": "A golden-haired mermaid queen holds a coral branch and a sea sunflower, a little black catfish at her tail. Warm, magnetic and sure of herself.", "r": "Self-doubt, or shining so hard you burn others out. Glow without performing.", "o": "You can be the sunlight in the water.", "q": "Where can I take up more space this week?"}, {"n": "King of Wands", "s": "Wands", "k": ["vision", "leadership", "boldness"], "u": "A merman king sits with a tall coral branch, a small sea lizard on the step. Big vision and the energy to lead it.", "r": "Domineering or all vision, no follow-through. Lead by doing.", "o": "Big tides start with one decision.", "q": "What vision could I lead instead of waiting?"}, {"n": "Ace of Cups", "s": "Cups", "k": ["new feelings", "love", "overflow"], "u": "A hand rises from a calm sea holding a pearly scallop shell overflowing in five streams, a white dove above. A fresh wave of love, connection or creativity. Let your heart open.", "r": "Blocked emotions or pouring out too much. Fill your own shell too.", "o": "A full heart spills over gently.", "q": "What does my heart want more of right now?"}, {"n": "Two of Cups", "s": "Cups", "k": ["connection", "partnership", "mutual care"], "u": "Two merfolk exchange scallop shells beneath a winged sea lion made of bubbles. A real connection, give and receive.", "r": "Imbalance, a rift or a one-sided bond. Talk honestly about what each of you needs.", "o": "Two tides, one sea.", "q": "Which relationship feels most mutual, and how can I honor it?"}, {"n": "Three of Cups", "s": "Cups", "k": ["friendship", "celebration", "community"], "u": "Three mermaid friends laugh in a ring among coral, raising scallop shells. Friendship, fun and being with your people.", "r": "Feeling left out, or too much partying. Reach out to one friend for real.", "o": "Your pod is your magic.", "q": "Who are my people, and when did I last really see them?"}, {"n": "Four of Cups", "s": "Cups", "k": ["apathy", "reflection", "missed chances"], "u": "A brooding merman sits under kelp with three shells, ignoring a fourth offered from a cloud of bubbles. Bored, numb or turned inward. Something good is being offered.", "r": "Coming out of the slump and noticing what's in front of you. Say yes to one thing.", "o": "Look up; the sea is still giving.", "q": "What am I not noticing because I'm stuck in my head?"}, {"n": "Five of Cups", "s": "Cups", "k": ["grief", "regret", "loss"], "u": "A mermaid in a dark kelp cloak looks at three spilled shells; two still stand behind her. It's okay to grieve. Not everything is lost.", "r": "Slowly turning toward what remains. Healing begins when you look back at the full shells.", "o": "Spilled water returns to the sea.", "q": "What still stands that I haven't let myself see?"}, {"n": "Six of Cups", "s": "Cups", "k": ["nostalgia", "innocence", "kindness"], "u": "A mer-child hands a smaller one a shell full of sea flowers in a sunny lagoon. Sweet memories, childhood joy, simple kindness.", "r": "Stuck in the past or idealizing it. Bring the sweetness into now.", "o": "Your inner child still knows how to play.", "q": "What made me happy as a kid that I could bring back?"}, {"n": "Seven of Cups", "s": "Cups", "k": ["choices", "dreams", "illusion"], "u": "A mermaid gazes at seven floating shells, each holding a different vision. So many options, some real, some just shimmer.", "r": "Getting clarity and choosing. Pick the one that's real enough to touch.", "o": "Not every shimmer is a pearl.", "q": "Which dream is real enough to take one step toward?"}, {"n": "Eight of Cups", "s": "Cups", "k": ["walking away", "seeking", "moving on"], "u": "A mermaid swims away into the night sea under a crescent moon, eight stacked shells left behind. It's time to leave what no longer fulfills you.", "r": "Fear of leaving, or drifting back too soon. Be honest about why you stay.", "o": "The moon lights the way out.", "q": "What am I ready to leave behind, even if it looks fine?"}, {"n": "Nine of Cups", "s": "Cups", "k": ["satisfaction", "wishes", "contentment"], "u": "A content merman sits with arms crossed before nine shells on a coral shelf. A wish come true, a deep sense of enough.", "r": "Wanting more and more, or contentment that's only for show. Notice what truly satisfies.", "o": "Enough is a beautiful word.", "q": "What do I already have that I once wished for?"}, {"n": "Ten of Cups", "s": "Cups", "k": ["harmony", "family", "happiness"], "u": "A merfolk family raises their arms in a sunlit cove beneath a rainbow of shells. Love, belonging and emotional fulfillment.", "r": "Tension at home, or chasing a picture-perfect ideal. Real harmony is a little messy.", "o": "Home is where the rainbow lands.", "q": "What does a happy home feel like to me?"}, {"n": "Page of Cups", "s": "Cups", "k": ["creativity", "surprise", "sensitivity"], "u": "A young mermaid holds a scallop shell with a little fish peeking out. A sweet surprise, a creative idea, a tender feeling.", "r": "Emotional overwhelm or creative block. Let yourself be silly and imaginative.", "o": "Let the little fish surprise you.", "q": "What creative idea has been whispering to me?"}, {"n": "Knight of Cups", "s": "Cups", "k": ["romance", "invitations", "following your heart"], "u": "A merman knight rides a calm white sea horse, holding one scallop shell forward. An offer, a romantic gesture, a heart-led quest.", "r": "Moodiness or promises that don't hold water. Look for action behind the sweet words.", "o": "Follow your heart, keep your eyes open.", "q": "Where is my heart asking me to go?"}, {"n": "Queen of Cups", "s": "Cups", "k": ["empathy", "intuition", "care"], "u": "A mermaid queen sits at the shoreline holding an ornate lidded shell cup. Deep feeling, compassion and emotional wisdom.", "r": "Absorbing everyone's feelings and losing your own. Protect your energy.", "o": "Your softness is your superpower.", "q": "How can I care for others without drowning?"}, {"n": "King of Cups", "s": "Cups", "k": ["emotional balance", "calm", "wisdom"], "u": "A merman king floats on a calm sea holding a shell cup, a ship and a dolphin in the distance. Steady emotions, calm in the middle of the waves.", "r": "Bottling things up or getting swept away. Feel it, then steer.", "o": "Calm water still runs deep.", "q": "What helps me stay steady when feelings run high?"}, {"n": "Ace of Swords", "s": "Swords", "k": ["clarity", "truth", "breakthrough"], "u": "A hand rises from the waves holding an upright sea-glass sword crowned with pearls. A clear thought cuts through the fog. Speak your truth.", "r": "Confusion or harsh words. Slow down until your thoughts are clear.", "o": "Clear water, clear mind.", "q": "What truth am I finally ready to say?"}, {"n": "Two of Swords", "s": "Swords", "k": ["indecision", "stalemate", "avoidance"], "u": "A blindfolded mermaid holds two crossed sea-glass swords on a rock under the moon. A hard choice you've been avoiding.", "r": "Overwhelm or finally lifting the blindfold. Look at what you know and choose.", "o": "The tide won't decide for you.", "q": "What decision am I avoiding, and what am I afraid of?"}, {"n": "Three of Swords", "s": "Swords", "k": ["heartbreak", "sorrow", "painful truth"], "u": "A red heart-shaped anemone is pierced by three sea-glass swords in the rain. It hurts, and that's real. Let yourself feel it.", "r": "Beginning to heal, or reopening an old wound. Rain ends; so does this.", "o": "Rain falls into the sea and becomes the sea.", "q": "What hurt needs gentleness instead of fixing?"}, {"n": "Four of Swords", "s": "Swords", "k": ["rest", "recovery", "pause"], "u": "A mermaid rests on a ledge in a quiet sea cave, swords hung on the wall. Rest is not lazy. Recharge before the next tide.", "r": "Restlessness or rest that never happens. Schedule a real pause.", "o": "Even waves rest at slack tide.", "q": "What would real rest look like for me this week?"}, {"n": "Five of Swords", "s": "Swords", "k": ["conflict", "winning at a cost", "ego"], "u": "A smirking merman gathers swords while two others swim away. You can win the fight and lose the people. Is it worth it?", "r": "Making peace or letting go of a grudge. Pride is heavy to swim with.", "o": "Some currents aren't worth fighting.", "q": "Do I want to be right, or at peace?"}, {"n": "Six of Swords", "s": "Swords", "k": ["transition", "moving on", "calmer waters"], "u": "A ferryman carries a cloaked mother and child across to a misty shore, six swords in the boat. Leaving rough water for calmer seas.", "r": "Feeling stuck in the transition, or carrying the old baggage along. Trust the crossing.", "o": "Calmer water is ahead.", "q": "What am I moving away from, and toward?"}, {"n": "Seven of Swords", "s": "Swords", "k": ["sneakiness", "strategy", "secrets"], "u": "A merman slips away from a sunken camp with five swords, leaving two behind. Someone isn't being fully honest, maybe you.", "r": "Coming clean, or catching a deception. Honesty is lighter to carry.", "o": "The tide always reveals what's buried.", "q": "Where am I not being fully honest?"}, {"n": "Eight of Swords", "s": "Swords", "k": ["feeling trapped", "self-doubt", "stuck thoughts"], "u": "A blindfolded mermaid floats among eight swords, kelp loose around her, an open path of light ahead. You're freer than you feel.", "r": "Seeing the way out and taking it. The kelp was always loose.", "o": "The path is open; it's only your blindfold.", "q": "What story am I telling myself that keeps me stuck?"}, {"n": "Nine of Swords", "s": "Swords", "k": ["anxiety", "worry", "sleepless nights"], "u": "A mermaid sits up in her shell bed at night, face in her hands, nine swords on the cave wall. Anxiety at 3 a.m. makes everything bigger.", "r": "Worry beginning to ease, or reaching out for help. You don't have to carry it alone.", "o": "Morning will come, and the cave will look smaller.", "q": "What would I tell a friend who had this worry?"}, {"n": "Ten of Swords", "s": "Swords", "k": ["rock bottom", "ending", "it's over"], "u": "A mermaid lies on a quiet beach beside ten swords, but a bright dawn is rising. This is the end of something painful. It can't get worse; it can only get better.", "r": "Slowly getting back up. Healing has started, even if it doesn't feel like it.", "o": "Dawn always reaches the shore.", "q": "What can I let be fully over, so I can begin again?"}, {"n": "Page of Swords", "s": "Swords", "k": ["curiosity", "new ideas", "watchful"], "u": "A young mermaid holds a sea-glass sword high on a windy rock, gulls and spray around her. A sharp mind, eager to learn and speak up.", "r": "Gossip, all talk, or ideas without follow-through. Think before you speak.", "o": "Let your mind be as clear as sea glass.", "q": "What am I curious to understand better?"}, {"n": "Knight of Swords", "s": "Swords", "k": ["speed", "ambition", "bold words"], "u": "A merman knight charges through crashing waves, sea-glass sword raised. Fast thinking and fast action.", "r": "Rushing, arguing or steamrolling others. Aim before you charge.", "o": "Fast tides can wreck the boat.", "q": "Where do I need to slow down before acting?"}, {"n": "Queen of Swords", "s": "Swords", "k": ["clarity", "independence", "honest boundaries"], "u": "A stern mermaid queen holds an upright sea-glass sword, her other hand raised. Clear, honest and kind enough to tell the truth.", "r": "Coldness, or cutting people off instead of talking. Be clear and warm.", "o": "Truth can be gentle and still clear.", "q": "What boundary do I need to say out loud?"}, {"n": "King of Swords", "s": "Swords", "k": ["authority", "logic", "fairness"], "u": "A merman king holds an upright sea-glass sword under storm clouds. Clear thinking, fair decisions, integrity.", "r": "Harsh judgment or using logic to avoid feelings. Let the heart in.", "o": "A clear head keeps the ship steady.", "q": "What decision needs my clearest, fairest thinking?"}, {"n": "Ace of Pentacles", "s": "Pentacles", "k": ["opportunity", "prosperity", "new start"], "u": "A hand offers a glowing pearl, a sandy path leading to a coral arch. A new opportunity for money, health or home. Plant the seed.", "r": "A missed opportunity or poor planning. Start small and steady.", "o": "Every pearl begins as a grain of sand.", "q": "What small investment could grow into something real?"}, {"n": "Two of Pentacles", "s": "Pentacles", "k": ["balance", "juggling", "adaptability"], "u": "A merman juggles two pearls linked by a loop of bubbles, ships rolling on the waves behind. Juggling priorities. Stay flexible.", "r": "Dropping the ball, overcommitted. Put one pearl down.", "o": "Ride the waves, don't fight them.", "q": "What am I juggling, and what can I put down?"}, {"n": "Three of Pentacles", "s": "Pentacles", "k": ["teamwork", "skill", "building"], "u": "A sculptor carves a coral arch while two merfolk hold plans. Good work done together. Your skill matters.", "r": "Poor teamwork or not being heard. Clarify roles and plans.", "o": "Reefs are built together.", "q": "Who could I build something with?"}, {"n": "Four of Pentacles", "s": "Pentacles", "k": ["security", "control", "holding on"], "u": "A guarded merman hugs a pearl, another on his crown and two under his tail. Saving and protecting, maybe too tightly.", "r": "Loosening your grip, or overspending to feel better. Find the middle.", "o": "Clams that never open never find pearls.", "q": "What am I holding so tightly that it can't grow?"}, {"n": "Five of Pentacles", "s": "Pentacles", "k": ["hardship", "lack", "feeling left out"], "u": "Two shivering merfolk swim through cold dark water past a glowing window of pearls. Hard times, feeling on the outside. Help is closer than it looks.", "r": "Recovery beginning, or accepting help at last. Knock on the window.", "o": "Warm light is often just one door away.", "q": "Where could I ask for help I've been too proud to ask for?"}, {"n": "Six of Pentacles", "s": "Pentacles", "k": ["generosity", "giving", "receiving"], "u": "A mer-merchant with shell scales gives pearls to two merfolk. Giving and receiving in balance.", "r": "Strings attached, or always giving and never receiving. Balance the scales.", "o": "The sea gives and the sea receives.", "q": "Where do I need to give, and where do I need to receive?"}, {"n": "Seven of Pentacles", "s": "Pentacles", "k": ["patience", "growth", "long-term view"], "u": "A gardener leans on a hoe beside a sea plant growing seven pearls. Growth takes time. Check your progress, then keep tending.", "r": "Impatience or effort without results. Change the method, not the goal.", "o": "Pearls grow in their own time.", "q": "What am I growing that needs more patience?"}, {"n": "Eight of Pentacles", "s": "Pentacles", "k": ["practice", "craft", "dedication"], "u": "An artisan polishes a pearl at a stone workbench, eight pearls on a coral post. Steady practice and care. Mastery is made one pearl at a time.", "r": "Perfectionism or boredom. Remember why you love the craft.", "o": "Polish one pearl today.", "q": "What skill do I want to get better at, slowly?"}, {"n": "Nine of Pentacles", "s": "Pentacles", "k": ["independence", "luxury", "self-worth"], "u": "An elegant mermaid stands in a sea-grape garden, a seabird on her hand, pearls growing around her. You earned this. Enjoy your own abundance.", "r": "Over-working for status, or feeling you don't deserve comfort. You do.", "o": "You are allowed to enjoy the garden you grew.", "q": "How can I treat myself like someone I'm proud of?"}, {"n": "Ten of Pentacles", "s": "Pentacles", "k": ["legacy", "family", "lasting wealth"], "u": "A multigenerational merfolk family gathers in a reef home among ten glowing pearls. Roots, stability and what lasts.", "r": "Family tension or money worries. Build the legacy you want, starting small.", "o": "Reefs last for generations.", "q": "What do I want to leave behind for the people I love?"}, {"n": "Page of Pentacles", "s": "Pentacles", "k": ["learning", "ambition", "new skills"], "u": "A young merman studies one pearl closely in sunny shallows. A new study, job or practical goal. Start learning.", "r": "Procrastinating or daydreaming without doing. Take one practical step.", "o": "Small steps still move the tide.", "q": "What practical skill could I start learning this week?"}, {"n": "Knight of Pentacles", "s": "Pentacles", "k": ["steady", "reliable", "hard work"], "u": "A merman knight sits on a sturdy sea horse holding a pearl over neat rows of sea grass. Slow and steady wins.", "r": "Stuck in routine, or too cautious to move. Add one small change.", "o": "Steady swimmers go the farthest.", "q": "What routine is quietly helping me, and what needs a refresh?"}, {"n": "Queen of Pentacles", "s": "Pentacles", "k": ["nurturing", "practical care", "home"], "u": "A mermaid queen sits in a reef garden with a pearl in her lap, a little sea slug nearby. Grounded care for body, home and the people you love.", "r": "Neglecting yourself while caring for everyone else. Tend your own garden too.", "o": "Care is a practical kind of magic.", "q": "What would make my home or body feel more cared for?"}, {"n": "King of Pentacles", "s": "Pentacles", "k": ["abundance", "stability", "success"], "u": "A merman king sits on a throne carved with bulls and sea grapes, a reef castle behind. Security, success and generosity.", "r": "Greed or valuing things over people. Wealth is for sharing.", "o": "A strong reef shelters many fish.", "q": "What does real security look like for me?"}], "spreads": [{"t": "Morning Tide", "d": "One card for today: the current you're swimming in.", "p": ["Today's tide"]}, {"t": "Ebb · Slack · Flow", "d": "What's leaving, what's still, what's arriving.", "p": ["Ebb: what's going out", "Slack water: where I am", "Flow: what's coming in"]}, {"t": "Message in a Bottle", "d": "When you want a gentle nudge from the sea.", "p": ["The message", "Why now", "What to do with it"]}, {"t": "Low Tide Days", "d": "For tired, foggy or overwhelmed days.", "p": ["What's pulling me under", "What keeps me afloat", "One small stroke I can take"]}, {"t": "Shell & Pearl", "d": "What's hard on the outside and what it's growing inside.", "p": ["The grain of sand", "The shell I've built", "The pearl it's becoming"]}, {"t": "Two Currents", "d": "Choosing between two paths.", "p": ["Current A", "Current B", "Where my heart wants to swim"]}, {"t": "The Four Waters", "d": "Check in with each suit.", "p": ["Coral: my energy", "Shell: my heart", "Sea glass: my mind", "Pearl: my body and home"]}, {"t": "Moon Pull", "d": "A five-card reading for the full or new moon.", "p": ["What the moon lights up", "What's hidden below", "What to release to the sea", "What to call in", "My next tide"]}], "suits": {"Wands": "red coral", "Cups": "scallop shells", "Swords": "sea glass", "Pentacles": "pearls"}, "home": "Sit on the rocks with me. The tide is turning.", "hint": "Tap a card from the tide", "empty": "No readings yet. Your first one will wash up here.", "key": "lilart.tarot.tide"};
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const img = i => 'cards/' + String(i).padStart(2, '0') + '.webp';
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(DATA.key + '.' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(DATA.key + '.' + k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+};
+let S = Object.assign({theme: 'light', big: false, calm: false, rev: true}, store.get('settings', {}));
+function applySettings() {
+  const t = S.theme === 'auto' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : S.theme;
+  document.documentElement.dataset.theme = t;
+  document.documentElement.classList.toggle('big', !!S.big);
+  document.documentElement.classList.toggle('calm', !!S.calm);
+}
+applySettings();
+let view = 'home', reading = null;
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+function nav() {
+  const items = [['home', '⌂', 'Home'], ['draw', '✦', 'Draw'], ['spreads', '☰', 'Spreads'], ['cards', '▦', 'All cards'], ['journal', '✎', 'Journal']];
+  return '<nav class="nav" aria-label="Main">' + items.map(([v, ic, t]) =>
+    `<button data-go="${v}" ${view === v ? 'aria-current="page"' : ''}><span class="ic" aria-hidden="true">${ic}</span>${t}</button>`).join('') + '</nav>';
+}
+function topbar(title) {
+  return `<div class="top"><h2 style="margin:0">${title}</h2><span class="sp"></span><button class="icon" data-go="settings" aria-label="Settings">Aa</button></div>`;
+}
+function render() {
+  const app = $('#app'); let h = '';
+  if (view === 'home') h = homeV(); else if (view === 'draw') h = drawV(); else if (view === 'spreads') h = spreadsV();
+  else if (view === 'cards') h = cardsV(); else if (view === 'journal') h = journalV(); else if (view === 'settings') h = settingsV();
+  app.innerHTML = '<main class="wrap">' + h + foot() + '</main>' + nav();
+  if (view === 'draw') layoutFan();
+  window.scrollTo(0, 0);
+}
+function foot() { return `<p class="foot">${esc(DATA.deck)} Tarot by LilArt Planning · for reflection and fun, not a prediction or professional advice.<br>Your readings stay on this device.</p>`; }
+function homeV() {
+  return `<div class="top"><span class="sp"></span><button class="icon" data-go="settings" aria-label="Settings">Aa</button></div>
+  <div class="hero"><img src="cards/back.webp" alt="${esc(DATA.deck)} card back"><h1>${esc(DATA.deck)}</h1><p class="hand" style="font-size:1.5em;margin:0">${esc(DATA.tag)}</p><p class="muted">${esc(DATA.home)}</p></div>
+  <div class="menu">
+   <button class="mbtn" data-spread="0"><div><b>Draw a card</b><span>One card, one message for today</span></div><span class="go">›</span></button>
+   <button class="mbtn" data-spread="1"><div><b>${esc(DATA.spreads[1].t)}</b><span>${esc(DATA.spreads[1].d)}</span></div><span class="go">›</span></button>
+   <button class="mbtn" data-go="spreads"><div><b>All ${DATA.spreads.length} spreads</b><span>From one card to five</span></div><span class="go">›</span></button>
+   <button class="mbtn" data-go="cards"><div><b>All 78 cards</b><span>Look up any card and its meaning</span></div><span class="go">›</span></button>
+   <button class="mbtn" data-go="journal"><div><b>My readings</b><span>Saved readings and notes</span></div><span class="go">›</span></button>
+  </div>`;
+}
+function spreadsV() {
+  return topbar('Spreads') + '<div class="menu">' + DATA.spreads.map((s, i) =>
+    `<button class="mbtn" data-spread="${i}"><div><b>${esc(s.t)}</b><span>${esc(s.d)} · ${s.p.length} card${s.p.length > 1 ? 's' : ''}</span></div><span class="go">›</span></button>`).join('') + '</div>';
+}
+function startReading(i) {
+  const sp = DATA.spreads[i];
+  reading = {sp: i, deck: shuffle([...Array(78).keys()]), picks: sp.p.map(() => null), fan: null, saved: false};
+  reading.fan = reading.deck.slice(0, Math.max(9, sp.p.length + 6));
+  view = 'draw'; render();
+}
+function drawV() {
+  if (!reading) startReadingSilently();
+  const sp = DATA.spreads[reading.sp], done = reading.picks.every(p => p);
+  let h = topbar(esc(sp.t)) + `<p class="muted" style="margin:0">${esc(sp.d)}</p>`;
+  h += `<div class="seg" role="group" aria-label="Reversed cards"><button data-rev="1" aria-pressed="${S.rev}">Reversals on</button><button data-rev="0" aria-pressed="${!S.rev}">Upright only</button></div>`;
+  if (!done) {
+    h += `<p style="text-align:center;margin:6px 0 0" class="hand" aria-live="polite"><span style="font-size:1.4em">${esc(DATA.hint)}</span> · ${reading.picks.filter(p => p).length}/${sp.p.length}</p>`;
+    h += '<div class="fan" id="fan">' + reading.fan.map((c, k) => `<button data-pick="${k}" aria-label="Face-down card ${k + 1}" class="${reading.picks.some(p => p && p.fk === k) ? 'taken' : ''}"><img src="cards/back.webp" alt=""></button>`).join('') + '</div>';
+  }
+  h += '<div class="slots">' + sp.p.map((lab, k) => {
+    const p = reading.picks[k];
+    if (!p) return `<div class="slot"><div class="cd"><div class="empty">${k + 1}</div></div><div class="lab">${esc(lab)}</div></div>`;
+    return `<div class="slot"><button class="open" data-card="${p.c}" data-r="${p.r ? 1 : 0}" data-pos="${esc(lab)}" aria-label="${esc(DATA.cards[p.c].n)}${p.r ? ' reversed' : ''}, ${esc(lab)}. Open meaning"><div class="cd ${p.r ? 'rev' : ''} ${p.shown ? 'on' : ''}" id="cd${k}"><div class="in"><img src="cards/back.webp" alt=""><img class="face" src="${img(p.c)}" alt=""></div></div></button><div class="lab">${esc(lab)}</div><div class="nm">${esc(DATA.cards[p.c].n)}${p.r ? ' · reversed' : ''}</div></div>`;
+  }).join('') + '</div>';
+  h += '<div class="actions">';
+  if (done) h += `<button class="pbtn" data-save="1">${reading.saved ? 'Saved ✓' : 'Save to journal'}</button>`;
+  h += `<button class="sbtn" data-again="1">Shuffle again</button></div>`;
+  return h;
+}
+function startReadingSilently() { const sp = DATA.spreads[0]; reading = {sp: 0, deck: shuffle([...Array(78).keys()]), picks: sp.p.map(() => null), saved: false}; reading.fan = reading.deck.slice(0, 9); }
+function layoutFan() {
+  const fan = $('#fan'); if (!fan) return;
+  const bs = [...fan.children], n = bs.length, w = fan.clientWidth, mid = (n - 1) / 2;
+  const step = Math.min(42, (w - 130) / Math.max(1, n - 1));
+  bs.forEach((b, k) => { const o = k - mid; b.style.transform = `translateX(${o * step}px) translateY(${o * o * 1.6}px) rotate(${o * 4}deg)`; });
+  // reveal flips for already-picked cards
+  reading.picks.forEach((p, k) => { if (!p || p.shown) return; p.shown = true; const el = $('#cd' + k); if (el) requestAnimationFrame(() => setTimeout(() => el.classList.add('on'), 40)); });
+}
+function pick(k) {
+  const i = reading.picks.findIndex(p => !p); if (i < 0) return;
+  const c = reading.fan[k];
+  reading.picks[i] = {c, r: S.rev && Math.random() < 0.3, fk: k};
+  reading.fan[k] = c;
+  const doneNow = reading.picks.every(p => p);
+  render();
+  if (doneNow) { const s = $('.slots'); if (s) s.scrollIntoView({behavior: S.calm ? 'auto' : 'smooth', block: 'center'}); }
+}
+function cardsV() {
+  const groups = ['Major', 'Wands', 'Cups', 'Swords', 'Pentacles'];
+  const f = (window._q || '').toLowerCase();
+  let h = topbar('All 78 cards') + `<input class="search" type="search" placeholder="Search a card or keyword" aria-label="Search cards" value="${esc(window._q || '')}" id="q">`;
+  for (const g of groups) {
+    const list = DATA.cards.map((c, i) => [c, i]).filter(([c]) => c.s === g && (!f || (c.n + ' ' + c.k.join(' ')).toLowerCase().includes(f)));
+    if (!list.length) continue;
+    h += `<h3>${g === 'Major' ? 'Major Arcana' : g}${DATA.suits[g] ? ' <span class="muted" style="font-size:.7em">· ' + esc(DATA.suits[g]) + '</span>' : ''}</h3><div class="grid">` +
+      list.map(([c, i]) => `<button data-card="${i}" data-r="0"><img loading="lazy" src="${img(i)}" alt=""><div>${esc(c.n)}</div></button>`).join('') + '</div>';
+  }
+  return h;
+}
+function journalV() {
+  const H = store.get('history', []);
+  let h = topbar('My readings');
+  if (!H.length) return h + `<p class="muted">${esc(DATA.empty)}</p>`;
+  h += '<div class="hist">' + H.map((r, k) => `<div class="it"><div style="display:flex;gap:8px;align-items:baseline"><b>${esc(r.t)}</b><span class="sp" style="flex:1"></span><span class="muted" style="font-size:.85em">${new Date(r.d).toLocaleDateString()}</span></div>
+    <div class="th">${r.c.map(p => `<button style="border:0;padding:0;background:none" data-card="${p.c}" data-r="${p.r ? 1 : 0}" aria-label="${esc(DATA.cards[p.c].n)}"><img class="${p.r ? 'rev' : ''}" src="${img(p.c)}" alt=""></button>`).join('')}</div>
+    <div class="muted" style="font-size:.9em">${r.c.map((p, i) => esc(r.p[i] + ': ' + DATA.cards[p.c].n + (p.r ? ' (reversed)' : ''))).join(' · ')}</div>
+    <textarea aria-label="Notes for this reading" data-note="${k}" placeholder="Notes, feelings, what happened next…">${esc(r.n || '')}</textarea>
+    <div class="actions" style="justify-content:flex-end;margin:8px 0 0"><button class="sbtn" data-del="${k}">Delete</button></div></div>`).join('') + '</div>';
+  h += `<div class="actions"><button class="sbtn" data-export="1">Copy all as text</button></div>`;
+  return h;
+}
+function settingsV() {
+  const t = (v, l) => `<button data-theme="${v}" aria-pressed="${S.theme === v}">${l}</button>`;
+  return topbar('Settings') + `<div class="seg" role="group" aria-label="Theme">${t('light', 'Light')}${t('dark', 'Dark')}${t('auto', 'Match device')}</div>
+  <label class="toggle"><span>Larger text</span><input type="checkbox" data-set="big" ${S.big ? 'checked' : ''}></label>
+  <label class="toggle"><span>Calm mode (no animations)</span><input type="checkbox" data-set="calm" ${S.calm ? 'checked' : ''}></label>
+  <label class="toggle"><span>Reversed cards</span><input type="checkbox" data-set="rev" ${S.rev ? 'checked' : ''}></label>
+  <h3 style="margin-top:22px">Keep it like an app</h3><p class="muted">iPhone or iPad: tap Share in Safari, then Add to Home Screen. Android: open the browser menu and choose Add to Home screen or Install app. It also works offline after your first visit.</p>
+  <h3>Your data</h3><p class="muted">Readings and notes are saved only in this browser on this device. Nothing is uploaded. Use “Copy all as text” in My readings to keep a backup.</p>`;
+}
+function openCard(i, r, pos) {
+  const c = DATA.cards[i];
+  const el = document.createElement('div'); el.className = 'sheet'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', c.n);
+  el.innerHTML = `<div class="box"><div class="top">${pos ? `<span class="chip">${esc(pos)}</span>` : ''}<span class="sp"></span><button class="icon" data-close="1" aria-label="Close">✕</button></div>
+   <div class="cardview"><img class="${r ? 'rev' : ''}" src="${img(i)}" alt="${esc(c.n)}${r ? ', reversed' : ''}"><div class="txt"><h2>${esc(c.n)}</h2>${r ? '<span class="chip" style="background:var(--accent);color:var(--onacc)">Reversed</span>' : ''}
+   <div class="chips">${c.k.map(k => `<span class="chip">${esc(k)}</span>`).join('')}</div>
+   <button class="sbtn" data-turn="1" style="margin-top:4px">${r ? 'Show upright' : 'Turn upside down'}</button></div></div>
+   <section class="${r ? '' : 'hl'}"><h4>Upright</h4>${esc(c.u)}</section>
+   <section class="${r ? 'hl' : ''}"><h4>Reversed</h4>${esc(c.r)}</section>
+   <section><h4>${esc(DATA.note)}</h4><span class="hand" style="font-size:1.3em">${esc(c.o)}</span></section>
+   <section><h4>Journal prompt</h4><em>${esc(c.q)}</em></section></div>`;
+  document.body.appendChild(el);
+  const close = () => { el.remove(); last && last.focus && last.focus(); };
+  const last = document.activeElement;
+  el.addEventListener('click', e => {
+    if (e.target === el || e.target.closest('[data-close]')) close();
+    if (e.target.closest('[data-turn]')) { el.remove(); openCard(i, !r, pos); }
+  });
+  el.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  $('[data-close]', el).focus();
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('button,[data-card]'); if (!t) return;
+  const d = t.dataset;
+  if (d.go) { view = d.go; if (view === 'draw' && !reading) startReadingSilently(); render(); }
+  else if (d.spread !== undefined) startReading(+d.spread);
+  else if (d.pick !== undefined) pick(+d.pick);
+  else if (d.card !== undefined) openCard(+d.card, d.r === '1', d.pos);
+  else if (d.rev !== undefined) { S.rev = d.rev === '1'; store.set('settings', S); render(); }
+  else if (d.again) { const fan = $('#fan'); if (fan && !S.calm) { fan.classList.add('shuffling'); setTimeout(() => startReading(reading.sp), 600); } else startReading(reading.sp); }
+  else if (d.save) {
+    if (reading.saved) return;
+    const sp = DATA.spreads[reading.sp], H = store.get('history', []);
+    H.unshift({t: sp.t, p: sp.p, c: reading.picks.map(p => ({c: p.c, r: p.r})), d: Date.now(), n: ''});
+    if (store.set('history', H.slice(0, 300))) { reading.saved = true; render(); } else alert('Your browser is not letting this page save. Try turning off private browsing.');
+  }
+  else if (d.del !== undefined) { const H = store.get('history', []); H.splice(+d.del, 1); store.set('history', H); render(); }
+  else if (d.export) {
+    const H = store.get('history', []);
+    const txt = H.map(r => new Date(r.d).toLocaleString() + ' · ' + r.t + '\n' + r.c.map((p, i) => '  ' + r.p[i] + ': ' + DATA.cards[p.c].n + (p.r ? ' (reversed)' : '')).join('\n') + (r.n ? '\n  Notes: ' + r.n : '')).join('\n\n');
+    (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => { t.textContent = 'Copied ✓'; }).catch(() => { const w = document.createElement('textarea'); w.value = txt; t.after(w); w.select(); });
+  }
+  else if (d.theme) { S.theme = d.theme; store.set('settings', S); applySettings(); render(); }
+});
+document.addEventListener('change', e => {
+  const d = e.target.dataset;
+  if (d.set) { S[d.set] = e.target.checked; store.set('settings', S); applySettings(); }
+});
+document.addEventListener('input', e => {
+  if (e.target.id === 'q') { window._q = e.target.value; const pos = e.target.selectionStart; render(); const q = $('#q'); q.focus(); q.setSelectionRange(pos, pos); }
+  if (e.target.dataset.note !== undefined) { const H = store.get('history', []); H[+e.target.dataset.note].n = e.target.value; store.set('history', H); }
+});
+window.addEventListener('resize', () => { if (view === 'draw') layoutFan(); });
+render();
+</script>
+<script>
+(function(){
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+  }
+})();
+</script>
+</body>
+</html>
