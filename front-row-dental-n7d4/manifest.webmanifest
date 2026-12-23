@@ -1,0 +1,37 @@
+{
+ "name": "Front Row",
+ "short_name": "Front Row",
+ "description": "Tooth tickets, stage and grade, cartridge limits, bleeding and plaque score.",
+ "id": "/lilart-apps/front-row-dental-n7d4/",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#FFFDF8",
+ "theme_color": "#123B3F",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
