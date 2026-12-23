@@ -27,7 +27,10 @@ function visitor(o){
  L.forEach(function(t,i){list.appendChild($('li',{},[$('button',{type:'button','aria-pressed':'false',text:t,on:{click:function(){if(S[i]){delete S[i]}else S[i]={m:0,g:false};this.setAttribute('aria-pressed',!!S[i]);draw()}}})]))});
  var T=[15,30,60,120,240],sum=function(f){return Object.keys(S).reduce(function(a,k){return a+(f(S[k])?S[k].m:0)},0)};
  function draw(){var K=Object.keys(S);sky(sv,K.length,K.map(function(k){return S[k].g}));A.hidden=!K.length;A.textContent='';if(K.length){A.appendChild($('h2',{text:'How long does each one take you in a week?'}));A.appendChild($('p',{text:'A guess is fine. Then mark the ones you’d hand over.'}))}
-  K.forEach(function(k){var s=S[k];A.appendChild($('div',{class:'row'},[$('b',{text:L[k]}),$('button',{type:'button',class:'give','aria-pressed':String(s.g),text:s.g?'Handing over':'Hand over','data-k':k+'-g',on:{click:function(){s.g=!s.g;draw();focusOn(k,'g')}}},$('div',{class:'t',role:'group','aria-label':L[k]+', time a week'},T.map(function(m){return $('button',{type:'button','aria-pressed':String(s.m==m),text:m<60?m+'m':m/60+'h','aria-label':m<60?m+' minutes':m/60+(m==60?' hour':' hours'),on:{click:function(){s.m=s.m==m?0:m;draw();focusOn(k,m)}},'data-k':k+'-'+m})})))]))});
+  K.forEach(function(k){var s=S[k];
+   var give=$('button',{type:'button',class:'give','aria-pressed':String(s.g),text:s.g?'Handing over':'Hand over','data-k':k+'-g',on:{click:function(){s.g=!s.g;draw();focusOn(k,'g')}}});
+   var times=$('div',{class:'t',role:'group','aria-label':L[k]+', time a week'},T.map(function(m){return $('button',{type:'button','aria-pressed':String(s.m==m),text:m<60?m+'m':m/60+'h','aria-label':m<60?m+' minutes':m/60+(m==60?' hour':' hours'),'data-k':k+'-'+m,on:{click:function(){s.m=s.m==m?0:m;draw();focusOn(k,m)}}})}));
+   A.appendChild($('div',{class:'row'},[$('b',{text:L[k]}),give,times]))});
   var all=sum(function(){return true}),gv=sum(function(s){return s.g});B.hidden=!all;B.textContent='';if(!all)return;
   B.appendChild($('p',{text:K.length==1?'Your one plate takes about':'Your '+K.length+' plates take about'}));B.appendChild($('div',{class:'big',text:hm(all)}));B.appendChild($('p',{text:'a week. Over 50 weeks, that’s '+(Math.round(all*50/60*10)/10)+' hours.'}));
   var G=K.filter(function(k){return S[k].g});
