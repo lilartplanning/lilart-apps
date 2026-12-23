@@ -26,6 +26,7 @@ main{display:grid;grid-template-columns:minmax(380px,560px) minmax(0,1fr);gap:30
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:10px;padding:12px 18px;z-index:9;max-width:90vw}
 pre{white-space:pre-wrap;font:15px/1.5 HS;background:#fff;border:1.5px solid var(--ln);border-radius:9px;padding:13px}
 footer{padding:0 22px 40px;color:var(--sub);font-size:14px;max-width:1700px;margin:auto}
+@media(max-width:1439px) and (min-width:941px){header{padding-top:12px;gap:2px 22px}.br{padding-bottom:4px}.br small{display:none}.tl{margin-left:auto;padding-bottom:0}nav{order:3;flex-basis:100%}}
 @media(max-width:940px){main{grid-template-columns:minmax(0,1fr);padding:18px 14px 60px}.pv{position:static}.pv .st{padding:12px}header{padding:12px 14px 0;gap:4px}.br{padding-bottom:4px}.tl{margin-left:auto;padding-bottom:4px}nav{order:3;flex-basis:100%}nav button{padding:13px 12px 9px;font-size:15px}.gt .no,.gt th:nth-child(4){display:none}.gt .n{width:46%}.gt .tc{width:19%}.sty{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:480px){.sty{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:1fr}h2{font-size:24px}}
 @media(prefers-reduced-motion:no-preference){nav button{transition:top .15s}}
