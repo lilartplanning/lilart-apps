@@ -1,0 +1,37 @@
+{
+ "name": "Bench Partner",
+ "short_name": "Bench Partner",
+ "description": "Rule of three, antibody panel, RhIG, dilutions and Westgard rules.",
+ "id": "/lilart-apps/bench-partner-lab-c3q8/",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#FFFDF6",
+ "theme_color": "#10243F",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
