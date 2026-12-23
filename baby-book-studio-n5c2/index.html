@@ -43,7 +43,7 @@
 .sea>div{display:flex;flex-direction:column;gap:6px;min-height:0}
 .hours{display:grid;grid-template-columns:repeat(7,1fr);gap:9px}.hours b{font:600 12.5px 'Sometype Mono'}
 .pg.night{--pap:#26334A;--ink:#EEF2F4;--mut:#B8C6D6;--rule:#5F7492;--ph:#2F3E58}.pg.night .t{color:#F4D98B}
-.mob{position:relative;flex:1;min-height:0;aspect-ratio:680/740;align-self:center;max-width:100%}.mob svg{width:100%;height:100%;display:block}.mn{position:absolute;width:13.5%;height:9%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1;font-size:16px;color:#2F3E55}.mn .t{inset:0;font-size:15px;line-height:18px;text-align:center;color:#2F3E55;display:flex;align-items:center;justify-content:center}
+.mob{position:relative;flex:none;width:100%;aspect-ratio:680/740}.mob svg{width:100%;height:100%;display:block}.mn{position:absolute;width:13.5%;height:9%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1;font-size:16px;color:#2F3E55}.mn .t{inset:0;font-size:15px;line-height:18px;text-align:center;color:#2F3E55;display:flex;align-items:center;justify-content:center}
 .draw{flex:1;background:var(--ph);border:1.6px dashed var(--rule);display:flex;justify-content:center;padding-top:14px;min-height:140px}
 .month .in{gap:10px}.line.one{align-items:flex-start;height:312px}.line.one .main{transform:rotate(-2deg)}.line.one .side:first-child{transform:rotate(4deg)}.mo{text-align:center}.mo h1{font-size:78px;margin-bottom:-6px}.dates{font:500 14px 'Sometype Mono';margin:0}.month .row{flex:1!important}
 .lab{background:var(--ph);border:1.8px solid var(--ink);flex-direction:column;flex-wrap:nowrap;justify-content:space-evenly;padding:14px 22px!important}.lab .s b{font:600 12px 'Sometype Mono'}.lab>span{text-align:center;border-bottom:1.4px solid var(--ink);padding-bottom:6px}
@@ -63,7 +63,7 @@
 .ink .pg{--pap:#fff!important;--sky:#fff;--but:#fff;--pin:#fff;--pea:#fff;--ph:#fff!important;--ink:#2F3E55!important;--mut:#5C6B80!important;--rule:#A9BAC4!important}.ink .contents .ch,.ink .hunt,.ink .note{border:1.6px solid var(--ink)}
 .vis,.nic{table-layout:fixed}.vis.og{table-layout:auto}.bask{flex:1 1 0;min-height:0;width:100%;margin-top:auto}.day>div{position:relative}.day .t{inset:18px 2px 0;font-size:12px;line-height:14px}.pg.chap .in{padding-bottom:0}
 .note{margin-top:26px}.steps p{font-size:20px}
-.teethw{position:relative;flex:1;min-height:0;aspect-ratio:700/610;align-self:center;max-width:100%}.teethw svg{width:100%;height:100%;display:block}.tn{position:absolute;width:10.8%;height:3.6%}.tn .t{font-size:12.5px;line-height:20px;text-align:center;padding:0;white-space:nowrap}
+.teethw{position:relative;flex:none;width:100%;aspect-ratio:700/610}.teethw svg{width:100%;height:100%;display:block}.tn{position:absolute;width:10.8%;height:3.6%}.tn .t{font-size:12.5px;line-height:20px;text-align:center;padding:0;white-space:nowrap}
 .contents .ch b{margin-bottom:-3px}.pg#start .bask{max-height:300px}
 :root{--sk:#CFE1EA;--ik:#2F3E55}html,body{margin:0;background:#E4EEF3;color:var(--ik);font:16px/1.45 'Hanken Grotesk Variable',sans-serif}
 #app{display:grid;grid-template-columns:360px 1fr;min-height:100vh}#side{background:#FBF8F1;padding:22px 24px 60px;border-right:2px solid var(--ik);position:sticky;top:0;height:100vh;overflow:auto;box-sizing:border-box}
@@ -345,6 +345,6 @@ document.addEventListener('click',e=>{const t=e.target,q=s=>t.closest(s);let x;
  else if(q('#print')){say('In the print window, choose Save as PDF');setTimeout(()=>window.print(),60)}
  else if(q('#down')){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'baby-book-studio',book:D})],{type:'application/json'}));a.download='baby-book-backup.json';a.click();say('Backup downloaded')}
  else if(q('#up'))$('#bk').click()});
-window.addEventListener('resize',zoom);
+window.addEventListener('resize',zoom);let sc;window.addEventListener('scroll',()=>{clearTimeout(sc);sc=setTimeout(()=>{if(document.activeElement===$('#jump'))$('#jump').blur();const w=[...document.querySelectorAll('.wrap:not(.off)')].find(x=>x.getBoundingClientRect().bottom>200);if(w)$('#jump').value=w.dataset.id},120)});
 (async()=>{await open_();const s=await load();if(s)D={...D,...s};if(document.fonts)await document.fonts.ready;form();draw();say(s?'Welcome back. Your book is here.':'Start with the name. The book changes as you go.')})();
 </script><script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script></body></html>
