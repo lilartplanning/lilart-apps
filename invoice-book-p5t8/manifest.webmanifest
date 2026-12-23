@@ -1,0 +1,21 @@
+{
+ "name": "Invoice Generator",
+ "short_name": "Invoices",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#D9DEDF",
+ "theme_color": "#24407A",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
