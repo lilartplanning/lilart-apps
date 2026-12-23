@@ -92,4 +92,5 @@ L.forEach(p=>{const b=document.createElement('button');b.type='button';if(posted
 ['#q','#set','#mon'].forEach(i=>$(i).oninput=list);
 Object.keys(F).forEach(k=>{const e=$('#f-'+k);e.value=me[k]||'';e.oninput=()=>{me[k]=e.value;put('me',me);if(cur)draw(cur)}});
 if(me.name&&me.biz)$('#me').open=false;list();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){});
 </script></body></html>
