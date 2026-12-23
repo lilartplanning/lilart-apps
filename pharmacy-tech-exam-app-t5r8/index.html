@@ -180,13 +180,41 @@ wire.drugs=()=>{clr();$("#sr").oninput=e=>{let v=e.target.value.trim().toLowerCa
 wire.progress=()=>{clr();$("#th").onclick=()=>{S.theme=S.theme=="dark"?"light":"dark";save();draw()};$("#bu").onclick=()=>{let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:"application/json"}));a.download="pharmacy-tech-study-backup.json";a.click();$("#ms").textContent="Backup saved to your downloads."};$("#re").onclick=()=>$("#fi").click();$("#fi").onchange=async e=>{try{let o=JSON.parse(await e.target.files[0].text());if(!o||!o.exam||!Array.isArray(o.miss))throw 0;S=Object.assign(S,o);save();draw();$("#ms").textContent="Your progress is back."}catch(x){$("#ms").textContent="That file isn't a backup from this app."}};let c=0;$("#rs").onclick=()=>{if(!c){c=1;$("#rs").innerHTML="<b>Tap again to erase everything</b>";return}localStorage.removeItem(KEY);location.reload()}};
 ["counter0","practice","compare","changed","about"].forEach(k=>wire[k]=clr);
 draw();window.__t={S,plan,tasks,mathQ,drugQ,mockSet,M,D,bank};</script><!-- LilArt mobile add-on (start) -->
-<meta name="robots" content="noindex, nofollow">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Footnote">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-180.png">
-<link rel="icon" type="image/png" href="icon-192.png">
+<script>
+(function(){
+  var SLUG = "pharmacy-tech-exam-app-t5r8";
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+  }
+  var ua = navigator.userAgent || '';
+  var iOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var standalone = window.navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+  var KEY = 'lilart.homescreen.' + SLUG;
+  var seen = false; try { seen = localStorage.getItem(KEY) === '1'; } catch (e) {}
+  if (!iOS || standalone || seen) return;
+  function show(){
+    var box = document.createElement('div');
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-label', 'Add this app to your Home Screen');
+    box.style.cssText = 'position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom, 0px) + 76px);z-index:2147483647;max-width:460px;margin:0 auto;background:#FFFFFF;color:#123A3A;border:1px solid rgba(0,0,0,.12);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:14px 44px 14px 16px;font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;';
+    box.innerHTML = '<strong style="display:block;font-size:16px;margin-bottom:4px">Keep this app on your iPad or iPhone</strong>' +
+      'Tap <b>Share</b> <span aria-hidden="true">&#x2191;</span> in Safari, then <b>Add to Home Screen</b>. ' +
+      'It opens like an app, and your progress stays on this device. Save a backup file from the <b>Progress</b> tab now and then.';
+    var x = document.createElement('button');
+    x.type = 'button'; x.setAttribute('aria-label', 'Close');
+    x.textContent = '\u00D7';
+    x.style.cssText = 'position:absolute;top:6px;right:8px;width:34px;height:34px;border:0;background:transparent;font-size:24px;line-height:1;color:#6b6258;cursor:pointer';
+    x.onclick = function(){ try { localStorage.setItem(KEY, '1'); } catch (e) {} box.remove(); };
+    box.appendChild(x);
+    document.body.appendChild(box);
+  }
+  // Wait for the first tap so the app's own welcome screen is never covered.
+  var done = false;
+  function later(){ if (done) return; done = true; setTimeout(show, 1500); }
+  document.addEventListener('click', later, { once: true, capture: true });
+  setTimeout(later, 25000);
+})();
+</script>
 <!-- LilArt mobile add-on (end) -->
 </body></html>
