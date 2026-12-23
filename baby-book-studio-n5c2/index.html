@@ -88,7 +88,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,.t:focus-visible,.
 <label for="size">Page size</label><select id="size"><option value="letter">US Letter, to print</option><option value="a4">A4, to print</option><option value="tablet">Tablet, with tabs along the top</option></select>
 <label for="look">Look</label><select id="look"><option value="">Color</option><option value="dark">Night feed (dark)</option><option value="ink">Low ink (white pages)</option></select>
 <div class="act"><button class="go" id="print">Print or save as PDF</button><button id="down">Download a backup</button><button id="up">Open a backup</button></div><small style="margin-top:12px">Your words and photos stay in this browser, on this device. Nothing is uploaded. Download a backup now and then, and before you clear your browser.</small></aside>
-<main id="main"><div id="stat"><label for="jump" style="font-weight:650">Go to</label><select id="jump"></select><span id="cnt"></span><span id="msg" role="status"></span></div><div id="pages"></div></main></div><input type="file" id="file" accept="image/*" hidden><input type="file" id="bk" accept=".json,application/json" hidden>
+<main id="main"><div id="stat"><label for="jump" style="font-weight:650">Go to</label><select id="jump"></select><span id="cnt"></span><span id="msg" role="status"></span></div><div id="pages"></div></main></div><input type="file" id="file" accept="image/*" hidden><input type="file" id="backupfile" accept=".json,application/json" hidden>
 <script>// Own drawings: twelve small garments, pegs, line. 200x200 box each.
 const C={sky:'#CFE1EA',linen:'#FBF8F1',denim:'#2F3E55',pink:'#D97B85',butter:'#F4D98B',pear:'#A9BB83',wash:'#7FA3B8',blush:'#F1C6C4',oat:'#E9DDC6',white:'#FFFFFF'};
 let _u=0;
@@ -334,7 +334,7 @@ document.addEventListener('paste',e=>{const t=e.target.closest&&e.target.closest
 document.addEventListener('change',async e=>{const t=e.target;if(t.closest('#side')&&t.id in D){D[t.id]=t.value;draw();save()}
  if(t.id=='jump'){const x=document.querySelector(`.wrap[data-id="${t.value}"]`);x&&x.scrollIntoView({block:'start'});window.scrollBy(0,-60)}
  if(t.id=='file'&&t.files[0]){say('Adding your photo');try{D.photos[cur]=await shrinkPhoto(t.files[0]);document.querySelectorAll(`.ph[data-p="${cur}"]`).forEach(p=>{p.innerHTML=`<img alt="" src="${D.photos[cur]}">`;rm(p)});save()}catch(x){say('That photo would not open. Try a JPG or PNG.')}}
- if(t.id=='bk'&&t.files[0]){try{const j=JSON.parse(await t.files[0].text());if(j.app!='baby-book-studio')throw 0;D={...D,...j.book};form();draw();save();say('Your book is back')}catch(x){say('That file is not a Book Studio backup.')}}});
+ if(t.id=='backupfile'&&t.files[0]){try{const j=JSON.parse(await t.files[0].text());if(j.app!='baby-book-studio')throw 0;D={...D,...j.book};form();draw();save();say('Your book is back')}catch(x){say('That file is not a Book Studio backup.')}}});
 document.addEventListener('keydown',e=>{const p=e.target.classList&&e.target.classList.contains('ph')?e.target:null;if(p&&(e.key=='Enter'||e.key==' ')){e.preventDefault();pick(p)}});
 document.addEventListener('click',e=>{const t=e.target,q=s=>t.closest(s);let x;
  if(x=q('[data-a]')){D.arrive=tog(D.arrive,x.dataset.a);form();draw();save()}else if(x=q('[data-d]')){D.days=tog(D.days,x.dataset.d);form();draw();save()}
@@ -344,7 +344,7 @@ document.addEventListener('click',e=>{const t=e.target,q=s=>t.closest(s);let x;
  else if(x=q('u[data-c]')){const k=x.dataset.c;D.text[k]?delete D.text[k]:D.text[k]='1';x.textContent=D.text[k]?'✓':'';save()}
  else if(q('#print')){say('In the print window, choose Save as PDF');setTimeout(()=>window.print(),60)}
  else if(q('#down')){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'baby-book-studio',book:D})],{type:'application/json'}));a.download='baby-book-backup.json';a.click();say('Backup downloaded')}
- else if(q('#up'))$('#bk').click()});
+ else if(q('#up'))$('#backupfile').click()});
 window.addEventListener('resize',zoom);let sc;window.addEventListener('scroll',()=>{clearTimeout(sc);sc=setTimeout(()=>{if(document.activeElement===$('#jump'))$('#jump').blur();const w=[...document.querySelectorAll('.wrap:not(.off)')].find(x=>x.getBoundingClientRect().bottom>200);if(w)$('#jump').value=w.dataset.id},120)});
 (async()=>{await open_();const s=await load();if(s)D={...D,...s};if(document.fonts)await document.fonts.ready;form();draw();say(s?'Welcome back. Your book is here.':'Start with the name. The book changes as you go.')})();
 </script><script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script></body></html>
