@@ -334,7 +334,7 @@ try{ const s=localStorage.getItem(KEY); if(s)D={...FRESH(),...JSON.parse(s)} }ca
 const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(D)) }catch(e){} };
 function did(f,o={}){ hist.push(JSON.stringify(D)); if(hist.length>40)hist.shift(); f(); dims(); save(); if(o.lite){ prev(); chrome() } else draw() }
 function dims(){ const s=SIZES.find(x=>x[0]===D.size)||SIZES[0]; [D.w,D.h]=D.land?[s[3],s[2]]:[s[2],s[3]] }
-const toast=t=>{ const e=document.createElement('div'); e.className='toast'; e.setAttribute('role','status'); e.textContent=t; document.body.append(e); setTimeout(()=>e.remove(),3600) };
+const toast=t=>{ $$('.toast').forEach(e=>e.remove()); const e=document.createElement('div'); e.className='toast'; e.setAttribute('role','status'); e.textContent=t; document.body.append(e); setTimeout(()=>e.remove(),3600) };
 const allT=()=>{ const t=tables(D.guests,D.order); return t.concat(D.extra.filter(x=>!t.includes(x))) };
 const TABS=[['guests','Guests'],['tables','Tables'],['sign','The sign'],['cards','Cards'],['small','Little signs'],['lists','Kitchen & door'],['cancel','Somebody canceled']];
 /* kontrol */
