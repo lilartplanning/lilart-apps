@@ -1,0 +1,1 @@
+{"name": "Ride Along", "short_name": "Ride Along", "start_url": "./", "display": "standalone", "background_color": "#FFFBF1", "theme_color": "#3A4152", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}]}
