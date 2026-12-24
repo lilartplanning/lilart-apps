@@ -1,0 +1,21 @@
+{
+ "name": "Where Wear Bring: soccer Saturdays",
+ "short_name": "Where Wear Bring",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#BDEBCF",
+ "theme_color": "#0E3B2C",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
