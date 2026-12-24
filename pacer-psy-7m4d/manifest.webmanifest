@@ -1,0 +1,37 @@
+{
+ "name": "Pacer",
+ "short_name": "Pacer",
+ "description": "Countdown, weighted week, pace, mock review and hours.",
+ "id": "/lilart-apps/pacer-psy-7m4d/",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#22262E",
+ "theme_color": "#D9A441",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

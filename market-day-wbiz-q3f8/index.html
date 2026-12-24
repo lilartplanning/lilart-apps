@@ -31,14 +31,16 @@ td:last-child,th:last-child{text-align:right}
 .big{font:700 38px/1 TT}
 nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--pap);border-top:3px solid var(--ink);padding:8px 6px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:6px}
 nav button{flex:1;max-width:150px;min-height:60px;border:2px solid var(--ink);border-radius:4px;font-weight:600;font-size:15px;display:grid;gap:5px;justify-items:center;align-content:center;background:var(--lab)}
-nav button i{width:22px;height:22px;display:block;opacity:.55}
-nav button[aria-current=page]{background:var(--c);color:#FBF7EC}nav button[aria-current=page] i{opacity:1}
+nav button i{width:20px;height:22px;display:block;opacity:.6;position:relative}
+nav button i::before{content:"";position:absolute;left:0;top:0;width:20px;height:11px;border-radius:2px;background:var(--i,var(--c,#2E7D32))}
+nav button i::after{content:"";position:absolute;left:9px;top:10px;width:2.4px;height:12px;background:var(--i,var(--c,#2E7D32))}
+nav button[aria-current=page]{background:var(--c);color:#FBF7EC;--i:#FBF7EC}nav button[aria-current=page] i{opacity:1}
 .fine{font-size:14.5px;color:var(--mut);font-weight:450;margin-top:16px;line-height:1.4}
 .add{border:2px dashed var(--ln);border-radius:4px;min-height:48px;width:100%;font-weight:600;margin-bottom:12px}
-</style><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Market Day"></head><body><header><div class="sign">Market Day</div><button id="th">Night</button></header><main>
+@media(max-width:480px){nav button{font-size:13px;min-height:70px;padding:4px 2px;line-height:1.15}}</style><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Market Day"></head><body><header><div class="sign">Market Day</div><button id="th">Night</button></header><main>
 <section id="s1" class="on" style="--c:#2F5FA8"><div class="top"><h1>When it lands</h1><p class="lead">You sold it in one month. You get paid in another.</p></div><div class="two"><div>
 <label class="fld">Month it sold in<input id="sd" type="month"></label>
-<div class="fr"><label class="fld">They pay after<input id="lg" inputmode="numeric" placeholder="60"><small>Days. Your contract knows.</small></label><label class="fld">Counting from<span class="sg" id="fr"><button aria-pressed="true" data-v="e">The end of the month</button><button aria-pressed="false" data-v="s">The sale</button></span></label></div>
+<div class="fr"><label class="fld">They pay after<input id="lg" inputmode="numeric" placeholder="60"><small>Days. Your contract knows.</small></label><div class="fld">Counting from<span class="sg" id="fr"><button aria-pressed="true" data-v="e">The end of the month</button><button aria-pressed="false" data-v="s">The sale</button></span></div></div>
 <label class="fld">Amount, if you know it<input id="am" inputmode="decimal"></label>
 <label class="fld">They hold it until it reaches<input id="th2" inputmode="decimal"><small>Leave empty if there is no threshold.</small></label></div>
 <div class="out" id="o1" aria-live="polite"></div></div></section>
@@ -66,7 +68,7 @@ nav button[aria-current=page]{background:var(--c);color:#FBF7EC}nav button[aria-
 <label class="fld">What the book cost you to make<input id="mk" inputmode="decimal"></label></div>
 <div class="out" id="o5" aria-live="polite"></div></div></section>
 <p class="fine">For an author running a small business. It does the arithmetic with the numbers you type. Your contracts, your shops and your tax rules set those numbers, not this app. Nothing you type leaves your device. LilArt Planning.</p></main>
-<nav aria-label="Tools"><button aria-current="page" data-s="s1"><i></i>Lands</button><button data-s="s2"><i></i>Table</button><button data-s="s3"><i></i>Tier</button><button data-s="s4"><i></i>Count back</button><button data-s="s5"><i></i>Per copy</button></nav><script>const $=i=>document.getElementById(i),A=(q,r=document)=>[...r.querySelectorAll(q)];
+<nav aria-label="Tools"><button aria-current="page" data-s="s1" style="--c:#2F5FA8"><i></i>Lands</button><button data-s="s2" style="--c:#B8860B"><i></i>Table</button><button data-s="s3" style="--c:#2E7D6B"><i></i>Tier</button><button data-s="s4" style="--c:#B4446A"><i></i>Count back</button><button data-s="s5" style="--c:#C2572F"><i></i>Per copy</button></nav><script>const $=i=>document.getElementById(i),A=(q,r=document)=>[...r.querySelectorAll(q)];
 const LS={g(k){try{return localStorage.getItem('md-'+k)}catch(e){return null}},s(k,v){try{localStorage.setItem('md-'+k,v)}catch(e){}}};
 const num=i=>{const el=$(i);if(!el)return null;const v=el.value.replace(/[$,£€\s]/g,'').trim();if(v==='')return null;const n=Number(v);return isFinite(n)?n:null};
 const m2=x=>(Math.round(x*100)/100).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,','),m0=x=>Math.round(x).toLocaleString('en-US');
