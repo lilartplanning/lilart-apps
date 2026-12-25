@@ -1,5 +1,5 @@
 // Offline support for The Creative Business Desk — by LilArt Planning. Network first, so updates arrive; cached copy when offline.
-var CACHE = 'lilart-creative-business-desk-v1';
+var CACHE = 'lilart-creative-business-desk-v2';
 var FILES = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));

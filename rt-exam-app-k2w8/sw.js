@@ -1,5 +1,5 @@
 // Offline support for Respiratory Exam App. Network first, so updates arrive; cached copy when offline.
-var CACHE = 'lilart-rt-exam-app-k2w8-v1';
+var CACHE = 'lilart-rt-exam-app-k2w8-v2';
 var FILES = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));
