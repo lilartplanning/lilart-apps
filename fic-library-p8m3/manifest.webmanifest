@@ -1,0 +1,1 @@
+{"name": "AO3 Fanfic Library", "short_name": "Fic Library", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#eceeea", "theme_color": "#eceeea", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png"}]}
