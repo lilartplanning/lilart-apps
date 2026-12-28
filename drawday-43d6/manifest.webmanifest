@@ -1,0 +1,1 @@
+{"name": "Draw Day", "short_name": "Draw Day", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#5CB7C9", "theme_color": "#5CB7C9", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}]}
