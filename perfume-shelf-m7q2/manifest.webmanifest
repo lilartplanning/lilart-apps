@@ -1,0 +1,27 @@
+{
+ "name": "Perfume Shelf",
+ "short_name": "Perfume Shelf",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#D5E6C3",
+ "theme_color": "#5A1230",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
