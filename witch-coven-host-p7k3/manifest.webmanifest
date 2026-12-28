@@ -1,0 +1,1 @@
+{"name": "The Witch Coven: Phone Host", "short_name": "Witch Coven", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#FBF1DC", "theme_color": "#E8541E", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}]}
