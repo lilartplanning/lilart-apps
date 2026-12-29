@@ -1,5 +1,5 @@
 // Offline support for LPN LVN Study App. Network first, so updates arrive; cached copy when offline.
-var CACHE = 'lilart-lpn-lvn-study-app-h6n3-v1';
+var CACHE = 'lilart-lpn-lvn-study-app-h6n3-v2';
 var FILES = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));

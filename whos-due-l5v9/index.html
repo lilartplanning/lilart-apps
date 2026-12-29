@@ -53,7 +53,7 @@ function msgs(){const n=$('nm').value.trim()||'[name]',f=P.fill?nice(P.fill):'[d
  if(P.ed&&P.ok&&!P.tight){const L=P.steps.slice(0,-1).map(s=>'- '+s[0].replace(', by this day','')+': '+nice(s[1])).join('\n');o.push(['The plan','Hi '+n+'! I counted back from '+P.en+' ('+nice(P.ed)+'). Here’s what I’d do:\n\n'+L+'\n\nThe last one’s a couple of days before on purpose, so the glue has time to settle. Do those days work?'])}
  else if(P.ed&&P.tight)o.push(['Too close','Hi '+n+', I looked at the calendar and '+P.en+' is too close for a new set. I like a day for a patch test and at least two for the glue. I’d rather say no now than fix it the night before. Can I book you in for after?']);
  o.push(['Time for a fill','Hi '+n+', it’s about that time. I’ve got '+f+' for your fill. Want it? [Link]']);
- o.push(['Day after','Hi '+n+', how are they? Keep them dry till tonight, then wash them tomorrow. If anything’s red or sore, don’t pull at them. See an eye doctor, and tell me.']);
+ o.push(['Day after','Hi '+n+', how are they? Keep them dry till tonight, then wash them tomorrow. If anything’s red, sore or blurry, don’t pull at them. See an eye doctor, and tell me.']);
  o.push(['Before they come','Hi '+n+', see you '+f+'. Come with nothing on your eyes, skip the coffee till after, and wear something you’d nap in. [Address]']);
  o.push(['It’s been a while','Hi '+n+', it’s been a bit. If there are only a few hanging on, we’d do a full set. If there’s about half, it’s a fill. Send me a photo with your eyes shut and I’ll tell you which.']);return o}
 function draw(){P=plan();const has=$('hs').checked;$('evb').hidden=!has;$('ot').textContent=has?'Counting back':'Next fill';let big='',sub='';
